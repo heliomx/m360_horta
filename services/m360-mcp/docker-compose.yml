@@ -1,0 +1,37 @@
+# Implantação no servidor viridiotech, ao lado do mqtt-logger (mesmas redes externas).
+# Requer o registro DNS mcp.viridiotech.com.br apontando para o servidor.
+services:
+  m360-mcp:
+    build: .
+    container_name: m360-mcp
+    restart: unless-stopped
+    env_file: .env
+    networks:
+      - mongodb_default
+      - traefik-proxy
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.5
+    pids_limit: 64
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    labels:
+      - traefik.enable=true
+      # Sem Basic Auth do Traefik: a autenticação é o token Bearer por principal, checado no serviço.
+      - traefik.http.routers.m360-mcp.rule=Host(`mcp.viridiotech.com.br`)
+      - traefik.http.routers.m360-mcp.entrypoints=websecure
+      - traefik.http.routers.m360-mcp.tls.certresolver=letsencrypt
+      - traefik.http.routers.m360-mcp-http.rule=Host(`mcp.viridiotech.com.br`)
+      - traefik.http.routers.m360-mcp-http.entrypoints=web
+      - traefik.http.routers.m360-mcp-http.middlewares=redirect-to-https
+      - traefik.http.services.m360-mcp.loadbalancer.server.port=3100
+      - traefik.docker.network=traefik-proxy
+
+networks:
+  mongodb_default:
+    external: true
+  traefik-proxy:
+    external: true

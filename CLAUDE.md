@@ -288,6 +288,8 @@ src/DRY/
     └── nos/miniDHT/             DHT11 (Nó 11, ON)
 
 lib/M360-DRY/             Biblioteca canônica (M360Node, M360Gateway, M360Translator…)
+services/m360-mcp/        Servidor MCP (TypeScript): consulta e relatórios por propriedade UF/CAR
+                          sobre o MongoDB do mqtt-logger; semente do backend — ver README.md
 include/
     M360Credentials.h     Credenciais locais (gitignored)
     M360Credentials.h.example  Template de credenciais
