@@ -126,3 +126,11 @@ record_folder = "{project-root}/creative"
 
 [modules.method]
 repo_topology = "monorepo"
+
+[modules.m360]
+inventory_path = "src/DRY/horta/inventario.md"
+hardware_architecture_path = "hardware/ARQUITETURA_FAMILIA.md"
+nodered_dir = "src/DRY/horta/nodered"
+hardware_repo = "{project-root}"
+firmware_repo = "{project-root}"
+backend_repo = ""

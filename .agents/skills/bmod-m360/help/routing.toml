@@ -1,0 +1,100 @@
+[module]
+role = "Engenharia especializada do ecossistema M360 / Manejo360 cobrindo Hardware KiCad/PCBA, Firmware MySensors/PlatformIO, Telemetria/Operação Node-RED com memória longitudinal e QA de Bancada Física/Pré-Campo."
+not_for = "Descoberta de produto, PRDs, backlog de tickets, UX ou criação de skills BMAD (use os módulos method e toolsmith)."
+rules = [
+  "Rotear trabalho de esquemático/PCB/PCBA para m360-agent-hardware; firmware/nós/gateway/M360-DRY para m360-agent-firmware; logs MQTT/telemetria/Node-RED para m360-agent-ops-radar; testes de bancada física, protocolos de estufa e auditoria de contrato cruzado para m360-agent-bench-qa.",
+  "Em decisões que impactam 2+ camadas (ex.: pino PCB afetando firmware e Node-RED/Backend), recomendar primeiro o Conselho Técnico M360 via bmad-party-mode (com subagentes) e depois Sofia (bmad-agent-po) para fatiar ou replanejar tickets.",
+  "Separar estritamente as 3 camadas de memória: repositório local (verdade técnica vigente), sanctum do Radar M360 (histórico operacional de campo) e mempalace-memory (decisões cross-project entre repositórios).",
+]
+
+[[routes]]
+kind = "intent"
+when = "Esquemático KiCad, PCB, roteamento, biblioteca LCSC/JLCPCB, PCBA, BOM, proteção elétrica ou datasheet das placas M360 (RF, LP, ACT, GW)"
+recommend = "m360-agent-hardware"
+alt = ["m360-agent-bench-qa"]
+why = "Aplica o fluxo determinístico com kicad-cli, netdiff.py e catálogo JLCPCB evitando mutadores destrutivos."
+topic = "m360/handover-contracts"
+
+[[routes]]
+kind = "intent"
+when = "Firmware C++ PlatformIO, biblioteca lib/M360-DRY, criação de nó (nodeConfig.h), gateway ESP8266, failsafe, EEPROM/CRC, rádio nRF24 ou RFM95W"
+recommend = "m360-agent-firmware"
+alt = ["bmad-build"]
+why = "Mantém padrões DRY, orçamento de RAM, protocolo MySensors e sincronismo com inventario.md."
+topic = "m360/handover-contracts"
+
+[[routes]]
+kind = "intent"
+when = "Análise de logs MQTT, diagnóstico de nós offline/node_lost, ACKs e ecos, saúde da estufa, fluxos Node-RED, Motor de Regras ou deploy seguro via nr_deploy.py"
+recommend = "m360-agent-ops-radar"
+alt = ["m360-agent-bench-qa"]
+why = "Combina diagnóstico de telemetria com memória operacional longitudinal de cada nó e canteiro."
+topic = "m360/handover-contracts"
+
+[[routes]]
+kind = "intent"
+when = "Teste de bancada física (SM-7, pré-PCBA, LP/ACT/GW/RF), protocolo de experimento em estufa, auditoria de contrato cruzado (pinagem <-> inventario.md <-> flows.json/backend) ou critério GO/NO-GO pré-campo"
+recommend = "m360-agent-bench-qa"
+alt = ["m360-agent-hardware", "m360-agent-firmware"]
+why = "Valida evidências físicas e paridade entre camadas antes de qualquer fabricação ou corte em campo."
+topic = "m360/handover-contracts"
+
+[[routes]]
+kind = "intent"
+when = "Decisão arquitetural cross-layer envolvendo Hardware, Firmware, Operação e Backend Definitivo"
+recommend = "bmad-party-mode"
+alt = ["bmad-agent-architect", "bmad-agent-po"]
+why = "O grupo m360-engineering-council reúne Winston e os 4 especialistas M360 com vozes independentes."
+
+[[slots]]
+module = "method"
+when = "Diagnóstico do Radar M360 ou achado da Bancada M360 exigir abertura de épico/story ou REPLAN por impacto em múltiplas camadas"
+recommend = "bmad-agent-po"
+why = "Sofia é a porta única de tickets e REPLAN para propagar impacto controlado entre camadas."
+
+[[slots]]
+module = "method"
+when = "Mudança cross-layer exigir decisão arquitetural formal (ADR, fronteira de API ou migração para o Backend Definitivo)"
+recommend = "bmad-agent-architect"
+why = "Winston formaliza ADRs e architecture spine sem acoplar decisões a um único repositório."
+
+[[sources]]
+id = "m360-mempalace"
+when = "Qualquer decisão de arquitetura, negócio, família de hardware ou integração entre M360 Horta, Kit Hélio e Manejo360"
+how = "MCP mempalace-memory: memory_search(query) com 2-5 termos em português; validar data e escopo da nota; sugerir memory_write ao usuário apenas após aprovação"
+tags = ["memory", "polyrepo", "decisions"]
+
+[[sources]]
+id = "m360-kicad-mcp"
+when = "Consulta de peças JLCPCB/LCSC, leitura de esquemático/PCB, lint ou exportação Specctra"
+how = "MCP kicad (leitura, lint e catálogo JLCPCB) combinado com kicad-cli + hardware/tools/netdiff.py como juiz"
+tags = ["hardware", "kicad", "jlcpcb"]
+agents = ["m360-agent-hardware", "m360-agent-bench-qa"]
+
+[[sources]]
+id = "m360-mysensors-mcp"
+when = "Dúvidas de protocolo MySensors, tipos S_*/V_*/C_* ou configuração de gateway e rádio"
+how = "MCP mysensors: search_documentation, get_sensor_variables, get_message_types, get_protocol_info"
+tags = ["firmware", "mysensors", "protocol"]
+agents = ["m360-agent-firmware", "m360-agent-ops-radar", "m360-agent-bench-qa"]
+
+[[sources]]
+id = "m360-nodered-mcp"
+when = "Diagnóstico ao vivo de estado dos nós, logs MQTT e contexto do Node-RED (quando habilitado no ambiente)"
+how = "MCP node-red em modo SOMENTE LEITURA (get-node-state, get-mqtt-logs, get-context-variable, get-flows); se desabilitado, usar docs/csv/ e flows.json local"
+tags = ["nodered", "telemetry", "mqtt"]
+agents = ["m360-agent-ops-radar", "m360-agent-bench-qa"]
+
+[[sources]]
+id = "m360-markitdown-mcp"
+when = "Leitura estruturada de datasheets PDF em docs/datasheets/ ou relatórios técnicos em PDF/planilha"
+how = "MCP markitdown: convert_to_markdown(uri)"
+tags = ["datasheets", "docs"]
+agents = ["m360-agent-hardware", "m360-agent-bench-qa"]
+
+[[sources]]
+id = "m360-graphify-mcp"
+when = "Análise de impacto estrutural entre módulos ou PRs (quando graphify-out/ existir no repositório)"
+how = "MCP graphify: query_graph, get_neighbors, get_pr_impact"
+tags = ["codebase", "impact"]
+agents = ["m360-agent-firmware", "m360-agent-bench-qa"]

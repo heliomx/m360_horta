@@ -1,0 +1,9 @@
+[skill]
+bmod = "bmod-m360"
+source = "file:./.agents/skills"
+
+[skill.help]
+phase = "implement"
+when = "Esquemáticos KiCad, PCBs (M360-RF/LP/ACT/GW), seleção LCSC/JLCPCB, PCBA, proteções elétricas e datasheets"
+not_when = "Firmware C++ PlatformIO (m360-agent-firmware), telemetria/Node-RED (m360-agent-ops-radar) ou protocolos de bancada física (m360-agent-bench-qa)"
+after = ["m360-agent-bench-qa", "m360-agent-firmware"]

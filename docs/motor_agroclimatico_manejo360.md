@@ -58,7 +58,9 @@ O nó avaliador dispara a cada **5 minutos** e processa as seguintes camadas seq
 flowchart TD
     A["Início (Avaliador 5 min)"] --> B{"Camada 1: Soak Time Ativo?<br>(15 a 20 min pós-rega)"}
     B -- Sim --> C["Standby: Soak Time"]
-    B -- Não --> D["Camada 2: Sanitização & Mediana Solo 3D"]
+    B -- Não --> B1{"Camada 1.1: Rega do Canteiro A em curso?"}
+    B1 -- Sim --> B2["Standby: aguarda o A (MUX do Nó 99: 1 canal por vez)"]
+    B1 -- Não --> D["Camada 2: Sanitização & Mediana Solo 3D"]
     
     D --> E{"Mediana < 350 ADC?<br>(Capacidade de Campo)"}
     E -- Sim --> F["Standby: Solo Úmido"]
@@ -78,6 +80,9 @@ flowchart TD
 
 ### 3.1 Camada 1: Trava de Absorção (Soak Time)
 Bloqueia novos disparos por **15 minutos** ($T \ge 18^\circ\text{C}$) ou **20 minutos** ($T < 18^\circ\text{C}$) após qualquer rega, permitindo que a água infiltre por capilaridade e atinja o bulbo úmido antes de nova leitura.
+
+### 3.1.1 Camada 1.1: Rega do Canteiro A em andamento
+Os solenoides A (child 31) e B (child 32) ficam no multiplexador CD74HC4067 do Nó 99, que mantém um canal ligado por vez: ligar o B cortaria a rega do A no meio. Enquanto houver prazo ativo do A em `global.m360_irrig_deadlines` (chave `"<gateway principal>:31"`), o motor espera, sem consumir o Soak Time.
 
 ### 3.2 Camada 2: Sanitização de Leituras
 Filtra leituras espúrias ($\text{ADC} < 0$ ou $\text{ADC} > 1023$, ou idade $> 30\text{ min}$) dos sensores do Nó 02 e extrai a **mediana estatística** dos sensores válidos.

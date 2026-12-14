@@ -1,0 +1,9 @@
+[skill]
+bmod = "bmod-m360"
+source = "file:./.agents/skills"
+
+[skill.help]
+phase = "implement"
+when = "Firmware C++ PlatformIO, biblioteca lib/M360-DRY, criação de nós (nodeConfig.h), gateway ESP8266, failsafe, EEPROM/CRC e protocolo MySensors"
+not_when = "Esquemáticos/PCBs KiCad (m360-agent-hardware), análise de logs MQTT/Node-RED (m360-agent-ops-radar) ou bancada física (m360-agent-bench-qa)"
+after = ["m360-agent-bench-qa", "bmad-code-review"]

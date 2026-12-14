@@ -1,0 +1,27 @@
+# Regras transversais do time M360 Horta / Manejo360 (versionadas e portáveis para polyrepo).
+# Aplicadas a agentes BMAD (`bmad-*`) e ao módulo customizado `bmod-m360` (`m360-*`).
+
+[[rules]]
+id = "m360-ssot-and-safety-agents"
+match = ["bmad-agent-*", "m360-agent-*"]
+surface = "agent"
+
+[rules.agent]
+persistent_facts = [
+  "file:{project-root}/AGENTS.md",
+  "Contratos SSoT do M360 Horta: `src/DRY/horta/inventario.md` (nós e child IDs), `hardware/ARQUITETURA_FAMILIA.md` (família de PCBs RF/LP/ACT/GW) e `src/DRY/horta/nodered/DEPLOY.md` (deploy seguro Node-RED).",
+  "Trava P0 de atuação segura (FR-9, FR-10, FR-11, FR-25, FR-31, FR-32, FR-34): nunca regredir exclusão mútua do MUX, failsafe sem rearme no Nó 99, boot sem relé fechar, confirmação apenas por eco de aplicação ou posse única por grupo físico.",
+  "Separação das 3 camadas de memória: (1) Repo/AGENTS.md prevalece para código e procedimentos locais; (2) `_bmad/memory/m360-agent-ops-radar/` é o sanctum operacional longitudinal exclusivo do Radar M360; (3) MCP `mempalace-memory` é o vault cross-project Manejo360/M360 — sempre conferir data e escopo da nota ao ler e nunca gravar sem aprovação explícita do usuário.",
+  "Política de MCPs: `kicad` apenas leitura/lint/JLCPCB (nunca `replace_schematic_component`; `kicad-cli` + `netdiff.py` são o juiz); `node-red` somente leitura/diagnóstico quando ativo (deploy apenas via `nr_deploy.py`); `mysensors` para protocolo; `markitdown` para PDFs/datasheets; `graphify` quando `graphify-out/` existir.",
+]
+
+[[rules]]
+id = "m360-ssot-and-safety-workflows"
+match = ["bmad-build*", "bmad-code-review", "bmad-review", "bmad-party-mode"]
+surface = "workflow"
+
+[rules.workflow]
+persistent_facts = [
+  "Contratos SSoT do M360 Horta: `AGENTS.md`, `src/DRY/horta/inventario.md`, `hardware/ARQUITETURA_FAMILIA.md` e `src/DRY/horta/nodered/DEPLOY.md`. Qualquer alteração em `childId`, pino ou payload exige sincronismo entre hardware, firmware e plataforma.",
+  "Validação de hardware usa `kicad-cli` + `netdiff.py` + ERC 0 + DRC 0 (nunca confiar apenas em mutadores do MCP KiCad). Deploy Node-RED usa apenas `nr_deploy.py` (`backup -> diff -> pull -> deploy --tab -> diff`), jamais `deploy --all` sem pedido explícito.",
+]
