@@ -4,6 +4,7 @@ template: decision-record
 status: draft
 created: 2026-12-14
 updated: 2026-12-14
+decision: accepted
 parent: _bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md
 ---
 
@@ -11,7 +12,7 @@ parent: _bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md
 
 ## Status
 
-**Proposto.** Decide: épico 5. Necessário antes da história 5.4 (caixa postal para nós que dormem).
+**Aceito** em 2026-12-14 pelo dono do projeto, como proposto.
 
 ## Context
 
@@ -35,7 +36,7 @@ Hoje os nós LP são sensores: o Nó 1 na M360-LP e o Nó 4. O que chega a eles 
 
 ## Decision
 
-We will expirar comando **de atuação** na caixa postal em 30 min e comando **administrativo** em `max(24 h, 2 × intervalo do nó)`. As duas validades são configuráveis por instalação. [ASSUMPTION: proposta da análise reversa; não confirmada]
+We will expirar comando **de atuação** na caixa postal em 30 min e comando **administrativo** em `max(24 h, 2 × intervalo do nó)`. As duas validades são configuráveis por instalação.
 
 ## Consequences
 

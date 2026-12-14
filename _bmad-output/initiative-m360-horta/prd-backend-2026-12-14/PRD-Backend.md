@@ -291,8 +291,8 @@ Guardado para este épico:
 
 Guardado para este épico:
 
-- Serialização por nó, não por gateway ([ADR-04](decisoes/adr-04-serializacao-de-comandos.md), CB-10).
-- Caixa postal: mesmo child substitui com aviso, validade de 30 min, só leitura libera ([ADR-05](decisoes/adr-05-validade-da-caixa-postal.md), CB-13).
+- Serialização por nó, não por gateway, com OFF de segurança na frente da fila ([ADR-04](decisoes/adr-04-serializacao-de-comandos.md), aceito; CB-10).
+- Caixa postal: mesmo child substitui com aviso, validade de 30 min para atuação e `max(24 h, 2 × intervalo)` para comando administrativo, só leitura libera ([ADR-05](decisoes/adr-05-validade-da-caixa-postal.md), aceito; CB-13).
 - Nó 255 só para `REPRESENT`, unicast a cada 500 ms (CB-12).
 - Desligar a confirmação cancela pendentes com aviso (CB-14).
 
@@ -361,8 +361,8 @@ Guardado para este épico:
 | **OQ-1** | Linguagem e runtime ([ADR-01](decisoes/adr-01-linguagem-e-runtime.md)) | Dono do projeto | Antes da história 4.2 |
 | **OQ-2** | Banco ([ADR-02](decisoes/adr-02-banco-de-dados.md)) | Dono do projeto | Antes da história 4.2 |
 | **OQ-3** | Interface web ([ADR-03](decisoes/adr-03-interface-web.md)) | Dono do projeto | Antes da história 4.10 |
-| **OQ-4** | Serialização por nó ou por gateway ([ADR-04](decisoes/adr-04-serializacao-de-comandos.md)) | Épico 5 | Antes da história 5.3 |
-| **OQ-5** | Validade da caixa postal ([ADR-05](decisoes/adr-05-validade-da-caixa-postal.md)) | Épico 5 | Antes da história 5.4 |
+| **OQ-4** | Serialização por nó ou por gateway ([ADR-04](decisoes/adr-04-serializacao-de-comandos.md)) | Épico 5 | **Resolvida** 2026-12-14: por nó |
+| **OQ-5** | Validade da caixa postal ([ADR-05](decisoes/adr-05-validade-da-caixa-postal.md)) | Épico 5 | **Resolvida** 2026-12-14: 30 min atuação, `max(24 h, 2 × intervalo)` administrativo |
 | **OQ-6** | Clima velho no motor do B ([ADR-06](decisoes/adr-06-clima-velho-no-motor-b.md)) | Pesquisador | Antes da história 6.4 |
 | **OQ-7** | Faixas das OKRs | Dono do projeto | Antes de fechar este PRD |
 | **OQ-8** | `contextStorage` do servidor tem store `file`? (CB-51) | Dono do projeto | Antes da migração de dados (4.12) |

@@ -197,8 +197,8 @@ Substitui `Sincronizador ACK`, `Despachante`, `Pub MQTT` e `Caixa Postal`.
 - **RF-CMD-05** Retentativa de `atuar`: timeout 5 s, backoff ×2 (5, 10, 20 s), 3 tentativas; depois `FALHOU`. Parâmetros configuráveis por instalação.
 - **RF-CMD-06** `command_rejected` recebido em `out/events` dentro da janela do comando → estado `REJEITADO` com `details`; `command_send_failed` → conta como tentativa falha e dispara a próxima.
 - **RF-CMD-07** Comandos administrativos (`represent`, `force_update`, `debug_net`, `ler`, `set_interval`) não esperam eco: estado `ENVIADO` ao publicar. Para `set_interval`, a leitura subsequente de child 254 é correlacionada ao comando (`CONFIRMADO` se igual ao pedido, `DIVERGENTE` se o nó respondeu outro valor — o nó sempre responde o vigente).
-- **RF-CMD-08 (Δ v2.0)** **Fila por nó**, FIFO, com no máximo **um comando de atuação em voo por nó** [ASSUMPTION: decisão proposta em [ADR-04](decisoes/adr-04-serializacao-de-comandos.md); o Node-RED serializa por gateway, CB-10]. Dentro do Nó 99, os children 31–37 formam um **grupo de exclusão mútua**: um `atuar(…,1)` para um canal do grupo marca os demais como `OFF` ao receber o eco de preempção. Children 38 e 39 são independentes entre si e do grupo. Comandos de nós diferentes da mesma instalação podem estar em voo ao mesmo tempo; o eco só confirma comando da **mesma instalação** (CB-11).
-- **RF-CMD-09 (Δ v2.0)** **Caixa postal (LP):** comando para nó de perfil `LP` que não transmitiu nos últimos 2 s fica em `AGUARDANDO_DESPERTAR`. Só **leitura do próprio nó** (`ack = 0`) libera a fila; o ACK de transporte não prova que o rádio do nó acordou. A caixa é **FIFO por nó**; para o **mesmo child** vale a última intenção: o comando anterior sai da fila como `CANCELADO` com motivo "substituído", e quem o pediu é avisado (CB-13). Comando de atuação liberado da caixa passa pela confirmação e retentativa normais (RF-CMD-04/05). Validade configurável, padrão **30 min** [ASSUMPTION: [ADR-05](decisoes/adr-05-validade-da-caixa-postal.md); a v1.3 dizia 24 h, o Node-RED usa 30 min porque um "ligar" entregue horas depois é pior que nenhum], com estado `EXPIRADO` e aviso. Na M360-LP o instalador pode **forçar a janela** aproximando o ímã do reed: o nó acorda, transmite e a fila é liberada (útil no comissionamento, C12).
+- **RF-CMD-08 (Δ v2.0)** **Fila por nó**, FIFO, com no máximo **um comando de atuação em voo por nó** ([ADR-04](decisoes/adr-04-serializacao-de-comandos.md), aceito; o Node-RED serializa por gateway, CB-10). OFF de segurança (reconciliador, failsafe do backend) entra na **frente** da fila do nó. Dentro do Nó 99, os children 31–37 formam um **grupo de exclusão mútua**: um `atuar(…,1)` para um canal do grupo marca os demais como `OFF` ao receber o eco de preempção. Children 38 e 39 são independentes entre si e do grupo. Comandos de nós diferentes da mesma instalação podem estar em voo ao mesmo tempo; o eco só confirma comando da **mesma instalação** (CB-11).
+- **RF-CMD-09 (Δ v2.0)** **Caixa postal (LP):** comando para nó de perfil `LP` que não transmitiu nos últimos 2 s fica em `AGUARDANDO_DESPERTAR`. Só **leitura do próprio nó** (`ack = 0`) libera a fila; o ACK de transporte não prova que o rádio do nó acordou. A caixa é **FIFO por nó**; para o **mesmo child** vale a última intenção: o comando anterior sai da fila como `CANCELADO` com motivo "substituído", e quem o pediu é avisado (CB-13). Comando de atuação liberado da caixa passa pela confirmação e retentativa normais (RF-CMD-04/05). Validade por tipo, configurável por instalação ([ADR-05](decisoes/adr-05-validade-da-caixa-postal.md), aceito): **comando de atuação 30 min** (um "ligar" entregue horas depois é pior que nenhum); **comando administrativo** (`set_interval`, `force_update`, `represent`, `debug_net`) **`max(24 h, 2 × intervalo do nó)`**, para alcançar nó com intervalo longo. Ao vencer, estado `EXPIRADO` e aviso. Na M360-LP o instalador pode **forçar a janela** aproximando o ímã do reed: o nó acorda, transmite e a fila é liberada (útil no comissionamento, C12).
 - **RF-CMD-10** Comando originado por regra traz `origin = rule:<id>`; por usuário, `origin = user:<id>`; por reconciliador, `origin = reconciler`. Toda transição de estado é persistida com horário.
 - **RF-CMD-11** Eco de aplicação **não solicitado** (sem comando em voo para o child) atualiza o estado do atuador e gera evento interno `actuator_unsolicited_off` quando o payload é `0` — é o failsafe ou a preempção falando. Se havia uma `irrigation_run` ativa para o child, ela é encerrada com `end_reason = failsafe_or_preempt`.
 - **RF-CMD-12** Reconciliação de estado dos atuadores no startup: carregar o último estado persistido, marcar como `incerto` se o gateway ou o Nó 99 rebootaram depois dele (uptime menor), e aguardar ecos. Opcionalmente, `OFF` explícito em todos os atuadores de grupo no boot, atrás de flag de configuração (padrão desligado, porque interrompe rega em curso).
@@ -396,7 +396,7 @@ ENVIADO  ─eco de aplicação (RF-CMD-04)──────────► CONF
 ENVIADO  ─command_rejected (events)─────────────► REJEITADO
 ENVIADO  ─timeout ou command_send_failed, tentativas < 3─► PENDENTE (next_attempt_at)
 ENVIADO  ─timeout, tentativas = 3───────────────► FALHOU
-AGUARDANDO_DESPERTAR ─expiração (24 h)─────────► EXPIRADO
+AGUARDANDO_DESPERTAR ─validade vencida (RF-CMD-09)► EXPIRADO
 qualquer ─cancelamento pelo usuário/regra───────► CANCELADO
 ```
 
@@ -448,7 +448,7 @@ installations:
           soil_source: { node: 2, children: [1,2,3,4,5,6] },
           climate_source: { node: 4, temp_child: 11, hum_child: 12, max_age_s: 3600, fallback: open_meteo },  # ≥ 2× o intervalo do Nó 4
           params: { ...§9.3... } }
-    commands: { ack_timeout_s: 5, max_attempts: 3, backoff_factor: 2, mailbox_ttl_min: 30, confirmation_enabled: true }
+    commands: { ack_timeout_s: 5, max_attempts: 3, backoff_factor: 2, mailbox_ttl_min: 30, mailbox_admin_ttl_min: 1440, confirmation_enabled: true }
     watchdog: { gateway_offline_s: 120, node_ttl_h: 48 }   # (Δ v2.0) sem heartbeat_stale_s/ack_stale_s: RF-REG-10
     reconciler: { period_s: 30, backstop_s: 660, backstop_children: [31, 32, 33] }
     notifications: { bulletin_cron: "0 6,11,16,21 * * *", daily_report_cron: "0 8 * * *" }
@@ -664,7 +664,8 @@ mesmo banco (opcional, não substitui a UI operacional).
 |---|---|
 | `ack_timeout_s` / `backoff_factor` / `max_attempts` | 5 / 2 / 3 |
 | `lp_awake_window_s` | 2 |
-| `mailbox_ttl_min` **(Δ v2.0)** | 30 |
+| `mailbox_ttl_min` **(Δ v2.0)** | 30 (comando de atuação) |
+| `mailbox_admin_ttl_min` **(Δ v2.0)** | 1440, ou 2 × intervalo do nó se maior (comando administrativo) |
 | `gateway_offline_s` / watchdog period | 120 / 60 s |
 | `heartbeat_stale_s` / `ack_stale_s` **(Δ v2.0)** | removidos: o heartbeat usa o `timeout_s` do nó e não há estado `SEM ACK` |
 | `node_ttl_h` / sweep | 48 / 300 s |
@@ -756,8 +757,8 @@ Processo que se conecta ao broker e emula o gateway + Nó 99 + um nó LP:
 | [ADR-01](decisoes/adr-01-linguagem-e-runtime.md) | Linguagem e runtime (D-01) | proposto |
 | [ADR-02](decisoes/adr-02-banco-de-dados.md) | Banco (D-02) | proposto |
 | [ADR-03](decisoes/adr-03-interface-web.md) | Interface web (D-03) | proposto |
-| [ADR-04](decisoes/adr-04-serializacao-de-comandos.md) | Serialização de comandos: por nó ou por gateway | proposto |
-| [ADR-05](decisoes/adr-05-validade-da-caixa-postal.md) | Validade da caixa postal: 30 min ou 24 h | proposto |
+| [ADR-04](decisoes/adr-04-serializacao-de-comandos.md) | Serialização de comandos: por nó ou por gateway | **aceito** (por nó) |
+| [ADR-05](decisoes/adr-05-validade-da-caixa-postal.md) | Validade da caixa postal: 30 min ou 24 h | **aceito** (por tipo) |
 | [ADR-06](decisoes/adr-06-clima-velho-no-motor-b.md) | Clima velho no motor do B: reserva Open-Meteo ou pular camadas | proposto |
 
 ---
