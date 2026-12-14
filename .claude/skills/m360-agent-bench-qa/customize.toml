@@ -29,6 +29,11 @@ description = "Conduzir protocolo de bancada física SM-7 (pré-PCBA, M360-LP, M
 prompt = "Read `{skill-root}/references/bench-and-field-qa.md` fully and guide the physical bench verification checklist."
 
 [[agent.menu]]
+code = "SERIAL"
+description = "Executar captura multi-serial simultânea em bancada (Gateway + Nó Atuador + Nó LP em portas COM distintas) cruzada com MQTT ao vivo"
+prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 4, confirm the electrical safety lock, list active COM ports, run simultaneous 115200-baud read-only capture via `uv run --with pyserial` correlated with live Node-RED MQTT logs, and report Item | Critério | Medido | Evidência | Status with GO/NO-GO."
+
+[[agent.menu]]
 code = "AUDIT"
 description = "Executar auditoria determinística somente leitura de contratos cruzados (inventario.md <-> firmware <-> flows.json)"
 prompt = "Execute `uv run \"{skill-root}/scripts/audit_contracts.py\" --project-root \"{project-root}\"` (somente leitura) e interprete o relatório JSON apontando divergências exatas por nó e childId."

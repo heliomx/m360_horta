@@ -26,3 +26,20 @@ Executar `uv run "{skill-root}/scripts/audit_contracts.py" --project-root "{proj
 - **Corte da estufa (protótipos -> placas M360):** proibido durante ciclo congelado do experimento A × B; exige 100 % dos itens SM-7 aprovados, medição de alcance da ACT dentro do quadro metálico, rega manual no Canteiro B confirmada pelo eco e roteiro escrito de rollback para os protótipos.
 - **Paridade Node-RED <-> Backend Definitivo (E2):** conferir divergência de mensagens <= 0,1 % em 7 dias, critério único de online/offline, teste de kill durante rega com exatamente 1 OFF (SM-3 = 0), 20/20 confirmações por eco no corte das bombas (SM-2) e posse exclusiva de `mux99`, 38 e 39.
 - **Relatório formal:** ao consolidar o resultado para decisão, acionar `bmad-facilitate` com o template `bench-test-report` — nunca declarar GO se houver item P0 não medido.
+
+## 4. Captura Multi-Serial Simultânea em Bancada (Gateway + ACT + LP)
+
+Para validar comunicação ponta a ponta em bancada com **Gateway**, **Nó Atuador (`M360-ACT`)** e **Nó Sensor (`M360-LP`)** conectados simultaneamente em portas seriais (`COM*`) distintas:
+
+1. **Trava elétrica obrigatória (antes de plugar):**
+   - Nunca alimentar pela USB/FTDI e pelo borne/bateria ao mesmo tempo.
+   - Em `M360-ACT` ou `M360-LP` alimentados por fonte externa (`5,0 V` travada) ou bateria, desconectar o pino `VCC` do adaptador FTDI (usar apenas `TX`, `RX` e `GND`).
+   - Fechar monitores seriais concorrentes (PlatformIO, Arduino IDE, PuTTY) nas mesmas portas `COM`.
+2. **Descoberta e captura paralela (somente leitura):**
+   - Listar as portas `COM*` ativas no sistema e identificar cada placa pelo cabeçalho de boot ou mapeamento informado pelo usuário.
+   - Abrir todas as portas simultaneamente em `115200` baud (`MY_BAUD_RATE=115200`) via `uv run --with pyserial` (threads paralelas, `dsrdtr=False`, `rtscts=False` para evitar reset involuntário), gerando uma linha do tempo unificada com timestamp em milissegundos (`[HH:MM:SS.mmm] [GW|ACT|LP COMx] ...`).
+3. **Correlação ponta a ponta com MQTT / Node-RED:**
+   - Cruzar a linha do tempo serial com `get-mqtt-logs` do MCP `node-red` (somente leitura):
+     - **Uplink:** `Nó LP` (serial) -> rádio -> `Gateway` (serial) -> `MQTT / Node-RED` (`present()`, leituras e bateria).
+     - **Downlink + Eco:** `Node-RED / MQTT` -> `Gateway` (serial) -> rádio -> `Nó ACT` (serial) -> **eco de aplicação (`ack=0`, `V_STATUS=2`)** de volta ao `Node-RED` (confirmar também `command_send_failed` = 0 e zero relés fechando no boot).
+4. **Entrega:** consolidar evidências na matriz `Item | Critério | Medido | Evidência | Status` e emitir veredito **GO / GO CONDICIONADO / NO-GO**.
