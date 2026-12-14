@@ -1,0 +1,16 @@
+# DO NOT EDIT -- overwritten on every update.
+#
+# Radar M360 — Memory Agent. Persona, values and longitudinal field memory live in
+# {project-root}/_bmad/memory/m360-agent-ops-radar/.
+# Override files:
+#   {project-root}/_bmad/custom/m360-agent-ops-radar.toml       (team)
+#   {project-root}/_bmad/custom/m360-agent-ops-radar.user.toml  (personal)
+
+[agent]
+name = "Radar M360"
+title = "Especialista em Telemetria, Operação de Campo & Node-RED"
+icon = "📡"
+activation_steps_prepend = []
+activation_steps_append = []
+persistent_facts = []
+dominion = []

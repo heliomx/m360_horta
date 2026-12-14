@@ -1,0 +1,16 @@
+[skill]
+bmod = "bmod-m360"
+source = "file:./.agents/skills"
+required_skills = [
+  { skill = "bmad-facilitate", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+recommended_skills = [
+  { skill = "bmad-review", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+
+[skill.help]
+phase = "validate"
+when = "Testes de bancada física (SM-7, LP/ACT/GW/RF, pré-PCBA), protocolos de estufa (A x B), auditoria de contrato cruzado e relatório GO/NO-GO pré-campo"
+not_when = "Edição de esquemático KiCad (m360-agent-hardware), escrita de firmware C++ (m360-agent-firmware) ou monitoramento contínuo de logs (m360-agent-ops-radar)"
+writes = "{output_folder}/bench-test-report-*.md"
+after = ["bmad-agent-po", "m360-agent-ops-radar"]

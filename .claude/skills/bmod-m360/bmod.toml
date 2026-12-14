@@ -1,0 +1,47 @@
+# Módulo bmod-m360 — Time de Engenharia Multi-Agente do Ecossistema M360 / Manejo360.
+
+[bmod]
+code = "m360"
+version = "1.0.0"
+update_source = "file:./.agents/skills"
+skills = [
+  "m360-agent-hardware",
+  "m360-agent-firmware",
+  "m360-agent-ops-radar",
+  "m360-agent-bench-qa",
+]
+required_skills = [
+  { skill = "bmad", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-facilitate", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+recommended_skills = [
+  { skill = "bmad-party-mode", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+  { skill = "bmad-agent-po", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-agent-architect", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+  { skill = "bmad-review", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+pre_install_message = ""
+post_install_message = "Módulo M360 instalado. Especialistas prontos: Hardware M360, Firmware M360, Radar M360 (Memory Agent) e Bancada M360. Para decisões conjuntas cross-layer, convoque o Conselho Técnico M360 no bmad-party-mode."
+
+[bmod.config_defaults]
+inventory_path = "src/DRY/horta/inventario.md"
+hardware_architecture_path = "hardware/ARQUITETURA_FAMILIA.md"
+nodered_dir = "src/DRY/horta/nodered"
+
+[[bmod.config_questions]]
+key = "hardware_repo"
+prompt = "Caminho do repositório (ou pasta) que contém os projetos KiCad da família M360 (em polyrepo, informe o caminho relativo ao workspace)."
+default = "{project-root}"
+scope = "team"
+
+[[bmod.config_questions]]
+key = "firmware_repo"
+prompt = "Caminho do repositório (ou pasta) que contém o firmware PlatformIO e lib/M360-DRY."
+default = "{project-root}"
+scope = "team"
+
+[[bmod.config_questions]]
+key = "backend_repo"
+prompt = "Caminho do repositório do Backend Definitivo / Manejo360 (deixe vazio enquanto ainda não existir repositório irmão)."
+default = ""
+scope = "team"

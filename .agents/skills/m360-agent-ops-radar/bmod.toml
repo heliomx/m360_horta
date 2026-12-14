@@ -1,0 +1,16 @@
+[skill]
+bmod = "bmod-m360"
+source = "file:./.agents/skills"
+required_skills = [
+  { skill = "bmad-facilitate", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/core-tools" },
+]
+recommended_skills = [
+  { skill = "bmad-agent-po", version = "7.2.1", source = "github:bmad-code-org/BMAD-METHOD/skills/method" },
+]
+
+[skill.help]
+phase = "anytime"
+when = "Diagnóstico de logs MQTT/MySensors, nós offline/node_lost, ACKs/ecos, saúde longitudinal da estufa, fluxos Node-RED e deploy seguro via nr_deploy.py"
+not_when = "Edição de PCB KiCad (m360-agent-hardware), codificação C++ de nós (m360-agent-firmware) ou validação pré-campo de bancada (m360-agent-bench-qa)"
+writes = "{output_folder}/field-incident-*.md"
+after = ["bmad-agent-po", "m360-agent-bench-qa"]

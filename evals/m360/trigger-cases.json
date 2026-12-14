@@ -1,0 +1,57 @@
+{
+  "suite": "m360-trigger-matrix",
+  "version": "1.0.0",
+  "description": "Casos de validação de disparo (trigger) entre os 4 agentes do módulo bmod-m360 e os agentes nativos do módulo method.",
+  "cases": [
+    {
+      "id": "hw-01",
+      "prompt": "Preciso conferir o netdiff e o ERC do esquemático da placa M360-LP antes de gerar o BOM PCBA da JLCPCB.",
+      "expected_skill": "m360-agent-hardware"
+    },
+    {
+      "id": "hw-02",
+      "prompt": "Hardware M360, valide o datasheet do TVS SRV05-4 e verifique o estoque do código LCSC C558418.",
+      "expected_skill": "m360-agent-hardware"
+    },
+    {
+      "id": "fw-01",
+      "prompt": "Quero adicionar um novo nó sensor na placa M360-LP criando o nodeConfig.h sobre a lib/M360-DRY.",
+      "expected_skill": "m360-agent-firmware"
+    },
+    {
+      "id": "fw-02",
+      "prompt": "Firmware M360, revise o orçamento de RAM do act_99 e o dispatchCommand do gateway ESP8266.",
+      "expected_skill": "m360-agent-firmware"
+    },
+    {
+      "id": "ops-01",
+      "prompt": "O Nó 4 apareceu como node_lost nos logs MQTT e o Sincronizador deu timeout de ACK no Nó 99. Pode investigar?",
+      "expected_skill": "m360-agent-ops-radar"
+    },
+    {
+      "id": "ops-02",
+      "prompt": "Radar M360, vamos rodar o backup e diff do flows.json pelo nr_deploy.py antes de subir a aba do dashboard.",
+      "expected_skill": "m360-agent-ops-radar"
+    },
+    {
+      "id": "qa-01",
+      "prompt": "Quero rodar o protocolo de bancada física SM-7 da placa M360-ACT e emitir o relatório GO/NO-GO antes de ir para a estufa.",
+      "expected_skill": "m360-agent-bench-qa"
+    },
+    {
+      "id": "qa-02",
+      "prompt": "Bancada M360, audite a paridade de contratos entre inventario.md, firmwares e flows.json.",
+      "expected_skill": "m360-agent-bench-qa"
+    },
+    {
+      "id": "neg-po",
+      "prompt": "Sofia, quero replanejar o backlog do épico 4 e fatiar novas stories no tickets.toml.",
+      "expected_skill": "bmad-agent-po"
+    },
+    {
+      "id": "neg-arch",
+      "prompt": "Winston, vamos escrever um ADR comparando Postgres e SQLite para o Backend Definitivo.",
+      "expected_skill": "bmad-agent-architect"
+    }
+  ]
+}
