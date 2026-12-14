@@ -4,7 +4,6 @@ template: decision-record
 status: draft
 created: 2026-12-14
 updated: 2026-12-14
-decision: accepted
 parent: _bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md
 ---
 
@@ -12,7 +11,7 @@ parent: _bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md
 
 ## Status
 
-**Aceito** em 2026-12-14 pelo dono do projeto, como proposto.
+**Proposto.** Decide: épico 5. Necessário antes da história 5.3 (serialização do MUX e eco não pedido).
 
 ## Context
 
@@ -43,7 +42,7 @@ As forças:
 
 ## Decision
 
-We will serialize por **nó**: no máximo um comando de atuação em voo por `(instalação, nó)`, fila FIFO por nó, e o `mux99` herda a serialização por estar num nó só. OFF de segurança (reconciliador, failsafe do backend) entra na **frente** da fila do nó.
+We will serialize por **nó**: no máximo um comando de atuação em voo por `(instalação, nó)`, fila FIFO por nó, e o `mux99` herda a serialização por estar num nó só. OFF de segurança (reconciliador, failsafe do backend) entra na **frente** da fila do nó. [ASSUMPTION: proposta da análise reversa; não confirmada]
 
 ## Consequences
 
