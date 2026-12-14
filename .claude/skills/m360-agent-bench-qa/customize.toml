@@ -24,6 +24,11 @@ principles = [
 ]
 
 [[agent.menu]]
+code = "MENU"
+description = "Exibir o catálogo completo de comandos e testes executáveis pelo Bancada M360"
+prompt = "Apresente em tabela organizada por categoria todos os comandos (`MENU`, `BENCH`, `SERIAL`, `POWER`, `AUDIT`, `GREEN`, `REPORT`, `REV`, `CUST`) e o desdobramento dos testes que o Bancada M360 executa (Pré-PCBA, M360-LP, M360-ACT P0, M360-GW, Captura Multi-Serial + Relés MQTT/multímetro, Saúde Solar + Autonomia 18650 + Intervalo child 254, Auditoria de Contratos Cruzados, Estufa A x B / Paridade Backend e Relatório Formal GO/NO-GO), indicando qual código chamar para iniciar cada um."
+
+[[agent.menu]]
 code = "BENCH"
 description = "Conduzir protocolo de bancada física SM-7 (pré-PCBA, M360-LP, M360-ACT, M360-GW, M360-RF)"
 prompt = "Read `{skill-root}/references/bench-and-field-qa.md` fully and guide the physical bench verification checklist."
