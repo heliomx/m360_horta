@@ -73,7 +73,12 @@ Só depende da biblioteca padrão do Python 3.
    - ACK Handling: `node src/DRY/horta/nodered/tools/test_ack_tab.mjs`
      (critério de confirmação, Caixa Postal, REPRESENT, timeout de nó);
    - Irrigação, Solenóides, Bombas: `node src/DRY/horta/nodered/tools/test_irrigacao_tab.mjs`
-     (Reconciliador, prazos de rega, Motor B, fuso, painel manual e feedback dos botões).
+     (Reconciliador, prazos de rega, Motor B, fuso, painel manual e feedback dos botões);
+   - MQTT, Telegram Bot Interativo, IA Repórter: `node src/DRY/horta/nodered/tools/test_mqtt_telegram_ia.mjs`
+     (injects de teste, Watchdog, convite do bot, boletim, Radar D-1 e envio do relatório).
+
+   Rodar também com `TZ=UTC` antes do comando: o servidor roda em container, e
+   o fuso do processo não pode mudar a hora dos boletins e das regras.
 5. `deploy --tab <ID>` apenas das abas que você alterou.
 6. `diff` de novo para confirmar que as abas alvo ficaram idênticas.
 7. Commitar o `flows.json` no mesmo estado que subiu.

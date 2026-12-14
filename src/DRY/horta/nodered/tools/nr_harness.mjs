@@ -5,7 +5,8 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const FLOWS = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'flows.json'), 'utf-8'));
+// NR_FLOWS aponta outro arquivo (p.ex. o flows.json do HEAD, para provar que o teste pega o defeito).
+const FLOWS = JSON.parse(fs.readFileSync(process.env.NR_FLOWS || path.join(HERE, '..', 'flows.json'), 'utf-8'));
 export const byId = Object.fromEntries(FLOWS.map((n) => [n.id, n]));
 
 export function store(initial = {}) {
@@ -43,18 +44,22 @@ export function ambiente(envVars = {}) {
     };
 }
 
-// Executa o no `id` com `msg`. Devolve { ret, sent }: o valor retornado e cada node.send().
+// Executa o no `id` com `msg`. Devolve { ret, sent, warns, errors }: o valor
+// retornado, cada node.send() e o texto de cada node.warn()/node.error().
 export function rodar(env, id, msg) {
     const def = byId[id];
     if (!def) throw new Error('no inexistente no flows.json: ' + id);
     const sent = [];
+    const warns = [];
+    const errors = [];
     const ctx = (env.contexts[id] ||= store());
-    const node = { send: (x) => sent.push(x), warn() {}, error() {}, status() {}, log() {} };
+    const node = { send: (x) => sent.push(x), warn: (t) => warns.push(String(t)),
+        error: (t) => errors.push(String(t)), status() {}, log() {} };
     const fn = new Function('msg', 'node', 'context', 'flow', 'global', 'env', 'setTimeout', 'clearTimeout',
         def.func);
     const ret = fn(msg, node, ctx, env.flow, env.global, { get: (k) => env.envVars[k] },
         env.setTimeout, env.clearTimeout);
-    return { ret, sent };
+    return { ret, sent, warns, errors };
 }
 
 // Todas as mensagens que sairam pela porta `porta` (retorno + node.send).
