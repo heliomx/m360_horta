@@ -43,3 +43,24 @@ Para validar comunicação ponta a ponta em bancada com **Gateway**, **Nó Atuad
      - **Uplink:** `Nó LP` (serial) -> rádio -> `Gateway` (serial) -> `MQTT / Node-RED` (`present()`, leituras e bateria).
      - **Downlink + Eco:** `Node-RED / MQTT` -> `Gateway` (serial) -> rádio -> `Nó ACT` (serial) -> **eco de aplicação (`ack=0`, `V_STATUS=2`)** de volta ao `Node-RED` (confirmar também `command_send_failed` = 0 e zero relés fechando no boot).
 4. **Entrega:** consolidar evidências na matriz `Item | Critério | Medido | Evidência | Status` e emitir veredito **GO / GO CONDICIONADO / NO-GO**.
+
+## 5. Diagnóstico de Saúde da Alimentação Solar de Nó LP (Painel + TP4056/TP4050 + 18650)
+
+Baseado em `hardware/ARQUITETURA_FAMILIA.md` §4.1 e `src/DRY/horta/nos/04noodeSolarMini/esquema_eletrico.md` (cadeia canônica: `Painel Solar 6 V -> Diodo 1N4007 -> Módulo TP4056/TP4050 com DW01 + FS8205A (6 terminais: IN±, B±, OUT±) -> Célula 18650 -> J_VIN da M360-LP`).
+
+### Pontos de medição (multímetro em bancada ou campo) e critérios
+
+| Ponto | Faixa saudável (GO) | Atenção (GO CONDICIONADO) | Falha / Risco (NO-GO) | O que revela |
+|---|---|---|---|---|
+| **Painel em aberto (`V_oc`)** | `6,0 – 7,5 V` ao sol | `4,8 – 5,9 V` (nublado/sombra) | `< 4,5 V` ao sol pleno ou `> 8,2 V` | Painel degradado, sombra excessiva ou tensão aberta perigosa no frio (+0,3 %/°C) |
+| **Entrada do carregador (`IN+ / IN-`)** | `4,5 – 6,8 V` sob sol (após 1N4007) | `4,1 – 4,49 V` (carga fraca/lenta) ou `6,9 – 7,5 V` | `< 4,0 V` sob sol (não carrega) ou **`> 7,5 V`** (máx. absoluto TP4056 = `8,0 V`) | Queda do 1N4007 esperada: `0,5 – 0,8 V` sob carga. Se `V_IN ≈ V_oc > 7,2 V`, diodo ausente ou em curto |
+| **Bateria 18650 (`B+ / B-`)** | `3,60 – 4,22 V` (`4,10 – 4,22 V` cheia) | `3,31 – 3,59 V` (baixa; ainda regula 3,3 V) ou `3,00 – 3,30 V` (LDO MCP1700 em dropout) | **`> 4,25 V`** (sobrecarga perigosa) ou **`< 3,00 V`** (abaixo de `LP_VBAT_CUTOFF`; `< 2,50 V` = DW01 cortou / célula danificada) | Estado de carga (SoC), saúde da célula e margem contra laço de reset no BOD `2,7 V` durante TX de 120 mA |
+| **Saída protegida (`OUT+ / OUT-`) vs. `B±`** | `\|V_bat - V_out\| <= 0,05 V` | `0,06 – 0,15 V` (conferir fiação/porta-bateria) | **`V_out ≈ 0 V` com `V_bat >= 3,0 V`** (DW01 travado ou 8205A aberto) ou queda `> 0,15 V` | Saúde do circuito de proteção `DW01 + FS8205A` e resistência série do porta-pilha (causa reset em TX) |
+| **Regulador da M360-LP (`VCC 3,3 V`)** *(se medido)* | `3,25 – 3,35 V` (com `V_bat >= 3,4 V`) | Acompanha `V_bat` se `3,00 – 3,30 V` | `< 3,0 V` com `V_bat >= 3,5 V` ou `> 3,5 V` | Saúde do `MCP1700` ou curto/sobrecarga na placa LP |
+| **Telemetria `child 255` vs. `B±`** *(se informado)* | Erro `<= 0,10 V` | Erro `0,11 – 0,20 V` (recalibrar A6/bandgap) | Erro `> 0,20 V` ou leitura travada em `3,3 V` abaixo de `3,3 V` | Valida calibração do divisor `2 MΩ / 1 MΩ` + correção bandgap (`ARQUITETURA_FAMILIA.md` §4.1) |
+
+### Verificações complementares obrigatórias
+- **Tipo do módulo:** confirmar 6 terminais (`IN±`, `B±`, `OUT±` com DW01 + 8205A). Módulo de 4 terminais (sem proteção) ou `18650 Battery Shield V3` (com boost) = **NO-GO** na `M360-LP`.
+- **Estado dos LEDs do TP4056 + condição de iluminação:** cruzar `V_IN` e `V_bat` com LED vermelho (carregando), LED azul/verde (cheia/standby) e se a medição foi ao sol, na sombra ou sem painel.
+- **Temperatura da célula:** nunca aprovar caixa fechada com 18650 exposta ao sol direto (carregar Li-ion acima de ~45 °C degrada rapidamente a célula; pino `TEMP` vem aterrado nesses módulos).
+- **Entrega:** responder sempre na matriz `Item | Critério | Medido | Evidência | Status`, apontar a causa provável de qualquer anomalia (painel, diodo, TP4056, DW01/8205A, porta-pilha ou célula 18650) e fechar com veredito **GO / GO CONDICIONADO / NO-GO**.

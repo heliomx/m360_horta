@@ -34,6 +34,11 @@ description = "Executar captura multi-serial simultânea em bancada (Gateway + N
 prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 4, confirm the electrical safety lock, list active COM ports, run simultaneous 115200-baud read-only capture via `uv run --with pyserial` correlated with live Node-RED MQTT logs, and report Item | Critério | Medido | Evidência | Status with GO/NO-GO."
 
 [[agent.menu]]
+code = "POWER"
+description = "Avaliar saúde da alimentação solar de nó LP a partir das leituras em volts (painel solar + TP4056/TP4050 com DW01 + bateria 18650 + OUT±/VCC)"
+prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 5 and evaluate the user's voltage readings for solar panel, TP4056/TP4050 charger (IN±, B±, OUT±), 18650 cell and LP VCC/telemetry, producing an Item | Critério | Medido | Evidência | Status matrix and GO / GO CONDICIONADO / NO-GO verdict."
+
+[[agent.menu]]
 code = "AUDIT"
 description = "Executar auditoria determinística somente leitura de contratos cruzados (inventario.md <-> firmware <-> flows.json)"
 prompt = "Execute `uv run \"{skill-root}/scripts/audit_contracts.py\" --project-root \"{project-root}\"` (somente leitura) e interprete o relatório JSON apontando divergências exatas por nó e childId."
