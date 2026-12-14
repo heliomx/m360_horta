@@ -19,7 +19,7 @@ _Regras que um agente erraria sem aviso. O detalhe vive nos documentos apontados
 | Produto, escopo, FRs | `_bmad-output/planning-artifacts/prds/prd-m360_horta-2026-10-17/prd.md` |
 | Decisões de arquitetura (AD-1 a AD-22) | `_bmad-output/planning-artifacts/architecture/architecture-m360_horta-2026-10-17/ARCHITECTURE-SPINE.md` |
 | Épicos e histórias | `_bmad-output/planning-artifacts/epics.md` |
-| Backend que substitui o Node-RED | `docs/especificacao-backend-m360.md` (v1.3; ajustes pendentes listados no spine) |
+| Backend que substitui o Node-RED | `_bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md` e `PRD-Backend-requisitos.md` (v2.0, substitui a spec v1.3) |
 | Nós, children, escalas (contrato com a plataforma) | `src/DRY/horta/inventario.md` |
 | Placas M360 | `hardware/ARQUITETURA_FAMILIA.md` |
 | Regras de código e armadilhas | `CLAUDE.md`; nós e gateway: `.agent/skills/bmad-mysensors-node-coding/SKILL.md`; KiCad: `.agent/skills/m360-kicad-hardware-workflow/SKILL.md` |

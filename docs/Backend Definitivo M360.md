@@ -5,7 +5,7 @@
 > ele faz hoje está inventariado aqui, junto com o contrato que o firmware impõe
 > e os modos de falha que já custaram sessões de debugging.
 >
-> **Especificação normativa da implementação:** [`especificacao-backend-m360.md`](especificacao-backend-m360.md)
+> **Especificação normativa da implementação:** [`PRD-Backend-requisitos.md`](../_bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend-requisitos.md) (substitui a `especificacao-backend-m360.md` v1.3)
 > (2026-10-14). Este guia segue como referência de lições; os requisitos, o modelo de
 > dados, os parâmetros e o plano de migração estão lá.
 

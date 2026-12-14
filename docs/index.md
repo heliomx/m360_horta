@@ -12,7 +12,8 @@ Os documentos de planejamento vivem em `_bmad-output/planning-artifacts/`. Os an
 
 ## Especificações normativas
 
-- **[especificacao-backend-m360.md](./especificacao-backend-m360.md)** — backend substituto do Node-RED, v1.3: RFs, esquema, migração, provisionamento
+- **[PRD-Backend.md](../_bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md)** — backend substituto do Node-RED (2026-12-14): PRD, [requisitos v2.0](../_bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend-requisitos.md), catálogo de comportamentos, contrato MQTT, plano de migração e ADRs
+- [especificacao-backend-m360.md](./especificacao-backend-m360.md) — **substituída** pelo PRD-Backend; v1.3, só histórico
 - **[motor_agroclimatico_manejo360.md](./motor_agroclimatico_manejo360.md)** — motor de rega do Canteiro B; clima e profundidades defasados (ver addendum §2)
 
 ## Experimento de campo (MVP)

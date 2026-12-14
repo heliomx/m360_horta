@@ -7,7 +7,7 @@ sources:
 companions:
   - _bmad-output/initiative-m360-horta/architecture-m360_horta-2026-10-17/architecture-m360_horta-2026-10-17.md
   - _bmad-output/initiative-m360-horta/implementation-readiness-report-2026-10-17/implementation-readiness-report-2026-10-17.md
-  - docs/especificacao-backend-m360.md
+  - _bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md
   - hardware/ARQUITETURA_FAMILIA.md
   - src/DRY/horta/inventario.md
 status: in-progress
@@ -118,7 +118,8 @@ O técnico/pesquisador opera a estufa piloto em placas M360 confiáveis e backen
 - prd — _bmad-output/initiative-m360-horta/prd-m360_horta-2026-10-17/addendum.md, full
 - architecture — _bmad-output/initiative-m360-horta/architecture-m360_horta-2026-10-17/architecture-m360_horta-2026-10-17.md, full
 - readiness — _bmad-output/initiative-m360-horta/implementation-readiness-report-2026-10-17/implementation-readiness-report-2026-10-17.md, full
-- companion — docs/especificacao-backend-m360.md, v1.3
+- companion — _bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md, full (substitui docs/especificacao-backend-m360.md v1.3)
+- companion — _bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend-requisitos.md, v2.0
 - companion — hardware/ARQUITETURA_FAMILIA.md, full
 - companion — src/DRY/horta/inventario.md, full
 
