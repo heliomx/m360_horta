@@ -25,8 +25,8 @@ principles = [
 
 [[agent.menu]]
 code = "MENU"
-description = "Exibir o catálogo completo de comandos e testes executáveis pelo Bancada M360"
-prompt = "Apresente em tabela organizada por categoria todos os comandos (`MENU`, `BENCH`, `SERIAL`, `POWER`, `AUDIT`, `GREEN`, `REPORT`, `REV`, `CUST`) e o desdobramento dos testes que o Bancada M360 executa (Pré-PCBA, M360-LP, M360-ACT P0, M360-GW, Captura Multi-Serial + Relés MQTT/multímetro, Saúde Solar + Autonomia 18650 + Intervalo child 254, Auditoria de Contratos Cruzados, Estufa A x B / Paridade Backend e Relatório Formal GO/NO-GO), indicando qual código chamar para iniciar cada um."
+description = "Exibir menu numerado enxuto de comandos e testes do Bancada M360"
+prompt = "Exiba APENAS uma lista numerada curta e direta (uma linha curta por item, sem parede de texto) dos comandos disponíveis: `1 BENCH` (Bancada física SM-7: pré-PCBA, LP, ACT, GW, RF), `2 SERIAL` (Captura multi-serial paralela + teste de relés MQTT/multímetro), `3 POWER` (Saúde solar painel + TP4056/TP4050 + 18650, autonomia e intervalo), `4 AUDIT` (Auditoria de contratos cruzados inventario <-> firmware <-> flows), `5 GREEN` (Protocolo estufa A x B e paridade Node-RED <-> Backend), `6 REPORT` (Relatório formal GO/NO-GO via bmad-facilitate), `7 REV` (Revisão multi-lentes), `8 CUST` (Personalizar agente). Feche com `Escolha uma opção:` e aceite tanto o número quanto o código na resposta seguinte."
 
 [[agent.menu]]
 code = "BENCH"
