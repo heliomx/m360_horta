@@ -6,13 +6,13 @@ stepsCompleted: [step-01-document-discovery, step-02-prd-analysis, step-03-epic-
 mode: autonomo (rascunho; nenhum menu apresentado ao usuário; todo "C" tratado como selecionado)
 filesIncluded:
   prd:
-    - _bmad-output/planning-artifacts/prds/prd-m360_horta-2026-10-17/prd.md
-    - _bmad-output/planning-artifacts/prds/prd-m360_horta-2026-10-17/addendum.md
+    - _bmad-output/initiative-m360-horta/prd-m360_horta-2026-10-17/prd-m360_horta-2026-10-17.md
+    - _bmad-output/initiative-m360-horta/prd-m360_horta-2026-10-17/addendum.md
   architecture:
-    - _bmad-output/planning-artifacts/architecture/architecture-m360_horta-2026-10-17/ARCHITECTURE-SPINE.md
+    - _bmad-output/initiative-m360-horta/architecture-m360_horta-2026-10-17/architecture-m360_horta-2026-10-17.md
     - docs/especificacao-backend-m360.md (v1.3, companheira normativa)
   epics:
-    - _bmad-output/planning-artifacts/epics.md
+    - _bmad-output/initiative-m360-horta/archive-v6/epics.md
   ux: []
   contexto_brownfield:
     - project-context.md
@@ -52,7 +52,7 @@ filesIncluded:
 
 ### Épicos e histórias
 
-- `planning-artifacts/epics.md` (40,5 KB, 17/10 12:37) — **documento avaliado**, 11 épicos.
+- `_bmad-output/initiative-m360-horta/archive-v6/epics.md` (40,5 KB, 17/10 12:37) — **documento avaliado**, 11 épicos.
 - Os arquivos antigos `2-1-…md` e `2-2-…md` estão apagados no Git e substituídos.
 
 ### UX

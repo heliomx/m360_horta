@@ -11,7 +11,7 @@ created: '2026-10-17'
 updated: '2026-10-17'
 binds: [F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16]
 sources:
-  - _bmad-output/planning-artifacts/prds/prd-m360_horta-2026-10-17/prd.md
+  - _bmad-output/initiative-m360-horta/prd-m360_horta-2026-10-17/prd-m360_horta-2026-10-17.md
   - docs/especificacao-backend-m360.md (v1.3)
   - hardware/ARQUITETURA_FAMILIA.md
   - src/DRY/horta/inventario.md

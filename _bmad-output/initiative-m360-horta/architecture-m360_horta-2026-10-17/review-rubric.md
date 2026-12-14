@@ -1,6 +1,6 @@
 ---
 title: 'Revisão do Architecture Spine — M360 Horta (2026-10-17)'
-target: ARCHITECTURE-SPINE.md
+target: architecture-m360_horta-2026-10-17.md
 reviewed: '2026-10-17'
 verdict: 'revisar antes de liberar para épicos'
 counts: { critical: 0, high: 5, medium: 11, low: 7 }

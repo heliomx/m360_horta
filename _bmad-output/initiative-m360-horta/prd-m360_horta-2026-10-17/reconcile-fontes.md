@@ -1,6 +1,6 @@
 ---
 title: "Reconciliação do PRD com as fontes"
-prd: prd.md + addendum.md (draft de 2026-10-17)
+prd: prd-m360_horta-2026-10-17.md + addendum.md (draft de 2026-10-17)
 data: 2026-10-17
 escopo: só leitura; o PRD não foi editado
 ---

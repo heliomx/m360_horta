@@ -1,6 +1,6 @@
 ---
 type: review-adversarial
-target: ARCHITECTURE-SPINE.md (M360 Horta — sistema, 2026-10-17, draft)
+target: architecture-m360_horta-2026-10-17.md (M360 Horta — sistema, 2026-10-17, draft)
 method: pares de unidades um nível abaixo que obedecem a todos os ADs ao pé da letra e ainda assim montam um sistema incompatível
 created: '2026-10-17'
 status: para triagem do arquiteto (o spine não foi editado)
