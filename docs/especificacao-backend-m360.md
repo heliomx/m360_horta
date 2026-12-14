@@ -1,7 +1,13 @@
 # Especificação do Backend M360 Horta (substituto do Node-RED)
 
 **Versão:** 1.3 — 2026-10-17 (1.1: seção 15, provisionamento; 1.2: D-09 com grade de 64 canais; 1.3: reed das placas M360 — eventos `factory_reset`, `REJOIN`, leitura forçada; fonte de clima = Nó 4; RF-PRV-09 conforme o firmware)
-**Status:** proposta para aprovação do dono do projeto
+**Status:** **substituída** em 2026-12-14 — mantida só como histórico
+
+> **Não use este documento como referência.** Ele foi substituído pelo
+> [PRD-Backend](../_bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend.md) e pelos
+> [requisitos detalhados v2.0](../_bmad-output/initiative-m360-horta/prd-backend-2026-12-14/PRD-Backend-requisitos.md), que partem
+> desta v1.3 e a corrigem com a análise reversa do `flows.json` (multi-gateway 0001/0002,
+> caixa postal, eco de aplicação, decisões ADR-01..06). Os IDs `RF-*` foram mantidos lá.
 **Escopo:** backend que assume todas as funções hoje executadas pelo Node-RED
 (`src/DRY/horta/nodered/flows.json`), com o Node-RED desativado ao final da migração.
 
