@@ -1,7 +1,8 @@
 ---
 type: migration
 title: "Migração BMAD method v6 → v7 — m360_horta"
-status: draft
+status: done
+completed: 2026-12-14
 created: 2026-12-14
 module: method
 from: "6"
@@ -26,7 +27,7 @@ to: "7"
 | Repositório (`workspace`) | Não — manter tudo no repositório único `m360_horta` (`monorepo`) | Sem separação de histórico git nem movimentação do checkout |
 | História em `review` (`3-5-failsafe-sobre-o-tempo-continuo-ligado`) | Migrar direto preservando como plano `in-review` no Épico 3 | Implementada em 2026-10-17; aguarda apenas gravação e teste físico em bancada/campo |
 | Spec avulsa (`spec-estabilizar-contratos-configuracao-m360.md`, 2026-06-21) | Mover para `_bmad-output/archive/` | Spec anterior à refatoração atual (`src/DRY/gateway/ngm/` já não existe) |
-| Demais build records não iniciados | Sem arquivos individuais de história em `implementation-artifacts/` (todas as 64 histórias vivem em `epics.md` + `sprint-status.yaml`) | Histórias `done` e `backlog` viram entradas em `tickets.toml` (e planos mínimos para as que têm status além de `backlog`, conforme regra de *Build records*) |
+| Demais build records não iniciados | Sem arquivos individuais de história em `implementation-artifacts/` (todas as 72 histórias vivem em `epics.md` + `sprint-status.yaml`) | Histórias `done` e `backlog` viram entradas em `tickets.toml` (e planos mínimos para as 15 que têm status além de `backlog`, conforme regra de *Build records*) |
 
 ---
 
@@ -71,7 +72,7 @@ to: "7"
 
 ---
 
-## 5. Árvore de Tickets v7 (11 Épicos · 64 Histórias)
+## 5. Árvore de Tickets v7 (11 Épicos · 72 Histórias)
 
 > **Regra de Build Records (sem arquivo de história em v6):** conforme `migration-1.toml`, histórias em `backlog` ficam apenas como `[[entry]]` em `tickets.toml` (mantendo critérios originais na descrição). Histórias cujo rastreamento em `sprint-status.yaml` já passou de `backlog` (`done` ou `review`), mas não possuem arquivo individual de build record no v6, recebem um **plano mínimo** (`story-<slug>-plan.md`) com o status mapeado (`done` ou `in-review`), `type: feature` (ou `bugfix` na 3.5), sem `baseline_revision` inventado (listadas como baseline ausente no relatório final) e indicando que o registro original v6 estava ausente.
 
@@ -84,7 +85,7 @@ to: "7"
 | 3 | `epic-placas-m360-em-campo` | Placas M360 em campo | `in-progress` | — | 13 (`3.1`–`3.4` `done`; **`3.5` `in-review`**; `3.6`–`3.13` `backlog`) |
 | 4 | `epic-historico-e-vigilancia-confiaveis` | Histórico e vigilância confiáveis | *(backlog)* | — | 13 (`4.0`–`4.12`: todas `backlog`) |
 | 5 | `epic-comandos-confirmados-pelo-eco` | Comandos confirmados pelo eco | *(backlog)* | `epic-historico-e-vigilancia-confiaveis` | 7 (`5.1`–`5.7`: todas `backlog`; `5.6` depende de `3.5`) |
-| 6 | `epic-irrigacao-duravel-a-x-b` | Irrigação durável A × B | *(backlog)* | `epic-comandos-confirmados-pelo-eco` | 8 (`6.1`–`6.8`: todas `backlog`) |
+| 6 | `epic-irrigacao-duravel-a-b` | Irrigação durável A × B | *(backlog)* | `epic-comandos-confirmados-pelo-eco` | 8 (`6.1`–`6.8`: todas `backlog`) |
 | 7 | `epic-avisos-e-relatorios-no-telegram` | Avisos e relatórios no Telegram | *(backlog)* | `epic-irrigacao-duravel-a-x-b` | 3 (`7.1`–`7.3`: todas `backlog`) |
 | 8 | `epic-indicadores-do-experimento-e-corte-do-node-red` | Indicadores do experimento e corte do Node-RED | *(backlog)* | `epic-avisos-e-relatorios-no-telegram` | 3 (`8.1`–`8.3`: todas `backlog`) |
 | 9 | `epic-radio-por-propriedade-e-gateway-seguro` | Rádio por propriedade e gateway seguro | *(backlog)* | `epic-placas-m360-em-campo` | 4 (`9.1`–`9.4`: todas `backlog`; `9.2` depende de `3.13`) |
@@ -96,7 +97,7 @@ to: "7"
 - **Épico 1 (`done`):** `1.1` (`story-lib-m360-dry-como-motor-unico-plan.md`), `1.2` (`story-nos-de-solo-1-e-2-plan.md`), `1.3` (`story-no-4-de-clima-solar-plan.md`), `1.4` (`story-no-99-atuador-com-failsafe-plan.md`), `1.5` (`story-gateway-nativo-com-validacao-e-portal-plan.md`), `1.6` (`story-diagnostico-do-enlace-de-radio-plan.md`) — todos `status: done`, `type: feature`.
 - **Épico 2 (`done`):** `2.1` (`story-irrigacao-a-por-timer-e-b-plan.md`), `2.2` (`story-confirmacao-pelo-eco-no-sincronizador-plan.md`), `2.3` (`story-fonte-de-clima-no-no-4-plan.md`), `2.4` (`story-telegram-boletim-e-relatorio-diario-plan.md`) — todos `status: done`, `type: feature`.
 - **Épico 3 (`in-progress`):** `3.1` (`story-projeto-das-quatro-placas-plan.md`), `3.2` (`story-firmware-comum-da-m360-lp-plan.md`), `3.3` (`story-firmware-da-act-e-da-gw-plan.md`), `3.4` (`story-manutencao-por-ima-nas-tres-placas-plan.md`) — `status: done`, `type: feature`; **`3.5` (`story-failsafe-sobre-o-tempo-continuo-ligado-plan.md`) — `status: in-review`, `type: bugfix`**.
-- **Demais 49 histórias (`3.6`–`3.13` e Épicos `4`–`11`):** permanecem como entradas `[[entry]]` em `tickets.toml` sem arquivo de plano, preservando `v6_key`, `covers`, `after`, `description` (com critérios originais) e `verify`.
+- **Demais 57 histórias (`3.6`–`3.13` e Épicos `4`–`11`):** permanecem como entradas `[[entry]]` em `tickets.toml` sem arquivo de plano, preservando `v6_key`, `covers`, `after`, `description` (com critérios originais) e `verify`.
 
 ---
 
@@ -113,6 +114,37 @@ to: "7"
 
 ---
 
-## 7. Checklist de Verificação (pendente de execução)
+## 7. Checklist de Verificação (14/14 aprovados em 2026-12-14)
 
-Os 14 itens do `checklist` de `migration-1.toml` serão verificados e registrados nesta seção após a execução dos passos 6 a 14.
+| # | Item do `migration-1.toml` | Resultado | Evidência |
+|---|---|---|---|
+| 1 | Todos os 22 arquivos de origem alocados ou listados como deixados no lugar | **PASS** | 17 movidos (`initiative-m360-horta/`, `archive-v6/`, `archive/`) + 5 legados não reconhecidos listados na §4 em `implementation-artifacts/` |
+| 2 | Pastas de documentos mantiveram nome v6, todos os arquivos e main file renomeado; `initiative-m360-horta/`, `backlog/` (`.gitkeep`) e `archive/` existem | **PASS** | `prd-m360_horta-2026-10-17/`, `architecture-m360_horta-2026-10-17/`, `implementation-readiness-report-2026-10-17/`, `backlog/.gitkeep`, `archive/` verificados |
+| 3 | Versões datadas/numeradas preservadas sob nomes próprios | **PASS** | Nenhuma versão datada foi descartada sem aprovação |
+| 4 | `tickets.py status _bmad-output/initiative-m360-horta` sai com código 0 e contagem bate com fontes arquivadas | **PASS** | Exit 0; `total: 72` (`14 done`, `1 review`, `57 planned`) idêntico a `archive-v6/sprint-status.yaml` e `archive-v6/epics.md` |
+| 5 | Cada história virou uma entrada, nenhum arquivo de história em épico foi criado e `tickets.py find` resolve todos os 15 planos | **PASS** | `tickets.py find` testado em `1.1`–`1.6`, `2.1`–`2.4`, `3.1`–`3.5` (15/15 resolvidos) |
+| 6 | Cada plano tem `type` de build e `status` mapeado (`done`→`done`, `review`→`in-review`), sem baselines inventados | **PASS** | 14 `done` (`feature`) + 1 `in-review` (`3.5`, `bugfix`); baselines ausentes divulgados abaixo |
+| 7 | Cobertura completa de `covers` (iniciativa → épicos → entradas) e mapa do PRD 100% coberto | **PASS** | `tickets.py trace`: `clean: true`, `declared: 61`, `uncovered: 0`, `dangling: 0` |
+| 8 | Nenhuma pasta pré-release `spec-<slug>/` com `spec-<slug>.md` restante | **PASS** | Não havia pastas 6.13 pré-release; `0` ocorrências |
+| 9 | Todos os caminhos vivos em `sources:`, `companions:`, `filesIncluded` e links internos resolvem | **PASS** | Caminhos reescritos no commit `d700734`; referências históricas já mortas em v6 listadas à parte abaixo |
+| 10 | `_bmad/custom/config.user.toml` define `active_initiative` e `core.output_folder` resolve para `_bmad-output` | **PASS** | `resolve_config.py`: `core.active_initiative = "initiative-m360-horta"`, `core.output_folder = "{project-root}/_bmad-output"` |
+| 11 | Nenhuma chave de configuração de módulo ficou apontando para pasta antiga | **PASS** | Chaves `modules.bmm.*` limpas pelo `migrate_v6.py --clean`; `setup.py --status` em `current: true` |
+| 12 | Repositório único mantido, sem rastreamento duplo e `setup.py --status` atual | **PASS** | `monorepo`, `current: true`, `shared_scripts: current` |
+| 13 | `.v6-v7-migration-backup-20261214-0811/` mantém os 22 arquivos de `_bmad-output` + `_bmad/` e não entra em nenhum commit | **PASS** | `22/22` arquivos verificados; `git ls-files .v6-v7-migration-backup-20261214-0811` vazio |
+| 14 | Plano registra todas as perguntas, respostas, caminho do backup, arquivos e resultados | **PASS** | Registrado nas §§1–7 |
+
+### Baselines ausentes divulgados (15 planos mínimos)
+Nenhuma história possuía arquivo de build record individual no v6, portanto nenhum `baseline_revision` foi inferido a partir do `HEAD` atual para os 15 planos mínimos: `1.1`, `1.2`, `1.3`, `1.4`, `1.5`, `1.6`, `2.1`, `2.2`, `2.3`, `2.4`, `3.1`, `3.2`, `3.3`, `3.4` e `3.5`.
+
+### Referências históricas já mortas no v6 (mantidas como histórico, não quebradas pela migração)
+- `_bmad-output/planning-artifacts/prd.md` e `docs/prd.md` (PRDs antigos de junho/2026 já removidos antes da migração, citados em `supersedes:` e notas de reconciliação).
+- `feat/firmware-generico-autoconfig:_bmad-output/planning-artifacts/architecture/architecture-m360_horta-2026-09-08/ARCHITECTURE-SPINE.md` (referência histórica de outra branch Git).
+- `docs/architecture.md` (citado em `supersedes:` no Architecture Spine).
+
+### Commits isolados na branch `hw/m360-rf-tht` (sem `git push`)
+- `d9351a9` — `hw(m360-rf): adicionar variantes M360-RF-FS e M360-RF-THT e footprint SMA`
+- `98e169a` — `chore(bmad): concluir setup v7, remover skills v6 e registrar plano de migração`
+- `ed74716` — `chore(bmad-migrate): step 7 - mover documentos de planejamento para initiative-m360-horta`
+- `7e3cf1d` — `chore(bmad-migrate): step 8 - gerar árvore de tickets v7 e arquivar fontes v6`
+- `3dec22d` — `chore(bmad-migrate): step 11 - mover deferred-work e arquivar spec avulsa`
+- `d700734` — `chore(bmad-migrate): step 13 - reescrever caminhos internos na iniciativa`
