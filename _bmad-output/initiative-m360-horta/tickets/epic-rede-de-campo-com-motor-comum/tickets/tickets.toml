@@ -1,0 +1,122 @@
+# Histórias do Épico 1 (Rede de campo com motor comum) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Lib M360-DRY como motor único"
+description = """
+Como desenvolvedor de firmware, quero um motor comum de ciclo de vida, para criar um nó declarando só seus sensores e drivers.
+
+Critérios de aceite (v6):
+**Dado** um nó com `NODE_ITEMS[]` e callbacks `onRead`/`onWrite`
+**Quando** ele compila com a lib M360-DRY 2.2.0
+**Então** o nó apresenta seus children, lê, envia por mudança ou a cada 10 ciclos e trata intervalo, `FORCE_UPDATE`, `REPRESENT` e `DEBUG_NET`
+**E** `pio check -e check_m360_dry` sai sem defeitos.
+"""
+verify = "o nó apresenta seus children, lê, envia por mudança ou a cada 10 ciclos e trata intervalo, `FORCE_UPDATE`, `REPRESENT` e `DEBUG_NET`; `pio check -e check_m360_dry` sai sem defeitos."
+covers = ["R9", "R16"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-1-lib-m360-dry-como-motor-unico"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Nós de solo 1 e 2"
+description = """
+Como técnico, quero seis sondas por canteiro, para ver a umidade em três distâncias e duas profundidades.
+
+Critérios de aceite (v6):
+**Dado** os Nós 1 e 2 em fonte fixa
+**Quando** o ciclo de leitura roda
+**Então** cada sonda publica ADC bruto 0–1023 no child correspondente do inventário
+**E** as sondas só recebem energia durante a varredura.
+"""
+verify = "cada sonda publica ADC bruto 0–1023 no child correspondente do inventário; as sondas só recebem energia durante a varredura."
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-2-nos-de-solo-1-e-2"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Nó 4 de clima solar"
+description = """
+Como técnico, quero um nó solar de clima, para alimentar o motor do B, o relatório e o `/status`.
+
+Critérios de aceite (v6):
+**Dado** o Nó 4 em `LOW_POWER`
+**Quando** ele acorda a cada 30 minutos
+**Então** publica temperatura e umidade do ar (11/12), temperatura do solo e bateria (255).
+"""
+verify = "publica temperatura e umidade do ar (11/12), temperatura do solo e bateria (255)."
+covers = ["R3", "R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-3-no-4-de-clima-solar"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Nó 99 atuador com failsafe"
+description = """
+Como técnico, quero um atuador que nunca deixe uma carga ligada esquecida, para regar sem medo de alagar.
+
+Critérios de aceite (v6):
+**Dado** o Nó 99 com 7 canais no MUX e 2 bombas
+**Quando** um canal é ligado com outro já ativo
+**Então** o anterior é desligado e ecoado antes do eco do novo
+**E** um único ON desliga sozinho em 600 s nas solenóides e em 120 s nas peristálticas, sem gateway
+**E** a vazão é lida por interrupção e publicada em L/min.
+"""
+verify = "o anterior é desligado e ecoado antes do eco do novo; um único ON desliga sozinho em 600 s nas solenóides e em 120 s nas peristálticas, sem gateway; a vazão é lida por interrupção e publicada em L/min."
+covers = ["R4", "R5", "R6", "R7", "R8"]
+after = []
+hitl = false
+risk = "high"
+v6_key = "1-4-no-99-atuador-com-failsafe"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Gateway nativo com validação e portal"
+description = """
+Como instalador, quero um gateway que valide comandos e se configure pelo celular, para instalar sem regravar firmware.
+
+Critérios de aceite (v6):
+**Dado** o gateway Horta em modo nativo
+**Quando** ele recebe um comando com segmento inválido ou payload de `V_STATUS` diferente de `\"0\"`/`\"1\"`
+**Então** publica `command_rejected` com motivo e não transmite
+**E** sem configuração válida, ou com A0 em GND no boot, sobe o AP `M360-Config`
+**E** publica heartbeat a cada 60 s e eventos de nó descoberto, perdido e reconectado.
+"""
+verify = "publica `command_rejected` com motivo e não transmite; sem configuração válida, ou com A0 em GND no boot, sobe o AP `M360-Config`; publica heartbeat a cada 60 s e eventos de nó descoberto, perdido e reconectado."
+covers = ["R12", "R13", "R14", "R15"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-5-gateway-nativo-com-validacao-e-portal"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Diagnóstico do enlace de rádio"
+description = """
+Como técnico, quero distinguir falha de transmissor de falha de receptor, para não caçar defeito no firmware errado.
+
+Critérios de aceite (v6):
+**Dado** o env `nano_99reles_diag`
+**Quando** ele roda com o gateway
+**Então** o nó registra uptime, RAM livre e sonda de TX
+**E** o canal 76 entrega 38/38 com o rádio do gateway em bom estado.
+"""
+verify = "o nó registra uptime, RAM livre e sonda de TX; o canal 76 entrega 38/38 com o rádio do gateway em bom estado."
+covers = ["R10", "R11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "1-6-diagnostico-do-enlace-de-radio"

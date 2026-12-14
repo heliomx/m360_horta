@@ -1,0 +1,168 @@
+# Histórias do Épico 10 (Várias propriedades numa plataforma) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Instalações e isolamento"
+description = """
+Como administrador, quero cadastrar instalações isoladas, para atender várias propriedades numa instância.
+
+Critérios de aceite (v6):
+**Dado** duas instalações com prefixos diferentes no simulador
+**Quando** ambas publicam e recebem comandos
+**Então** nenhum nó, comando, regra ou alerta vaza entre elas
+**E** o código do prefixo tem até 7 caracteres `[A-Za-z0-9]`, é atribuído pela plataforma e é recusado se duplicado na UF.
+"""
+verify = "nenhum nó, comando, regra ou alerta vaza entre elas; o código do prefixo tem até 7 caracteres `[A-Za-z0-9]`, é atribuído pela plataforma e é recusado se duplicado na UF."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-1-instalacoes-e-isolamento"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Descoberta e estados da instalação"
+description = """
+Como administrador, quero que um gateway novo apareça como pendente, para confirmar antes de qualquer comando.
+
+Critérios de aceite (v6):
+**Dado** gateways com o firmware da 9.1 e tráfego num prefixo desconhecido
+**Quando** o backend o recebe
+**Então** cria a instalação `PENDENTE`, ingere e alerta o chat de operação da plataforma, sem comandar nem notificar a instalação
+**E** a confirmação leva a `COMISSIONANDO` (comandos manuais sim, regras não)
+**E** `SUSPENSA` ingere sem alertar e recusa ON, mas nunca recusa OFF
+**E** outro ID de chip no mesmo prefixo gera `gateway_conflict` e suspende comandos.
+"""
+verify = "cria a instalação `PENDENTE`, ingere e alerta o chat de operação da plataforma, sem comandar nem notificar a instalação; a confirmação leva a `COMISSIONANDO` (comandos manuais sim, regras não); `SUSPENSA` ingere sem alertar e recusa ON..."
+covers = ["R3", "R4"]
+after = ["9.1"]
+hitl = false
+risk = "low"
+v6_key = "10-2-descoberta-e-estados-da-instalacao"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Checklist de comissionamento"
+description = """
+Como instalador, quero um checklist com evidência por item, para entregar uma propriedade comprovadamente funcionando.
+
+Critérios de aceite (v6):
+**Dado** uma instalação `COMISSIONANDO` com a posse dos grupos no backend
+**Quando** os itens C1 a C12 da spec §15.4 têm evidência
+**Então** a instalação passa a `ATIVA`, e as regras podem ser ligadas
+**E** C9 (failsafe) só é dispensado com a marca `failsafe_nao_verificado`
+**E** o piloto entra como `ATIVA` por migração, com dispensa registrada dos itens já provados em produção.
+"""
+verify = "a instalação passa a `ATIVA`, e as regras podem ser ligadas; C9 (failsafe) só é dispensado com a marca `failsafe_nao_verificado`; o piloto entra como `ATIVA` por migração, com dispensa registrada dos itens já provados em produção."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-3-checklist-de-comissionamento"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Credencial, local e assinantes por instalação"
+description = """
+Como administrador, quero credencial MQTT, coordenadas, fuso e assinantes por instalação, para cada propriedade ter sua previsão e seus avisos.
+
+Critérios de aceite (v6):
+**Dado** uma instalação com credencial própria
+**Quando** ela tenta publicar fora do prefixo, ou com `retain` em `in/#`
+**Então** o broker recusa
+**E** Open-Meteo, boletim e horários usam as coordenadas e o fuso dela
+**E** o convite do bot vincula o assinante à instalação.
+"""
+verify = "o broker recusa; Open-Meteo, boletim e horários usam as coordenadas e o fuso dela; o convite do bot vincula o assinante à instalação."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-4-credencial-local-e-assinantes-por-instalacao"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Canal de rádio por instalação"
+description = """
+Como administrador, quero atribuir um canal de rádio por propriedade, para vizinhos não se ouvirem.
+
+Critérios de aceite (v6):
+**Dado** o piloto fora do canal 8 (9.2) e uma instalação ativa no canal k a 5 km de outra
+**Quando** tento cadastrar a outra no mesmo canal, ou no canal de fábrica k = 8
+**Então** o cadastro é recusado, salvo força administrativa justificada e registrada.
+"""
+verify = "o cadastro é recusado, salvo força administrativa justificada e registrada."
+covers = ["R1", "R5"]
+after = ["9.2"]
+hitl = false
+risk = "low"
+v6_key = "10-5-canal-de-radio-por-instalacao"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Papéis por instalação"
+description = """
+Como administrador, quero operadores que veem só as propriedades deles, para dar acesso sem expor as outras.
+
+Critérios de aceite (v6):
+**Dado** a Q-8 (LGPD) decidida e um operador vinculado a uma instalação
+**Quando** ele acessa painel e API
+**Então** vê e comanda só a instalação dele
+**E** o administrador continua vendo todas
+**E** dados pessoais (chat_id, nomes) seguem a regra de retenção e acesso decidida na Q-8.
+"""
+verify = "vê e comanda só a instalação dele; o administrador continua vendo todas; dados pessoais (chat_id, nomes) seguem a regra de retenção e acesso decidida na Q-8."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-6-papeis-por-instalacao"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Kit Hélio como segunda instalação"
+description = """
+Como técnico, quero o Kit Hélio no mesmo painel, para acompanhar as duas propriedades num lugar.
+
+Critérios de aceite (v6):
+**Dado** D-08 decidido como segunda instalação só leitura
+**Quando** o Kit Hélio passa a usar o mesmo fonte do gateway Horta (`dispatchCommand`, `parseTopicByte`, `reportCommandRejected`, `send(..., false)`), e o gateway próprio dele é removido
+**Então** o Nó 11 aparece na instalação dele, separado da Horta, sem comandos
+**E** as duas redes nRF24 não operam ao alcance uma da outra, ou usam `MY_RF24_BASE_RADIO_ID` distintos.
+"""
+verify = "o Nó 11 aparece na instalação dele, separado da Horta, sem comandos; as duas redes nRF24 não operam ao alcance uma da outra, ou usam `MY_RF24_BASE_RADIO_ID` distintos."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "10-7-kit-helio-como-segunda-instalacao"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Código por tipo, configuração por instalação"
+description = """
+Como desenvolvedor de firmware, quero uma pasta de configuração por propriedade e um só fonte por tipo de nó, para atender uma propriedade nova sem copiar código.
+
+Critérios de aceite (v6):
+**Dado** a 10.7 concluída, com um gateway único para Horta e Kit Hélio
+**Quando** os fontes vão para `src/firmware/` e a configuração de cada propriedade para `src/instalacoes/<UF>-<código>-<nome>/` (AD-23)
+**Então** nenhum fonte em `src/firmware/` contém rótulo, ID de nó ou dado de propriedade; os rótulos dos Nós 1 e 2 saem dos `.cpp` para `nodeConfig.h`
+**E** cada instalação tem `platformio.ini` (envs com prefixo da instalação e rede de rádio), `inventario.md` e um `nodeConfig.h` por nó
+**E** todos os envs compilam, e cada binário gerado é igual ao de antes em children, rótulos, `MY_NODE_ID` e rádio (conferido pela metadata e pela apresentação no simulador)
+**E** workflow `m360-node-factory`, `CLAUDE.md`, `AGENTS.md`, skill de codificação e `project-context.md` descrevem a estrutura nova
+**E** criar uma propriedade de teste exige só copiar uma pasta de instalação e editar configuração, sem tocar em `src/firmware/`.
+"""
+verify = "nenhum fonte em `src/firmware/` contém rótulo, ID de nó ou dado de propriedade; os rótulos dos Nós 1 e 2 saem dos `.cpp` para `nodeConfig.h`; cada instalação tem `platformio.ini` (envs com prefixo da instalação e rede de rádio), `inventa..."
+covers = ["R2", "R5"]
+after = [7]
+hitl = false
+risk = "low"
+v6_key = "10-8-codigo-por-tipo-configuracao-por-instalacao"

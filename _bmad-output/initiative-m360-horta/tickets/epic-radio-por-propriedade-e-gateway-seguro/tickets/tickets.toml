@@ -1,0 +1,84 @@
+# Histórias do Épico 9 (Rádio por propriedade e gateway seguro) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Gateway sem prefixo de produção de fábrica"
+description = """
+Como administrador, quero que um gateway novo ou resetado não publique em nenhum prefixo real, para ele nunca se passar pela estufa piloto.
+
+Critérios de aceite (v6):
+**Dado** um gateway recém-gravado ou após factory reset
+**Quando** ele sobe
+**Então** fica em AP sem publicar até receber UF e código pelo portal
+**E** o heartbeat leva o ID do chip e o campo `schema`, e o mesmo campo `schema` vai para `gateway/status` e para os eventos.
+"""
+verify = "fica em AP sem publicar até receber UF e código pelo portal; o heartbeat leva o ID do chip e o campo `schema`, e o mesmo campo `schema` vai para `gateway/status` e para os eventos."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "high"
+v6_key = "9-1-gateway-sem-prefixo-de-producao-de"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Piloto fora do canal de fábrica e canal no portal"
+description = """
+Como instalador, quero gravar o canal de rádio no portal, para configurar a propriedade em campo.
+
+Critérios de aceite (v6):
+**Dado** a estufa em LoRa (3.13), o byte 516 do nó e o campo `radioChannel` da `M360DeviceConfig` documentados no AD-12
+**Quando** gravo k = 0..63 no portal
+**Então** o gateway sobe em `915,2 + 0,2·k` MHz e informa `radioChannel` no heartbeat
+**E** todo binário sai de fábrica em k = 8
+**E** a estufa piloto passa para um canal diferente de 8.
+"""
+verify = "o gateway sobe em `915,2 + 0,2·k` MHz e informa `radioChannel` no heartbeat; todo binário sai de fábrica em k = 8; a estufa piloto passa para um canal diferente de 8."
+covers = ["R1", "R2"]
+after = ["3.13"]
+hitl = false
+risk = "low"
+v6_key = "9-2-piloto-fora-do-canal-de-fabrica"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Troca de canal dos nós com presença física"
+description = """
+Como instalador, quero trocar o canal dos nós por comando, para não regravar cada um.
+
+Critérios de aceite (v6):
+**Dado** nós no canal k e o instalador com ímã no local
+**Quando** o backend envia `SET_RADIO:<k2>` como `V_CUSTOM` no child 0, durante a janela aberta pelo ímã
+**Então** cada nó ecoa antes de trocar e reaparece no canal k2
+**E** um nó que não acha o gateway em k2 volta para k
+**E** fora da janela de presença o comando é ignorado
+**E** `act_99` e `lp_01` continuam com pelo menos 512 B de RAM livre.
+"""
+verify = "cada nó ecoa antes de trocar e reaparece no canal k2; um nó que não acha o gateway em k2 volta para k; fora da janela de presença o comando é ignorado"
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "high"
+v6_key = "9-3-troca-de-canal-dos-nos-com"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Autenticação do portal do gateway"
+description = """
+Como administrador, quero o portal protegido por credencial, para ninguém na rede local reconfigurar ou apagar o gateway.
+
+Critérios de aceite (v6):
+**Dado** o gateway em modo STA
+**Quando** alguém acessa `/save` ou `/reset` sem credencial
+**Então** o acesso é negado
+**E** o modo AP de fábrica continua permitindo a primeira configuração.
+"""
+verify = "o acesso é negado; o modo AP de fábrica continua permitindo a primeira configuração."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "9-4-autenticacao-do-portal-do-gateway"

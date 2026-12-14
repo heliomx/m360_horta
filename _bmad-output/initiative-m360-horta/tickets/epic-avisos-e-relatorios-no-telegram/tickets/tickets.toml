@@ -1,0 +1,63 @@
+# Histórias do Épico 7 (Avisos e relatórios no Telegram) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Alertas de rede e de comando"
+description = """
+Como técnico, quero um alerta por transição, para não ignorar o que importa.
+
+Critérios de aceite (v6):
+**Dado** o adaptador Telegram ligado para todos os alertas
+**Quando** o gateway cai e volta
+**Então** chega um alerta de queda e um de volta, com motivo e horário
+**E** `factory_reset` sempre alerta e suprime o offline seguinte
+**E** alertas de comando (falha, caixa postal, administrativo, `set_interval`) saem com seus cooldowns (RF-NOT-04).
+"""
+verify = "chega um alerta de queda e um de volta, com motivo e horário; `factory_reset` sempre alerta e suprime o offline seguinte; alertas de comando (falha, caixa postal, administrativo, `set_interval`) saem com seus cooldowns (RF-NOT-04)."
+covers = ["R1", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-1-alertas-de-rede-e-de-comando"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Bot de consulta e assinantes"
+description = """
+Como produtor, quero consultar status e previsão pelo bot, para acompanhar sem painel.
+
+Critérios de aceite (v6):
+**Dado** os assinantes migrados na 4.11
+**Quando** envio `/status`, `/tempo` ou `/start <convite>`
+**Então** recebo a resposta ou sou inscrito
+**E** um comando desconhecido recebe ajuda.
+"""
+verify = "recebo a resposta ou sou inscrito; um comando desconhecido recebe ajuda."
+covers = ["R2", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-2-bot-de-consulta-e-assinantes"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Boletim e relatório diário"
+description = """
+Como técnico, quero o boletim 4 vezes por dia e o relatório às 08:00, para ter o resumo sem pedir.
+
+Critérios de aceite (v6):
+**Dado** as abas Telegram e IA do Node-RED desligadas
+**Quando** dá 06, 11, 16 e 21 h, e 08:00
+**Então** saem o boletim e o relatório com métricas de 24 h do banco e comparação com o dia anterior
+**E** sem o modelo de linguagem o relatório sai só com números
+**E** toda notificação é registrada, e uma falha de envio não interrompe a origem.
+"""
+verify = "saem o boletim e o relatório com métricas de 24 h do banco e comparação com o dia anterior; sem o modelo de linguagem o relatório sai só com números; toda notificação é registrada, e uma falha de envio não interrompe a origem."
+covers = ["R3", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "7-3-boletim-e-relatorio-diario"

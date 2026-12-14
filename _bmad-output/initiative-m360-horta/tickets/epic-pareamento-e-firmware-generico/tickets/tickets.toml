@@ -1,0 +1,61 @@
+# Histórias do Épico 11 (Pareamento e firmware genérico) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Janela de pareamento"
+description = """
+Como instalador, quero abrir uma janela de pareamento pelo portal ou pela plataforma, para registrar um nó virgem.
+
+Critérios de aceite (v6):
+**Dado** um nó virgem e a janela aberta por 60 s
+**Quando** o nó liga
+**Então** recebe um ID atribuído pelo backend para aquele slot UF+código
+**E** fora da janela nenhum nó virgem entra.
+"""
+verify = "recebe um ID atribuído pelo backend para aquele slot UF+código; fora da janela nenhum nó virgem entra."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-1-janela-de-pareamento"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Perfil do nó na memória e alteração remota"
+description = """
+Como técnico, quero mudar o perfil de um nó à distância, para trocar sensores ativos e cadência sem regravar.
+
+Critérios de aceite (v6):
+**Dado** a faixa de EEPROM do perfil documentada no spine, acima de 520
+**Quando** o backend envia um perfil novo
+**Então** o nó o grava, ecoa e se reapresenta com os children do perfil
+**E** o binário cabe no orçamento de RAM do AD-20.
+"""
+verify = "o nó o grava, ecoa e se reapresenta com os children do perfil; o binário cabe no orçamento de RAM do AD-20."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-2-perfil-do-no-na-memoria-e"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Reset remoto do nó"
+description = """
+Como técnico, quero realocar um nó por comando, para reaproveitá-lo sem abrir a caixa.
+
+Critérios de aceite (v6):
+**Dado** um nó em operação
+**Quando** o backend envia o comando de reset em `V_CUSTOM` no child 0, nunca no 254
+**Então** o nó apaga ID e perfil, preserva o intervalo e volta a virgem
+**E** o backend marca o slot como livre.
+"""
+verify = "o nó apaga ID e perfil, preserva o intervalo e volta a virgem; o backend marca o slot como livre."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "11-3-reset-remoto-do-no"

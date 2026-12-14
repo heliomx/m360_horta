@@ -1,0 +1,276 @@
+# Histórias do Épico 4 (Histórico e vigilância confiáveis) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 0
+type = "story"
+title = "Decisões do backend e spec v1.4"
+description = """
+Como dono do projeto, quero as decisões de stack tomadas e a spec alinhada ao spine, para que o backend comece sobre um contrato estável.
+
+Dono: Marcelo. Apoio do agente para redigir a spec.
+
+Critérios de aceite (v6):
+**Dado** as recomendações do addendum do PRD §6
+**Quando** D-01, D-02, D-03, D-05, D-06, D-07 e D-08 são decididas
+**Então** cada decisão está registrada na spec §13 com data
+**E** os ajustes listados no spine (\"Ajustes pendentes na spec\") estão aplicados
+**E** a spec passa de \"proposta\" a v1.4 vigente.
+"""
+verify = "cada decisão está registrada na spec §13 com data; os ajustes listados no spine (\"Ajustes pendentes na spec\") estão aplicados; a spec passa de \"proposta\" a v1.4 vigente."
+covers = ["R3", "R4", "R5", "R6"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "4-0-decisoes-do-backend-e-spec-v1"
+
+[[entry]]
+id = 1
+type = "story"
+title = "Esqueleto do backend, configuração e health"
+description = """
+Como técnico, quero um backend que só sobe com configuração válida e mostra a própria saúde, para saber a qualquer momento se ele está de pé.
+
+Critérios de aceite (v6):
+**Dado** a história 4.0 concluída
+**Quando** o backend sobe na CI e no servidor
+**Então** ele recusa iniciar sem um segredo obrigatório, com mensagem clara
+**E** o health mostra broker, banco, versão e a chave de confirmação (RF-CMD-13)
+**E** o log é estruturado e as métricas estão expostas (RNF-05).
+"""
+verify = "ele recusa iniciar sem um segredo obrigatório, com mensagem clara; o health mostra broker, banco, versão e a chave de confirmação (RF-CMD-13); o log é estruturado e as métricas estão expostas (RNF-05)."
+covers = ["R3", "R9"]
+after = [0]
+hitl = false
+risk = "low"
+v6_key = "4-1-esqueleto-do-backend-configuracao-e-health"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Simulador de nó"
+description = """
+Como técnico, quero um simulador de nó, para testar comandos e regas sem tocar a estufa.
+
+Critérios de aceite (v6):
+**Dado** o backend e um broker de teste na CI
+**Quando** o simulador recebe comandos
+**Então** ele reproduz eco, preempção do MUX, failsafe sobre tempo contínuo ligado, sono de nó LP com janela de despertar e reboot com uptime zerado.
+"""
+verify = "ele reproduz eco, preempção do MUX, failsafe sobre tempo contínuo ligado, sono de nó LP com janela de despertar e reboot com uptime zerado."
+covers = ["R3", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-2-simulador-de-no"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Contrato do inventário e vetores de validação"
+description = """
+Como técnico, quero que a CI quebre quando firmware, inventário e backend divergirem, para nunca ter comando ignorado em silêncio.
+
+Critérios de aceite (v6):
+**Dado** um bloco legível por máquina no `inventario.md` com children, failsafe, grupo de exclusão (`mux99` = 31–37) e janela de despertar
+**Quando** a CI roda
+**Então** o teste de contrato compara o bloco com a configuração do backend e falha na divergência
+**E** o arquivo `test/vectors/` de validação de comando roda na CI do backend e num teste nativo da lib
+**E** o bloco do inventário entra na mesma entrega que o firmware que ele descreve.
+"""
+verify = "o teste de contrato compara o bloco com a configuração do backend e falha na divergência; o arquivo `test/vectors/` de validação de comando roda na CI do backend e num teste nativo da lib; o bloco do inventário entra na mesma entrega que..."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-3-contrato-do-inventario-e-vetores-de"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Agendador durável, notificador de registro e tópico de posse"
+description = """
+Como técnico, quero tarefas recorrentes e adiadas que sobrevivem a reinícios, para que nada dependa de timer em memória.
+
+Critérios de aceite (v6):
+**Dado** o backend com banco
+**Quando** uma ação é agendada e o processo é morto e reiniciado
+**Então** a ação executa uma vez, com chave de idempotência
+**E** uma ação ON vencida é descartada e registrada, nunca executada
+**E** a porta de notificação existe com um adaptador de registro (tabela de notificações), e \"alerta\" nos épicos 4 a 6 significa linha registrada
+**E** o backend publica, num tópico retido de plataforma, a posse de `mux99`, 38 e 39, que aponta o Node-RED.
+"""
+verify = "a ação executa uma vez, com chave de idempotência; uma ação ON vencida é descartada e registrada, nunca executada; a porta de notificação existe com um adaptador de registro (tabela de notificações), e \"alerta\" nos épicos 4 a 6 significa..."
+covers = ["R3", "R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-4-agendador-duravel-notificador-de-registro-e"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Ingestão e log auditável"
+description = """
+Como técnico, quero todo o tráfego do gateway guardado, para investigar qualquer problema depois.
+
+Critérios de aceite (v6):
+**Dado** o backend assinando o prefixo da estufa
+**Quando** chegam medições, ACKs de transporte, heartbeat, `out/events` e comandos em `in/#`
+**Então** todos entram no log com direção correta
+**E** só medições numéricas viram leitura, com o valor bruto e o convertido
+**E** um tópico com segmento não numérico é rejeitado e contado
+**E** uma mensagem retida em `in/#` gera alerta registrado
+**E** leituras entregues de fila depois de uma reconexão são marcadas como atrasadas
+**E** eventos de repareamento (`REJOIN`, `REJOIN:OK`) viram eventos de nó (RF-ING-10)
+**E** o expurgo de 30 dias do log roda pelo agendador.
+"""
+verify = "todos entram no log com direção correta; só medições numéricas viram leitura, com o valor bruto e o convertido; um tópico com segmento não numérico é rejeitado e contado"
+covers = ["R1", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-5-ingestao-e-log-auditavel"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Registro automático de nós e children"
+description = """
+Como técnico, quero a lista de nós montada pelo que os nós anunciam, para não editar lista nenhuma ao incluir um nó.
+
+Critérios de aceite (v6):
+**Dado** um nó que se apresenta
+**Quando** o backend recebe a apresentação
+**Então** o nó e seus children aparecem com tipo e rótulo
+**E** um `REPRESENT` zera a tabela de children sem apagar o estado de atuadores
+**E** o perfil de energia sai do sufixo do sketch
+**E** a variante de placa é atributo do nó, preenchido pelo instalador no cadastro, e não deduzido do sketch.
+"""
+verify = "o nó e seus children aparecem com tipo e rótulo; um `REPRESENT` zera a tabela de children sem apagar o estado de atuadores; o perfil de energia sai do sufixo do sketch"
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-6-registro-automatico-de-nos-e-children"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Status único e vigilância"
+description = """
+Como técnico, quero um só critério de online, para que painel, API e alertas nunca discordem.
+
+Critérios de aceite (v6):
+**Dado** o registro preenchido
+**Quando** o gateway passa 120 s sem contato
+**Então** ele fica `OFFLINE` e todos os dados aparecem como \"sem contato\"
+**E** cada nó tem o status da spec §5, calculado só no backend por tarefa do agendador
+**E** eventos de nó do gateway ficam registrados como evidência, sem disparar alerta por si
+**E** nó sem contato há mais de 48 h sai da lista ativa sem perder histórico.
+"""
+verify = "ele fica `OFFLINE` e todos os dados aparecem como \"sem contato\"; cada nó tem o status da spec §5, calculado só no backend por tarefa do agendador; eventos de nó do gateway ficam registrados como evidência, sem disparar alerta por si"
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-7-status-unico-e-vigilancia"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Volume acumulado persistente"
+description = """
+Como pesquisador, quero o volume de água que não zera em reinício, para confiar nos litros do experimento.
+
+Critérios de aceite (v6):
+**Dado** leituras de vazão do Nó 99
+**Quando** o backend integra com `0 < dt ≤ 300 s`, sem leituras atrasadas
+**Então** o acumulado é persistido a cada atualização
+**E** reiniciar o backend não altera o acumulado.
+"""
+verify = "o acumulado é persistido a cada atualização; reiniciar o backend não altera o acumulado."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-8-volume-acumulado-persistente"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Painel de leitura e API"
+description = """
+Como técnico, quero gráficos, mapa da rede, vigilância e log no painel novo, para deixar de abrir o dashboard antigo.
+
+Critérios de aceite (v6):
+**Dado** um mapa de telas aprovado (navegação, uma página por função, critério de uso no celular para a rega manual)
+**Quando** abro o painel com login
+**Então** há gráficos de 7 dias de solo A e B, clima, bateria, vazão e volume, mapa, vigilância e log com exportação CSV
+**E** cada consulta de 7 dias responde em menos de 1 s
+**E** a API de leitura está documentada, e ela e o fluxo em tempo real exigem token; sem token, a resposta é 401.
+"""
+verify = "há gráficos de 7 dias de solo A e B, clima, bateria, vazão e volume, mapa, vigilância e log com exportação CSV; cada consulta de 7 dias responde em menos de 1 s; a API de leitura está documentada, e ela e o fluxo em tempo real exigem tok..."
+covers = ["R6", "R7", "R8", "R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-9-painel-de-leitura-e-api"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Backup e restauração"
+description = """
+Como técnico, quero backup diário com restauração testada, para não perder o histórico do experimento.
+
+Critérios de aceite (v6):
+**Dado** o banco em produção
+**Quando** o backup diário roda
+**Então** um banco restaurado a partir dele, num ambiente separado, sobe e mostra as mesmas leituras e o mesmo volume acumulado.
+"""
+verify = "um banco restaurado a partir dele, num ambiente separado, sobe e mostra as mesmas leituras e o mesmo volume acumulado."
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-10-backup-e-restauracao"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Migração única de dados do Node-RED"
+description = """
+Como técnico, quero os dados úteis do Node-RED trazidos uma vez, para o backend começar com o histórico que importa.
+
+Critérios de aceite (v6):
+**Dado** um backup do contexto do Node-RED
+**Quando** o script de migração roda
+**Então** `mys_nodes` vira registro com atuadores marcados como incertos, o contador `flow_vol_node_99_21` entra como deslocamento inicial datado, os assinantes e o snapshot D-1 são importados
+**E** rodar o script de novo não duplica nada.
+"""
+verify = "`mys_nodes` vira registro com atuadores marcados como incertos, o contador `flow_vol_node_99_21` entra como deslocamento inicial datado, os assinantes e o snapshot D-1 são importados; rodar o script de novo não duplica nada."
+covers = ["R2", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "4-11-migracao-unica-de-dados-do-node"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Sete dias de paridade com o Node-RED"
+description = """
+Como técnico, quero comparar o backend com o Node-RED por uma semana, para saber que ele vê a mesma rede.
+
+Critérios de aceite (v6):
+**Dado** backend e Node-RED ligados juntos
+**Quando** passam 7 dias
+**Então** a contagem de mensagens difere da do Central Logger em no máximo 0,1 %
+**E** o status de cada nó é igual ao do watchdog do Node-RED, salvo divergência explicada por um evento registrado.
+"""
+verify = "a contagem de mensagens difere da do Central Logger em no máximo 0,1 %; o status de cada nó é igual ao do watchdog do Node-RED, salvo divergência explicada por um evento registrado."
+covers = ["R3", "R5"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "4-12-sete-dias-de-paridade-com-o"

@@ -1,0 +1,169 @@
+# Histórias do Épico 6 (Irrigação durável A × B) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Regas duráveis e reconciliador"
+description = """
+Como técnico, quero que todo desligamento de rega sobreviva a um reinício, para nunca alagar o canteiro.
+
+Critérios de aceite (v6):
+**Dado** uma rega de 60 s em curso no simulador
+**Quando** o backend é morto aos 20 s e volta aos 70 s
+**Então** sai exatamente um OFF e a rega fica marcada como fechada com atraso
+**E** o reconciliador, a cada 30 s, desliga solenóide ligada há mais de 660 s sem rega ativa
+**E** um eco `0` não pedido encerra a rega ativa daquele canal como `failsafe_or_preempt` (spec §12.2, cenário 5).
+"""
+verify = "sai exatamente um OFF e a rega fica marcada como fechada com atraso; o reconciliador, a cada 30 s, desliga solenóide ligada há mais de 660 s sem rega ativa; um eco `0` não pedido encerra a rega ativa daquele canal como `failsafe_or_preem..."
+covers = ["R5", "R6", "R12"]
+after = []
+hitl = false
+risk = "high"
+v6_key = "6-1-regas-duraveis-e-reconciliador"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Rega manual e botões do MUX"
+description = """
+Como técnico, quero regar um canteiro e acionar peristálticas pelo painel, com contagem regressiva, para intervir sem atalho perigoso.
+
+Critérios de aceite (v6):
+**Dado** o painel de irrigação no simulador
+**Quando** peço 900 s numa solenóide
+**Então** a duração é truncada para `failsafe − 15 s` contados do primeiro publish, e o truncamento é registrado
+**E** a solenóide só liga como rega, com registro, OFF agendado, contagem regressiva, botão parar e volume ao fim
+**E** o ON de peristáltica pede confirmação e nasce com o seu OFF agendado
+**E** se a abertura falha, a rega termina como falha e o OFF é cancelado.
+"""
+verify = "a duração é truncada para `failsafe − 15 s` contados do primeiro publish, e o truncamento é registrado; a solenóide só liga como rega, com registro, OFF agendado, contagem regressiva, botão parar e volume ao fim; o ON de peristáltica ped..."
+covers = ["R6", "R7", "R10"]
+after = []
+hitl = false
+risk = "high"
+v6_key = "6-2-rega-manual-e-botoes-do-mux"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Canteiro A no backend"
+description = """
+Como pesquisador, quero o controle por timer pronto no backend, para tirar a irrigação do Node-RED.
+
+Critérios de aceite (v6):
+**Dado** o simulador com relógio controlado
+**Quando** dá 07:00 e 17:00 no fuso da instalação
+**Então** o A rega 300 s no child 31 com OFF confirmado.
+"""
+verify = "o A rega 300 s no child 31 com OFF confirmado."
+covers = ["R3", "R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-3-canteiro-a-no-backend"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Motor do B em modo sombra"
+description = """
+Como pesquisador, quero o motor agroclimático rodando no backend sem comandar, para conferir suas decisões antes de entregar a estufa.
+
+Critérios de aceite (v6):
+**Dado** o Node-RED ainda dono do `mux99`
+**Quando** o motor do backend avalia a cada 300 s com dados reais
+**Então** cada avaliação guarda entradas e a camada que decidiu, 288 por dia, sem publicar nada
+**E** sem clima do Nó 4 há mais de 1 h, usa o Open-Meteo e registra isso
+**E** a validade do solo se mede pela idade do contato do nó
+**E** soak, travas e sobreposições de solo crítico (≥ 650 e ≥ 700) seguem a spec §7.3
+**E** o expurgo de avaliações com mais de 90 dias roda pelo agendador
+**E** 7 dias de avaliações conferem com as decisões do Node-RED.
+"""
+verify = "cada avaliação guarda entradas e a camada que decidiu, 288 por dia, sem publicar nada; sem clima do Nó 4 há mais de 1 h, usa o Open-Meteo e registra isso; a validade do solo se mede pela idade do contato do nó"
+covers = ["R1", "R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-4-motor-do-b-em-modo-sombra"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Avisos de rega no Telegram"
+description = """
+Como técnico, quero continuar recebendo o início, o fim e a falha de cada rega no Telegram, para não perder o aviso quando a irrigação sair do Node-RED.
+
+Critérios de aceite (v6):
+**Dado** o adaptador Telegram da porta de notificação, no lugar do adaptador de registro, só para mensagens de rega
+**Quando** uma rega começa, termina, é reconciliada ou falha
+**Então** sai `INICIADA`, `FINALIZADA`, `RECONCILIADA` ou o aviso de falha, com canteiro, duração e modo (RF-NOT-05)
+**E** uma falha de envio não interrompe a rega.
+"""
+verify = "sai `INICIADA`, `FINALIZADA`, `RECONCILIADA` ou o aviso de falha, com canteiro, duração e modo (RF-NOT-05); uma falha de envio não interrompe a rega."
+covers = ["R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-5-avisos-de-rega-no-telegram"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Troca de posse do `mux99` para o backend"
+description = """
+Como técnico, quero passar a irrigação inteira para o backend de uma vez, para que só um sistema comande o MUX.
+
+Critérios de aceite (v6):
+**Dado** as histórias 6.1 a 6.5 concluídas, o `mux99` quieto e nenhum ciclo congelado em curso
+**Quando** a aba Irrigação e os botões do MUX do Node-RED são desligados e a posse é publicada para o backend
+**Então** `last_irrigation_at`, soak e o estado dos atuadores passam junto
+**E** A, B e rega manual rodam no backend por 3 dias com OFF confirmado em toda rega e aviso no Telegram
+**E** o teste de kill no meio de uma rega real resulta em um único OFF
+**E** o rollback devolve a posse ao Node-RED pela mesma regra.
+"""
+verify = "`last_irrigation_at`, soak e o estado dos atuadores passam junto; A, B e rega manual rodam no backend por 3 dias com OFF confirmado em toda rega e aviso no Telegram; o teste de kill no meio de uma rega real resulta em um único OFF"
+covers = ["R8", "R10"]
+after = [1, 2, 3, 4, 5]
+hitl = true
+risk = "high"
+v6_key = "6-6-troca-de-posse-do-mux99-para"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Regras ligáveis e parâmetros auditados"
+description = """
+Como técnico, quero ligar e desligar regras e ajustar parâmetros pelo painel, para mudar o manejo sem reimplantar.
+
+Critérios de aceite (v6):
+**Dado** o painel de irrigação
+**Quando** desligo a regra do B ou altero um parâmetro do motor
+**Então** a mudança vale sem reimplantar e fica na trilha com usuário e horário
+**E** a configuração alterada fica no banco, e o YAML não a sobrescreve no próximo start.
+"""
+verify = "a mudança vale sem reimplantar e fica na trilha com usuário e horário; a configuração alterada fica no banco, e o YAML não a sobrescreve no próximo start."
+covers = ["R8", "R11"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-7-regras-ligaveis-e-parametros-auditados"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Volume por rega"
+description = """
+Como pesquisador, quero o volume de cada rega, para somar litros por canteiro.
+
+Critérios de aceite (v6):
+**Dado** uma rega encerrada
+**Quando** o backend integra o child 21 durante a rega, com um único canal do `mux99` ativo
+**Então** o volume fica no registro da rega e é atribuído ao canteiro
+**E** os totais diários saem do banco, nunca de acumulador em memória.
+"""
+verify = "o volume fica no registro da rega e é atribuído ao canteiro; os totais diários saem do banco, nunca de acumulador em memória."
+covers = ["R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "6-8-volume-por-rega"

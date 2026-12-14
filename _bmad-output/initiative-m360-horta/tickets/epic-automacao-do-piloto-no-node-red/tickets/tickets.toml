@@ -1,0 +1,81 @@
+# Histórias do Épico 2 (Automação do piloto no Node-RED) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Irrigação A por timer e B pelo motor"
+description = """
+Como pesquisador, quero o Canteiro A por horário e o B pelo motor agroclimático, para comparar os dois manejos.
+
+Critérios de aceite (v6):
+**Dado** a aba Irrigação em produção
+**Quando** dá 07:00 ou 17:00
+**Então** o A rega 300 s no child 31
+**E** o B é avaliado a cada 5 minutos com o clima do Nó 4 e a previsão do Open-Meteo.
+"""
+verify = "o A rega 300 s no child 31; o B é avaliado a cada 5 minutos com o clima do Nó 4 e a previsão do Open-Meteo."
+covers = ["R2", "R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-1-irrigacao-a-por-timer-e-b"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Confirmação pelo eco no Sincronizador"
+description = """
+Como técnico, quero que um comando só conte como confirmado com o eco do nó, para não ver verde com o relé desligado.
+
+Critérios de aceite (v6):
+**Dado** um comando de atuação pendente
+**Quando** chega só o ACK de transporte
+**Então** o comando não é confirmado e o retry dispara
+**E** só o eco com `ack=0`, `type=2` e payload igual confirma.
+"""
+verify = "o comando não é confirmado e o retry dispara; só o eco com `ack=0`, `type=2` e payload igual confirma."
+covers = ["R1"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-2-confirmacao-pelo-eco-no-sincronizador"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Fonte de clima no Nó 4"
+description = """
+Como técnico, quero o clima vindo do Nó 4, para que o motor continue funcionando quando o Nó 99 trocar para a ACT sem DHT.
+
+Critérios de aceite (v6):
+**Dado** as abas Irrigação, IA Repórter e Telegram
+**Quando** precisam de temperatura e umidade
+**Então** leem os children 11/12 do Nó 4
+**E** o `diff` do servidor com o repositório sai idêntico depois do deploy.
+"""
+verify = "leem os children 11/12 do Nó 4; o `diff` do servidor com o repositório sai idêntico depois do deploy."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-3-fonte-de-clima-no-no-4"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Telegram, boletim e relatório diário"
+description = """
+Como produtor, quero avisos e um relatório diário no Telegram, para acompanhar a estufa sem painel.
+
+Critérios de aceite (v6):
+**Dado** o bot em produção
+**Quando** um assinante envia `/status` ou `/tempo`
+**Então** recebe o estado e a previsão
+**E** o boletim sai 4 vezes por dia e o relatório às 08:00.
+"""
+verify = "recebe o estado e a previsão; o boletim sai 4 vezes por dia e o relatório às 08:00."
+covers = ["R4", "R5", "R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "2-4-telegram-boletim-e-relatorio-diario"

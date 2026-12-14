@@ -1,0 +1,85 @@
+# Épicos da iniciativa M360 Horta migrados de _bmad-output/planning-artifacts/epics.md (revisão 2).
+
+[[epic]]
+id = 1
+slug = "epic-rede-de-campo-com-motor-comum"
+title = "Rede de campo com motor comum"
+description = "O técnico tem uma rede de nós que mede solo, clima e vazão. A irrigação é acionada com segurança no próprio nó. A rede conversa com o broker por um gateway configurável em campo, e todo nó usa a lib M360-DRY."
+covers = ["R1", "R2", "R4", "R6", "R8", "R9", "R10", "R11", "R12", "R14", "R15", "R17", "R18", "R19", "R20", "R28"]
+
+[[epic]]
+id = 2
+slug = "epic-automacao-do-piloto-no-node-red"
+title = "Automação do piloto no Node-RED"
+description = "O técnico e o produtor operam o experimento A × B pelo dashboard e pelo Telegram. Este épico registra o estado da E0; o backend o substitui nos épicos 4 a 8."
+covers = ["R25", "R29", "R30", "R39", "R40", "R41"]
+
+[[epic]]
+id = 3
+slug = "epic-placas-m360-em-campo"
+title = "Placas M360 em campo"
+description = "O técnico troca os protótipos por placas próprias e protegidas, que se mantêm com um ímã sem abrir a caixa. O critério de pronto é a SM-7: todos os itens de bancada aprovados antes de aposentar os protótipos. O primeiro corte usa o nRF24 pelo header legado das placas, e o LoRa vem num corte separado, que depende do destino do Nó 4 (PRD Q-16)."
+covers = ["R1", "R2", "R8", "R9", "R10", "R11", "R12", "R13", "R14", "R15", "R17", "R18", "R19", "R20", "R21", "R22", "R23"]
+
+[[epic]]
+id = 4
+slug = "epic-historico-e-vigilancia-confiaveis"
+title = "Histórico e vigilância confiáveis"
+description = "O técnico vê a rede inteira num painel novo, com histórico que sobrevive a reinícios, um critério único de online e offline, e backup. O backend roda ao lado do Node-RED, só lendo."
+covers = ["R3", "R7", "R35", "R36", "R37", "R38", "R44", "R46", "R47"]
+
+[[epic]]
+id = 5
+slug = "epic-comandos-confirmados-pelo-eco"
+title = "Comandos confirmados pelo eco"
+description = "O técnico comanda nós e bombas pelo painel novo e sabe, sem ambiguidade, se o nó aplicou o comando. Os canais do MUX ficam com o Node-RED até o épico 6."
+covers = ["R24", "R25", "R26", "R27", "R28", "R61", "R43", "R44", "R46"]
+after = [{ epic = 4, needs = "Backend em operação com agendador durável, ingestão e registro de nós" }]
+
+[[epic]]
+id = 6
+slug = "epic-irrigacao-duravel-a-b"
+title = "Irrigação durável A × B"
+description = "O pesquisador tem as duas parcelas regando sozinhas, com cada rega registrada e avisada, e com desligamento garantido mesmo com o servidor caindo. Cada decisão do motor fica explicada. Tudo é construído no simulador e em modo sombra, e o `mux99` muda de dono numa história só, a 6.6."
+covers = ["R5", "R7", "R29", "R30", "R31", "R32", "R33", "R34", "R39", "R43", "R45", "R61"]
+after = [{ epic = 5, needs = "Despachante com confirmação pelo eco e serialização do MUX" }]
+
+[[epic]]
+id = 7
+slug = "epic-avisos-e-relatorios-no-telegram"
+title = "Avisos e relatórios no Telegram"
+description = "O técnico e o produtor recebem o que importa uma vez por evento e consultam a estufa pelo bot, agora servido pelo backend."
+covers = ["R39", "R40", "R41", "R42"]
+after = [{ epic = 6, needs = "Avisos de rega e porta de notificação Telegram operacionais" }]
+
+[[epic]]
+id = 8
+slug = "epic-indicadores-do-experimento-e-corte-do-node-red"
+title = "Indicadores do experimento e corte do Node-RED"
+description = "O pesquisador tira o Índice Manejo360 da plataforma, e a estufa passa a depender só do backend."
+covers = ["R48", "R49", "R50"]
+after = [{ epic = 7, needs = "Alertas e relatórios no Telegram migrados para o backend" }]
+
+[[epic]]
+id = 9
+slug = "epic-radio-por-propriedade-e-gateway-seguro"
+title = "Rádio por propriedade e gateway seguro"
+description = "O instalador configura o canal de rádio e protege o gateway no próprio portal. Os nós acompanham a troca de canal sem regravação, e um gateway novo nunca se passa por outro. Vem antes da plataforma multi-propriedade porque ela depende disso."
+covers = ["R16", "R55", "R56"]
+after = [{ epic = 3, needs = "Estufa em LoRa (história 3.13) e placas M360 em campo" }]
+
+[[epic]]
+id = 10
+slug = "epic-varias-propriedades-numa-plataforma"
+title = "Várias propriedades numa plataforma"
+description = "O administrador leva uma propriedade nova do gateway ligado às regras habilitadas sem editar arquivo nem recompilar, com isolamento total entre propriedades."
+covers = ["R16", "R51", "R52", "R53", "R54", "R57"]
+after = [{ epic = 9, needs = "Rádio por propriedade e gateway seguro sem prefixo de produção de fábrica" }, { epic = 8, needs = "Backend E2 completo e corte do Node-RED concluído" }]
+
+[[epic]]
+id = 11
+slug = "epic-pareamento-e-firmware-generico"
+title = "Pareamento e firmware genérico"
+description = "O instalador põe um nó novo na rede sem gravar um env por nó, e o backend define identidade e perfil. Este épico sucede o spine de 2026-09-08, revisto no addendum do PRD §3, e depende de D-09 e da spec §15."
+covers = ["R58", "R59", "R60"]
+after = [{ epic = 10, needs = "Plataforma multi-propriedade ativa" }]

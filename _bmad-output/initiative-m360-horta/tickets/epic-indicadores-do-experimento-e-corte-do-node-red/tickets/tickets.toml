@@ -1,0 +1,61 @@
+# Histórias do Épico 8 (Indicadores do experimento e corte do Node-RED) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Ciclo e colheita"
+description = """
+Como pesquisador, quero registrar o ciclo e a colheita, para o Índice sair sem planilha.
+
+Critérios de aceite (v6):
+**Dado** um ciclo com transplante e colheita registrados
+**Quando** lanço perdas semanais, massa por canteiro e variedade, peso médio de 10 cabeças e nota visual
+**Então** a plataforma mostra litros por canteiro, eficiência hídrica (kg/L), economia de água em % e o Índice Manejo360
+**E** o ciclo marca se rodou congelado (PRD §6).
+"""
+verify = "a plataforma mostra litros por canteiro, eficiência hídrica (kg/L), economia de água em % e o Índice Manejo360; o ciclo marca se rodou congelado (PRD §6)."
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-1-ciclo-e-colheita"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Exportação dos dados do experimento"
+description = """
+Como pesquisador, quero exportar tudo do ciclo, para refazer a análise fora da plataforma.
+
+Critérios de aceite (v6):
+**Dado** um ciclo registrado
+**Quando** peço a exportação
+**Então** recebo CSV por tabela (leituras, regas, volumes, avaliações), filtrado pelo ciclo, com horários em UTC.
+"""
+verify = "recebo CSV por tabela (leituras, regas, volumes, avaliações), filtrado pelo ciclo, com horários em UTC."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "8-2-exportacao-dos-dados-do-experimento"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Corte e desligamento do Node-RED"
+description = """
+Como técnico, quero desligar o Node-RED com rota de volta, para a estufa depender de um sistema só.
+
+Critérios de aceite (v6):
+**Dado** os épicos 4 a 7 concluídos, o backend dono de todos os grupos e o checklist de paridade da spec §12.3 completo
+**Quando** o Node-RED é desligado depois de um backup final
+**Então** passam 14 dias seguidos com SM-2 ≥ 99 %, SM-3 = 0 e SM-4 = 288/dia
+**E** o rollback (religar o Node-RED, devolver a posse e pôr o backend em somente leitura) está escrito e testado
+**E** `nr_deploy.py` e o `DEPLOY.md` passam a ser marcados como legado.
+"""
+verify = "passam 14 dias seguidos com SM-2 ≥ 99 %, SM-3 = 0 e SM-4 = 288/dia; o rollback (religar o Node-RED, devolver a posse e pôr o backend em somente leitura) está escrito e testado; `nr_deploy.py` e o `DEPLOY.md` passam a ser marcados como le..."
+covers = ["R1", "R2", "R3"]
+after = []
+hitl = true
+risk = "high"
+v6_key = "8-3-corte-e-desligamento-do-node-red"

@@ -1,0 +1,267 @@
+# Histórias do Épico 3 (Placas M360 em campo) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Projeto das quatro placas"
+description = """
+Como técnico, quero esquemático, placa e arquivos de fabricação de RF, LP, ACT e GW, para encomendar a montagem.
+
+Critérios de aceite (v6):
+**Dado** os projetos em `hardware/`
+**Quando** rodam ERC e DRC com o `kicad-cli`
+**Então** saem com zero violações
+**E** BOM e posição JLCPCB estão gerados.
+"""
+verify = "saem com zero violações; BOM e posição JLCPCB estão gerados."
+covers = ["R1", "R2", "R3", "R9", "R11", "R14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-1-projeto-das-quatro-placas"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Firmware comum da M360-LP"
+description = """
+Como desenvolvedor de firmware, quero um fonte único para a LP com configuração por nó, para criar um nó sem escrever C++.
+
+Critérios de aceite (v6):
+**Dado** um `config/<nó>/nodeConfig.h` e um env
+**Quando** compila `lp_01` ou `lp_02`
+**Então** o nó tem os mesmos children do protótipo no inventário
+**E** os drivers não usados ficam fora do binário.
+"""
+verify = "o nó tem os mesmos children do protótipo no inventário; os drivers não usados ficam fora do binário."
+covers = ["R1", "R2", "R7", "R8", "R9"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-2-firmware-comum-da-m360-lp"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Firmware da ACT e da GW por flag de placa"
+description = """
+Como desenvolvedor de firmware, quero ACT e GW servidas pelo mesmo fonte do protótipo, para não manter dois firmwares.
+
+Critérios de aceite (v6):
+**Dado** `NODE99_BOARD_ACT` e `M360_BOARD_GW`
+**Quando** compilam `act_99` e `d1_mini_gw`
+**Então** a pinagem confere com a netlist exportada
+**E** `nano_99reles` e `d1_mini_gateway` compilam idênticos ao que estava antes.
+"""
+verify = "a pinagem confere com a netlist exportada; `nano_99reles` e `d1_mini_gateway` compilam idênticos ao que estava antes."
+covers = ["R3", "R4", "R6", "R9", "R10", "R11", "R12", "R13", "R14"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-3-firmware-da-act-e-da-gw"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Manutenção por ímã nas três placas"
+description = """
+Como instalador, quero ímã para leitura forçada, repareamento e factory reset, para manter sem abrir a caixa.
+
+Critérios de aceite (v6):
+**Dado** o firmware de 2026-10-17
+**Quando** o ímã é aplicado na LP, mantido 3 s na ACT, ou afastado e mantido 3 s no GW nos primeiros 30 s
+**Então** a LP envia tudo, a ACT refaz a ligação sem mexer nos relés, e o GW publica `factory_reset`, apaga a configuração e sobe em AP
+**E** o botão do portal tem o mesmo efeito no GW.
+"""
+verify = "a LP envia tudo, a ACT refaz a ligação sem mexer nos relés, e o GW publica `factory_reset`, apaga a configuração e sobe em AP; o botão do portal tem o mesmo efeito no GW."
+covers = ["R15", "R16", "R17"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "3-4-manutencao-por-ima-nas-tres-placas"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Failsafe sobre o tempo contínuo ligado (P0)"
+description = """
+Como técnico, quero que ONs repetidos não estendam o tempo máximo ligado, para que o failsafe seja de fato a última barreira.
+
+Critérios de aceite (v6):
+**Dado** uma solenóide ligada há 500 s, ou uma peristáltica ligada há 100 s
+**Quando** chega outro ON para o mesmo child
+**Então** o nó ecoa o estado sem rearmar o prazo, e a carga desliga aos 600 s (solenóide) ou 120 s (peristáltica) contados do primeiro ON
+**E** um OFF seguido de ON começa um prazo novo
+**E** a mudança vale para `nano_99reles` e `act_99`, está no inventário §7.3 e compila dentro do orçamento de RAM
+**E** o firmware está gravado no Nó 99 em campo antes da história 5.6.
+"""
+verify = "o nó ecoa o estado sem rearmar o prazo, e a carga desliga aos 600 s (solenóide) ou 120 s (peristáltica) contados do primeiro ON; um OFF seguido de ON começa um prazo novo; a mudança vale para `nano_99reles` e `act_99`, está no inventário..."
+covers = ["R5"]
+after = []
+hitl = true
+risk = "high"
+v6_key = "3-5-failsafe-sobre-o-tempo-continuo-ligado"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Conferências antes do pedido PCBA"
+description = """
+Como técnico, quero conferir o que só se vê na peça física, para não fabricar um lote com erro.
+
+Critérios de aceite (v6):
+**Dado** a lista do `ARQUITETURA_FAMILIA.md` §9
+**Quando** confiro o pino 1 do RJ45, os furos A4–A7 do Pro Mini com paquímetro, as rotações no visualizador da JLCPCB e o estoque do C25804
+**Então** cada item tem resultado registrado no §9.
+"""
+verify = "cada item tem resultado registrado no §9."
+covers = ["R1", "R3", "R11"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "3-6-conferencias-antes-do-pedido-pcba"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Validar a banda do RFM95W"
+description = """
+Como técnico, quero confirmar que o módulo transmite em 915 MHz, para não comprar em volume a banda errada.
+
+Critérios de aceite (v6):
+**Dado** um RFM95W no mezanino
+**Quando** ele transmite em 916,8 MHz e um RTL-SDR observa
+**Então** o sinal aparece na frequência certa e o resultado fica no §9.
+
+A consulta à ANATEL (PRD Q-7) não faz parte desta história. Ela bloqueia só o pedido de RFM95W em volume.
+"""
+verify = "o sinal aparece na frequência certa e o resultado fica no §9."
+covers = ["R9"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "3-7-validar-a-banda-do-rfm95w"
+
+[[entry]]
+id = 8
+type = "story"
+title = "Pedido e montagem do lote piloto"
+description = """
+Como técnico, quero o lote piloto encomendado e recebido, para ter placas para a bancada.
+
+Critérios de aceite (v6):
+**Dado** as histórias 3.6 aprovada e 3.7 concluída
+**Quando** o pedido PCBA sai na JLCPCB com as quantidades do piloto
+**Então** as placas chegam e os módulos e conectores são soldados à mão
+**E** cada placa recebe identificação e fica registrada no §9.
+"""
+verify = "as placas chegam e os módulos e conectores são soldados à mão; cada placa recebe identificação e fica registrada no §9."
+covers = ["R1", "R3", "R11"]
+after = [6, 7]
+hitl = true
+risk = "low"
+v6_key = "3-8-pedido-e-montagem-do-lote-piloto"
+
+[[entry]]
+id = 9
+type = "story"
+title = "Bancada da M360-LP"
+description = """
+Como técnico, quero a LP testada em bancada, para confiar na leitura de solo e na bateria.
+
+Critérios de aceite (v6):
+**Dado** uma LP montada
+**Quando** testo VSW, MUX, as 6 sondas, bateria pelo A6 com bandgap, corte em 3,0 V, ímã pela parede da caixa, corrente de sono no perfil bateria e fuses por ISP
+**Então** cada item passa e o resultado vai para o §9
+**E** com a fonte descendo até o corte, a LP para de transmitir e não reinicia em 1 h.
+"""
+verify = "cada item passa e o resultado vai para o §9; com a fonte descendo até o corte, a LP para de transmitir e não reinicia em 1 h."
+covers = ["R1", "R2", "R7", "R8", "R15"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "3-9-bancada-da-m360-lp"
+
+[[entry]]
+id = 10
+type = "story"
+title = "Bancada da M360-ACT"
+description = """
+Como técnico, quero a ACT testada em bancada, para instalar sem risco de relé batendo no boot.
+
+Critérios de aceite (v6):
+**Dado** uma ACT montada com o firmware da 3.5
+**Quando** ligo, desligo e reinicio a placa
+**Então** nenhum relé fecha durante o boot
+**E** passam o failsafe (inclusive o ON repetido), a preempção do MUX, a vazão com as duas variantes do YF-S201, o CE do nRF24 no D2, o repareamento por ímã e o `act_99_rep` repetindo para um nó fora do alcance direto
+**E** a RAM livre medida respeita o NFR-12.
+"""
+verify = "nenhum relé fecha durante o boot; passam o failsafe (inclusive o ON repetido), a preempção do MUX, a vazão com as duas variantes do YF-S201, o CE do nRF24 no D2, o repareamento por ímã e o `act_99_rep` repetindo para um nó fora do alcanc..."
+covers = ["R3", "R4", "R5", "R6", "R10", "R16"]
+after = [5, 8]
+hitl = true
+risk = "high"
+v6_key = "3-10-bancada-da-m360-act"
+
+[[entry]]
+id = 11
+type = "story"
+title = "Bancada da M360-GW"
+description = """
+Como técnico, quero a GW testada em bancada, para instalar um gateway que não reinicia sob carga.
+
+Critérios de aceite (v6):
+**Dado** uma GW montada
+**Quando** WiFi e o rádio transmitem juntos, medidos no osciloscópio
+**Então** o 3,3 V não cai abaixo de 3,0 V nem reinicia o ESP8266
+**E** passam o LED verde por Q1, o CE do nRF24 no D1, o modo AP e o factory reset por ímã através da parede.
+"""
+verify = "o 3,3 V não cai abaixo de 3,0 V nem reinicia o ESP8266; passam o LED verde por Q1, o CE do nRF24 no D1, o modo AP e o factory reset por ímã através da parede."
+covers = ["R11", "R12", "R13", "R14", "R17"]
+after = []
+hitl = true
+risk = "low"
+v6_key = "3-11-bancada-da-m360-gw"
+
+[[entry]]
+id = 12
+type = "story"
+title = "Corte da estufa para as placas M360 em nRF24"
+description = """
+Como técnico, quero trocar a rede da estufa para as placas M360 sem perder o Nó 4, para aposentar os protótipos sem esperar o LoRa.
+
+Critérios de aceite (v6):
+**Dado** as histórias 3.6 a 3.11 aprovadas e nenhum ciclo congelado em curso
+**Quando** gateway M360-GW, LPs dos Nós 1 e 2 e ACT do Nó 99 entram no mesmo dia com o nRF24 pelo header 1×8 (`radio_flags` em nRF24), e o Nó 4 protótipo permanece
+**Então** todos os nós aparecem com os children do inventário, inclusive o clima do Nó 4
+**E** uma rega manual no canteiro B é confirmada pelo eco
+**E** o 5 V do quadro está travado em 5,0 V e o alcance da ACT dentro do quadro está medido
+**E** o env gravado em cada nó fica registrado no inventário
+**E** existe roteiro de volta para os protótipos.
+"""
+verify = "todos os nós aparecem com os children do inventário, inclusive o clima do Nó 4; uma rega manual no canteiro B é confirmada pelo eco; o 5 V do quadro está travado em 5,0 V e o alcance da ACT dentro do quadro está medido"
+covers = ["R1", "R2", "R3", "R4", "R5", "R6", "R9", "R11", "R12", "R13", "R14"]
+after = [6, 7, 8, 9, 10, 11]
+hitl = true
+risk = "high"
+v6_key = "3-12-corte-da-estufa-para-as-placas"
+
+[[entry]]
+id = 13
+type = "story"
+title = "Corte da estufa para LoRa"
+description = """
+Como técnico, quero a estufa em LoRa, para ter o alcance e o isolamento por canal da E3.
+
+Critérios de aceite (v6):
+**Dado** a Q-16 decidida (como o Nó 4 entra na rede LoRa) e a 3.7 aprovada
+**Quando** gateway e todos os nós da estufa trocam para RFM95W no mesmo dia
+**Então** todos os nós, inclusive a fonte de clima, aparecem com os children do inventário
+**E** o motor do B segue recebendo clima de nó, e não só do Open-Meteo.
+"""
+verify = "todos os nós, inclusive a fonte de clima, aparecem com os children do inventário; o motor do B segue recebendo clima de nó, e não só do Open-Meteo."
+covers = ["R9"]
+after = [7, 12]
+hitl = true
+risk = "high"
+v6_key = "3-13-corte-da-estufa-para-lora"

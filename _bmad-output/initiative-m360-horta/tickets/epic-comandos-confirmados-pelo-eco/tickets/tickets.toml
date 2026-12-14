@@ -1,0 +1,149 @@
+# Histórias do Épico 5 (Comandos confirmados pelo eco) migradas de epics.md (revisão 2).
+
+[[entry]]
+id = 1
+type = "story"
+title = "Despachante e ciclo de vida do comando"
+description = """
+Como técnico, quero cada comando registrado com estado e origem, para rastrear qualquer falha.
+
+Critérios de aceite (v6):
+**Dado** um pedido de `atuar` a um atuador apresentado, de um grupo cujo dono é o backend
+**Quando** o despachante publica, sem `retain`
+**Então** o comando percorre os estados da spec §5.3 com horário e origem, e o publish sai em menos de 100 ms
+**E** só o eco do nó com o payload pedido o confirma; o ACK de transporte é só anotado
+**E** um child desconhecido, ou um grupo de outro dono, é recusado com motivo e sem publicar
+**E** um comando em `in/#` que o backend não emitiu entra como externo e casa com o seu eco
+**E** a lista de comandos no painel e a API de comandos documentada mostram estado, tentativas, origem e o eco que confirmou.
+"""
+verify = "o comando percorre os estados da spec §5.3 com horário e origem, e o publish sai em menos de 100 ms; só o eco do nó com o payload pedido o confirma; o ACK de transporte é só anotado; um child desconhecido, ou um grupo de outro dono, é re..."
+covers = ["R1", "R2", "R8", "R9"]
+after = []
+hitl = false
+risk = "high"
+v6_key = "5-1-despachante-e-ciclo-de-vida-do"
+
+[[entry]]
+id = 2
+type = "story"
+title = "Retry, falha e rejeição do gateway"
+description = """
+Como técnico, quero saber em segundos que um comando falhou, para agir antes que o canteiro sofra.
+
+Critérios de aceite (v6):
+**Dado** o nó desligado no simulador
+**Quando** um comando de atuação é enviado
+**Então** há 3 tentativas (5, 10 e 20 s), agendadas no agendador durável, e o comando termina `FALHOU` em cerca de 35 s com alerta registrado
+**E** `command_rejected` do gateway leva a `REJEITADO`, e `command_send_failed` conta como tentativa.
+"""
+verify = "há 3 tentativas (5, 10 e 20 s), agendadas no agendador durável, e o comando termina `FALHOU` em cerca de 35 s com alerta registrado; `command_rejected` do gateway leva a `REJEITADO`, e `command_send_failed` conta como tentativa."
+covers = ["R3"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-2-retry-falha-e-rejeicao-do-gateway"
+
+[[entry]]
+id = 3
+type = "story"
+title = "Serialização do MUX e eco não pedido"
+description = """
+Como técnico, quero que a plataforma respeite o MUX do Nó 99, para o estado na tela seguir o nó.
+
+Critérios de aceite (v6):
+**Dado** dois comandos para canais diferentes do MUX no simulador
+**Quando** chegam juntos
+**Então** só um fica em voo por vez, em fila FIFO por nó
+**E** o eco de preempção desliga o canal anterior na plataforma
+**E** um `0` não pedido (failsafe) atualiza o atuador e gera evento
+**E** um ON para um child já ligado ou incerto é recusado.
+"""
+verify = "só um fica em voo por vez, em fila FIFO por nó; o eco de preempção desliga o canal anterior na plataforma; um `0` não pedido (failsafe) atualiza o atuador e gera evento"
+covers = ["R6"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-3-serializacao-do-mux-e-eco-nao"
+
+[[entry]]
+id = 4
+type = "story"
+title = "Caixa postal para nós que dormem"
+description = """
+Como técnico, quero mandar comando a um nó dormindo, para que ele aplique quando acordar.
+
+Critérios de aceite (v6):
+**Dado** um nó LP em `LOW_POWER` no simulador
+**Quando** envio dois comandos seguidos
+**Então** os dois ficam em fila, sem sobrescrita
+**E** são entregues dentro da janela de despertar do bloco do inventário
+**E** expiram em 24 h por tarefa do agendador.
+"""
+verify = "os dois ficam em fila, sem sobrescrita; são entregues dentro da janela de despertar do bloco do inventário; expiram em 24 h por tarefa do agendador."
+covers = ["R4"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-4-caixa-postal-para-nos-que-dormem"
+
+[[entry]]
+id = 5
+type = "story"
+title = "Comandos administrativos"
+description = """
+Como técnico, quero ajustar intervalo, forçar leitura, reapresentar e diagnosticar qualquer nó, para manter a rede sem ir ao campo.
+
+Critérios de aceite (v6):
+**Dado** o painel admin de um nó
+**Quando** envio `set_interval` de 1 a 1440
+**Então** o comando é confirmado ou marcado como divergente pela leitura do child 254
+**E** `force_update`, `represent` e `debug_net` saem como `V_CUSTOM` no child 0, e a resposta do `DEBUG_NET` fica ligada ao comando
+**E** \"reapresentar toda a rede\" gera um `represent` por nó.
+"""
+verify = "o comando é confirmado ou marcado como divergente pela leitura do child 254; `force_update`, `represent` e `debug_net` saem como `V_CUSTOM` no child 0, e a resposta do `DEBUG_NET` fica ligada ao comando; \"reapresentar toda a rede\" gera u..."
+covers = ["R5"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-5-comandos-administrativos"
+
+[[entry]]
+id = 6
+type = "story"
+title = "Bombas no painel e corte dos botões de bomba do Node-RED"
+description = """
+Como técnico, quero ligar e desligar as bombas pelo painel novo com o estado real, para nunca acreditar num verde falso.
+
+Critérios de aceite (v6):
+**Dado** o firmware da 3.5 gravado no Nó 99, os grupos 38 e 39 quietos e passados ao backend, e os botões de bomba do Node-RED desativados
+**Quando** aperto ligar numa bomba
+**Então** o botão fica âmbar até o eco e verde depois
+**E** 20 comandos seguidos terminam confirmados pelo eco
+**E** uma falha simulada termina `FALHOU` em 35 s com um único alerta registrado.
+"""
+verify = "o botão fica âmbar até o eco e verde depois; 20 comandos seguidos terminam confirmados pelo eco; uma falha simulada termina `FALHOU` em 35 s com um único alerta registrado."
+covers = ["R2", "R7"]
+after = ["3.5"]
+hitl = true
+risk = "high"
+v6_key = "5-6-bombas-no-painel-e-corte-dos"
+
+[[entry]]
+id = 7
+type = "story"
+title = "Estado no start e reconexão ao broker"
+description = """
+Como técnico, quero que o backend nunca mostre estado de relé que ninguém confirmou, para confiar no painel depois de quedas.
+
+Critérios de aceite (v6):
+**Dado** o backend com atuadores no estado persistido
+**Quando** o backend reinicia, ou o gateway ou o Nó 99 reiniciam (uptime menor)
+**Então** os atuadores afetados ficam incertos até o próximo eco
+**E** com o broker fora por 30 s, nenhuma confirmação em voo se perde.
+"""
+verify = "os atuadores afetados ficam incertos até o próximo eco; com o broker fora por 30 s, nenhuma confirmação em voo se perde."
+covers = ["R1", "R2"]
+after = []
+hitl = false
+risk = "low"
+v6_key = "5-7-estado-no-start-e-reconexao-ao"
