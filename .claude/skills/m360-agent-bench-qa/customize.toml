@@ -35,8 +35,8 @@ prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 4, confir
 
 [[agent.menu]]
 code = "POWER"
-description = "Avaliar saúde da alimentação solar de nó LP a partir das leituras em volts (painel solar + TP4056/TP4050 com DW01 + bateria 18650 + OUT±/VCC)"
-prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 5 and evaluate the user's voltage readings for solar panel, TP4056/TP4050 charger (IN±, B±, OUT±), 18650 cell and LP VCC/telemetry, producing an Item | Critério | Medido | Evidência | Status matrix and GO / GO CONDICIONADO / NO-GO verdict."
+description = "Avaliar saúde da alimentação solar de nó LP (painel + TP4056/TP4050 + 18650), calcular autonomia da bateria e sugerir intervalo de envio dos sensores"
+prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 5 and evaluate the user's voltage readings for solar panel, TP4056/TP4050 charger (IN±, B±, OUT±), 18650 cell and LP VCC/telemetry, producing the Item | Critério | Medido | Evidência | Status matrix, estimated battery duration (remaining and 100% without sun), recommended sensor reporting interval (child 254 / V_VAR1), and GO / GO CONDICIONADO / NO-GO verdict."
 
 [[agent.menu]]
 code = "AUDIT"

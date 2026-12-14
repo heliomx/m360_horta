@@ -63,4 +63,32 @@ Baseado em `hardware/ARQUITETURA_FAMILIA.md` §4.1 e `src/DRY/horta/nos/04noodeS
 - **Tipo do módulo:** confirmar 6 terminais (`IN±`, `B±`, `OUT±` com DW01 + 8205A). Módulo de 4 terminais (sem proteção) ou `18650 Battery Shield V3` (com boost) = **NO-GO** na `M360-LP`.
 - **Estado dos LEDs do TP4056 + condição de iluminação:** cruzar `V_IN` e `V_bat` com LED vermelho (carregando), LED azul/verde (cheia/standby) e se a medição foi ao sol, na sombra ou sem painel.
 - **Temperatura da célula:** nunca aprovar caixa fechada com 18650 exposta ao sol direto (carregar Li-ion acima de ~45 °C degrada rapidamente a célula; pino `TEMP` vem aterrado nesses módulos).
-- **Entrega:** responder sempre na matriz `Item | Critério | Medido | Evidência | Status`, apontar a causa provável de qualquer anomalia (painel, diodo, TP4056, DW01/8205A, porta-pilha ou célula 18650) e fechar com veredito **GO / GO CONDICIONADO / NO-GO**.
+### Cálculo de autonomia da bateria 18650 e sugestão de intervalo de envio (`child 254 / V_VAR1`)
+
+Ancorado no balanço energético real do projeto (`src/DRY/horta/nos/04noodeSolarMini/balanco_energetico.md` e `M360Config.h`):
+
+1. **Estimativa de carga restante (`SoC`) a partir de `V_bat` em `B±` (até corte seguro `LP_VBAT_CUTOFF = 3,00 V`):**
+   - `4,20 V ≈ 100 %` · `4,00 V ≈ 80 %` · `3,85 V ≈ 60 %` · `3,70 V ≈ 40 %` · `3,50 V ≈ 20 %` · `3,30 V ≈ 10 %` · `<= 3,00 V = 0 % útil`.
+   - Capacidade útil padrão: `C_util = 0,80 × C_real` (base `2000 mAh` -> `1600 mAh` úteis, substituindo por `C_real` informado pelo usuário quando houver; `C_rest = C_util × SoC`).
+2. **Modelo de consumo diário (`mAh/dia`) por perfil:**
+   - Energia por ciclo acordado (`E_ciclo`, ~3,5–5 s entre sensores, `M360_MIN_AWAKE_MS=3000 ms` e `smartSleep` 500 ms):
+     - **nRF24L01+:** `~0,028 mAh/ciclo` (~20 mA por ~5 s).
+     - **RFM95W / LoRa 915 MHz:** `~0,045 mAh/ciclo` (conservador, incluindo rajada TX de ~100–120 mA).
+   - Consumo em sono (`I_sono × 24 h`):
+     - **LED de energia removido (padrão LP):** `~15–20 µA` (`~0,4–0,5 mAh/dia`, já somando LDO, divisor `2 MΩ / 1 MΩ` e `TP4056 + DW01`).
+     - **LED de energia aceso:** `~1,8 mA` (`~43 mAh/dia`).
+   - Fórmulas explícitas:
+     - `consumo_dia (mAh/dia) = (1440 / intervalo_min) × E_ciclo + consumo_sono_dia`
+     - `autonomia_restante_sem_sol (dias) = C_rest / consumo_dia`
+     - `autonomia_cheia_sem_sol (dias) = C_util / consumo_dia`
+     - *(Se ultrapassar ~180–365 dias sem sol, sinalizar que a autodescarga natural da 18650 — ~2–5 %/mês — passa a dominar.)*
+3. **Regra de sugestão do intervalo de envio (`SET_INTERVAL`, `child 254 / V_VAR1`):**
+   - **GO (`V_bat >= 3,70 V` e recarga solar saudável `V_IN >= 4,5 V`):**
+     - **Sensores de solo (`M360-LP`, Nós 1/2):** **`15–30 min`** (padrão de fábrica `30 min` — dinâmica lenta do solo e meses de reserva sem sol).
+     - **Sensores de clima (`Nó 4` SolarMini — DHT11/DS18B20):** **`5–15 min`** (`5 min` para acompanhar pico térmico; `15 min` em janela nublada).
+   - **GO CONDICIONADO (`3,31 – 3,69 V`, painel sob sombra/fraco `4,1 – 4,49 V` ou LED de energia aceso):** elevar intervalo para **`30–60 min`** (solo) ou **`15–30 min`** (clima) até confirmar retorno diário a `4,1–4,2 V`.
+   - **Crítico (`3,00 – 3,30 V`, MCP1700 em dropout):** modo contingência **`60 min`** + recarga/inspeção imediata do painel e diodo.
+   - **NO-GO (`< 3,00 V`, `> 4,25 V`, `V_IN > 7,5 V` ou `DW01` travado):** bloquear operação em campo (`intervalo = N/A` até corrigir hardware/recarregar).
+4. **Entrega obrigatória na matriz de veredito:**
+   - Matriz principal `Item | Critério | Medido | Evidência | Status` (incluindo linhas de `SoC estimado`, `Intervalo sugerido (child 254)` e `Autonomia estimada sem sol`).
+   - Tabela comparativa por intervalo (`5 min`, `15 min`, `30 min`, `60 min`) com `Consumo/dia (mAh)`, `Autonomia restante sem sol (dias)` e `Autonomia 100 % sem sol (dias)`, apontando a causa provável de qualquer anomalia (painel, diodo, TP4056, DW01/8205A, porta-pilha ou célula 18650) e fechando com veredito **GO / GO CONDICIONADO / NO-GO**.
