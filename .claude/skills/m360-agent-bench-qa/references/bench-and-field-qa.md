@@ -42,7 +42,15 @@ Para validar comunicação ponta a ponta em bancada com **Gateway**, **Nó Atuad
    - Cruzar a linha do tempo serial com `get-mqtt-logs` do MCP `node-red` (somente leitura):
      - **Uplink:** `Nó LP` (serial) -> rádio -> `Gateway` (serial) -> `MQTT / Node-RED` (`present()`, leituras e bateria).
      - **Downlink + Eco:** `Node-RED / MQTT` -> `Gateway` (serial) -> rádio -> `Nó ACT` (serial) -> **eco de aplicação (`ack=0`, `V_STATUS=2`)** de volta ao `Node-RED` (confirmar também `command_send_failed` = 0 e zero relés fechando no boot).
-4. **Entrega:** consolidar evidências na matriz `Item | Critério | Medido | Evidência | Status` e emitir veredito **GO / GO CONDICIONADO / NO-GO**.
+4. **Teste ativo passo a passo de atracamento de relés via MQTT (medição por multímetro):**
+   - **Trava P0 obrigatória antes do primeiro disparo:** obter confirmação explícita do usuário sobre qual `CAR` é a bancada isolada (ex.: `0002`, **jamais** `0001` em produção na estufa) e de que os contatos secos dos relés estão livres apenas para o multímetro (sem carga AC nem solenoides/bombas ligadas à água).
+   - **Publicação MQTT:** via `uv run --with paho-mqtt` no broker configurado (`mqtt.viridiotech.com.br`), lendo credenciais fora do repositório em `%USERPROFILE%\.m360\mqtt.env` se o broker exigir autenticação (nunca gravar ou pedir senha no chat). Tópico nativo obrigatório: `m360/{UF}/{CAR}/in/99/{child}/1/0/2`, payload bruto `"1"` (liga) ou `"0"` (desliga), nunca envelope JSON.
+   - **Sequência controlada (um canal por vez, aguardando confirmação do multímetro):**
+     1. **Boot limpo (P0):** resetar a `M360-ACT` e confirmar **zero relés fechando no boot**.
+     2. **Varredura canal a canal (`31–37` MUX + `38–39` bombas):** publicar `"1"` -> observar `GW` + `ACT` nas seriais -> confirmar continuidade `COM–NO` (e abertura `COM–NC`) no multímetro -> confirmar **eco de aplicação (`ack=0`, `V_STATUS=2`, `"1"`)** no MQTT -> publicar `"0"` e confirmar abertura + eco `"0"`.
+     3. **Exclusão mútua do MUX (P0):** com um canal MUX (`31`) ligado, publicar `"1"` no canal seguinte (`32`) e confirmar abertura de `31` no multímetro + eco `"0"` antes/junto do atracamento de `32`.
+     4. **Failsafe sem rearme (P0, opcional na mesma bateria):** manter 1 canal ligado (e enviar segundo `"1"` para provar ausência de rearme) confirmando desligamento autônomo no timeout do firmware (`120 s` peristálticas / `600 s` solenoides).
+5. **Entrega:** consolidar evidências na matriz `Item | Critério | Medido | Evidência | Status` e emitir veredito **GO / GO CONDICIONADO / NO-GO**.
 
 ## 5. Diagnóstico de Saúde da Alimentação Solar de Nó LP (Painel + TP4056/TP4050 + 18650)
 

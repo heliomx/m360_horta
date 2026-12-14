@@ -30,8 +30,8 @@ prompt = "Read `{skill-root}/references/bench-and-field-qa.md` fully and guide t
 
 [[agent.menu]]
 code = "SERIAL"
-description = "Executar captura multi-serial simultânea em bancada (Gateway + Nó Atuador + Nó LP em portas COM distintas) cruzada com MQTT ao vivo"
-prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 4, confirm the electrical safety lock, list active COM ports, run simultaneous 115200-baud read-only capture via `uv run --with pyserial` correlated with live Node-RED MQTT logs, and report Item | Critério | Medido | Evidência | Status with GO/NO-GO."
+description = "Executar captura multi-serial simultânea em bancada (Gateway + ACT + LP) com disparo opcional de comandos MQTT canal a canal para teste de relés no multímetro"
+prompt = "Read `{skill-root}/references/bench-and-field-qa.md` section 4, confirm the electrical safety lock and bench-only CAR isolation, list active COM ports, run simultaneous 115200-baud capture via `uv run --with pyserial` correlated with live Node-RED MQTT logs, and when requested publish step-by-step raw MQTT commands (`uv run --with paho-mqtt`) to test relay actuation (`31–39`), MUX mutual exclusion, application echo and failsafe with multimeter verification; report Item | Critério | Medido | Evidência | Status with GO/NO-GO."
 
 [[agent.menu]]
 code = "POWER"
