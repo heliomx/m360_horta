@@ -1,89 +1,14 @@
 // Testes das funcoes da aba "M360 Horta - ACK Handling" do flows.json.
 // Extrai o `func` de cada no pelo id e o executa com node/context/flow/global
 // simulados e timers falsos. Sem dependencias: `node src/DRY/horta/nodered/tools/test_ack_tab.mjs`.
-import fs from 'node:fs';
-import path from 'node:path';
 import assert from 'node:assert/strict';
-import { fileURLToPath } from 'node:url';
-
-const HERE = path.dirname(fileURLToPath(import.meta.url));
-const FLOWS = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'flows.json'), 'utf-8'));
-const byId = Object.fromEntries(FLOWS.map((n) => [n.id, n]));
+import { ambiente, rodar, saida, nos, executar } from './nr_harness.mjs';
 
 const ID = {
     sync: '9bc7d791f76c952b',
     decoder: '366173c3e2f11418',
     mapeia: 'b8bdcce7c88584e1',
 };
-
-// ------------------------------------------------------------------ simulacao
-function store(initial = {}) {
-    const m = new Map(Object.entries(initial));
-    return {
-        get: (k) => m.get(k),
-        set: (k, v) => (v === undefined ? m.delete(k) : m.set(k, v)),
-    };
-}
-
-function ambiente() {
-    let agora = 0;
-    let timers = [];
-    const env = {
-        global: store({
-            m360_gateways: {
-                '0001': { car: '0001', prefix: 'm360/DF/0001' },
-                '0002': { car: '0002', prefix: 'm360/DF/0002' },
-            },
-            mys_nodes: {},
-        }),
-        flow: store(),
-        contexts: {},
-        setTimeout: (fn, ms) => { const t = { fn, at: agora + ms }; timers.push(t); return t; },
-        clearTimeout: (t) => { timers = timers.filter((x) => x !== t); },
-        avancar(ms) {
-            agora += ms;
-            timers.sort((a, b) => a.at - b.at);
-            while (timers.length && timers[0].at <= agora) timers.shift().fn();
-        },
-    };
-    return env;
-}
-
-// Executa o no `id` com `msg`. Devolve { ret, sent }: o valor retornado e cada node.send().
-function rodar(env, id, msg) {
-    const def = byId[id];
-    const sent = [];
-    const ctx = (env.contexts[id] ||= store());
-    const node = { send: (x) => sent.push(x), warn() {}, error() {}, status() {}, log() {} };
-    const fn = new Function('msg', 'node', 'context', 'flow', 'global', 'env', 'setTimeout', 'clearTimeout',
-        def.func);
-    const ret = fn(msg, node, ctx, env.flow, env.global, { get: () => undefined }, env.setTimeout, env.clearTimeout);
-    return { ret, sent };
-}
-
-// Todas as mensagens que sairam pela porta `porta` (retorno + node.send).
-function saida(r, porta) {
-    const out = [];
-    const juntar = (arr) => {
-        if (!Array.isArray(arr)) arr = porta === 0 ? [arr] : [];
-        const v = arr[porta];
-        if (v == null) return;
-        (Array.isArray(v) ? v : [v]).forEach((m) => m && out.push(m));
-    };
-    r.sent.forEach(juntar);
-    if (r.ret) juntar(r.ret);
-    return out;
-}
-
-function nos(env, mapa) {
-    const agora = Date.now();
-    const out = {};
-    for (const [k, v] of Object.entries(mapa)) {
-        const [gwCar, nodeId] = k.split(':');
-        out[k] = { gwCar, nodeId: Number(nodeId), lastSeen: agora - 60000, childs: {}, values: {}, ...v };
-    }
-    env.global.set('mys_nodes', out);
-}
 
 const eco = (o) => ({ payload: { direction: 'sensor', gwCar: '0001', gwPrefix: 'm360/DF/0001',
     nodeId: 99, sensorId: 31, command: 1, ack: 0, type: 2, payload: '1', ...o } });
@@ -232,11 +157,4 @@ teste('Timeout de no: [ON] usa 10x o intervalo; [LP] usa o intervalo', () => {
     assert.equal(n['0001:4'].timeoutSec, 2700);
 });
 
-// ------------------------------------------------------------------ execucao
-let falhas = 0;
-for (const [nome, fn] of testes) {
-    try { fn(); console.log('ok   ' + nome); }
-    catch (e) { falhas++; console.log('FALHA ' + nome + '\n      ' + e.message.split('\n').join('\n      ')); }
-}
-console.log(`\n${testes.length - falhas}/${testes.length} passaram`);
-process.exit(falhas ? 1 : 0);
+executar(testes);

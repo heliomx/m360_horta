@@ -69,8 +69,11 @@ Só depende da biblioteca padrão do Python 3.
    não alterou**, o servidor está à frente do repositório. Nesse caso:
    `pull`, reaplicar a sua mudança sobre o arquivo atualizado, e só então
    seguir. **Gravar a aba por cima apaga o trabalho que só existe no servidor.**
-4. Se alterou a aba ACK Handling: `node src/DRY/horta/nodered/tools/test_ack_tab.mjs`
-   (critério de confirmação, Caixa Postal, REPRESENT, timeout de nó). Falha = não sobe.
+4. Testes da aba alterada (falha = não sobe):
+   - ACK Handling: `node src/DRY/horta/nodered/tools/test_ack_tab.mjs`
+     (critério de confirmação, Caixa Postal, REPRESENT, timeout de nó);
+   - Irrigação, Solenóides, Bombas: `node src/DRY/horta/nodered/tools/test_irrigacao_tab.mjs`
+     (Reconciliador, prazos de rega, Motor B, fuso, painel manual e feedback dos botões).
 5. `deploy --tab <ID>` apenas das abas que você alterou.
 6. `diff` de novo para confirmar que as abas alvo ficaram idênticas.
 7. Commitar o `flows.json` no mesmo estado que subiu.
@@ -111,3 +114,9 @@ reconciliador de irrigação, filtros de telemetria, mapa de rede). No mesmo
 dia o `flows.json` foi alinhado ao servidor (commit `7ad0a04`) e houve
 deploy das abas revisadas (`7ad0a04`, `9c8b768`). O estado atual só se
 conhece rodando `diff`: faça-o sempre antes de editar.
+
+**Pendente desde 2026-12-14:** a aba **Irrigação** está à frente do servidor
+(correções do code review: fuso de Brasília, dados com mais de 2 h ignorados,
+Motor B espera a rega do Canteiro A, backstop do Reconciliador). Ela só sobe
+depois de gravar o failsafe no Nó 99 e no gateway (seção 5). ACK Handling,
+Solenóides e Bombas já estão no servidor. Ao subir a Irrigação, remover este aviso.

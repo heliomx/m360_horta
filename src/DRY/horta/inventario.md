@@ -167,8 +167,9 @@ Coluna **Pino**: na M360-LP o `pin` do item é o código `LP_SRC_SOIL(ch)` (100+
 > alimentam o Motor de Regras do Canteiro B (`clima_dht11`, gravado pelo `Coletor Telemetria
 > Canteiro B & Clima`), o relatório diário `Radar M360` e o `/status` do Telegram — ver §8. O nó
 > fica fora da estufa e transmite a cada intervalo (30 min de fábrica): o motor usa a última
-> leitura recebida. Renumerar 11/12 ou mudar o `V_*` aqui quebra essas três consumidoras em
-> silêncio; o fallback do motor é 20 °C / 20 %.
+> leitura recebida, desde que tenha no máximo 2 h (o mesmo vale para a previsão do Open-Meteo).
+> Renumerar 11/12 ou mudar o `V_*` aqui quebra essas três consumidoras em silêncio; sem leitura,
+> ou com leitura de mais de 2 h, o fallback do motor é 20 °C / 20 %.
 
 **Intervalo de transmissão:**
 - **Warm-up pós-boot:** 10 ciclos de 30 s (~5 min de relógio) — confirma a reconexão logo após o reset. Contado em ciclos, não em `millis()`, que para durante o `smartSleep()`.
