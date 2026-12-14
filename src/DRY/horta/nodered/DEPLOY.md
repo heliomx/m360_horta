@@ -69,9 +69,11 @@ Só depende da biblioteca padrão do Python 3.
    não alterou**, o servidor está à frente do repositório. Nesse caso:
    `pull`, reaplicar a sua mudança sobre o arquivo atualizado, e só então
    seguir. **Gravar a aba por cima apaga o trabalho que só existe no servidor.**
-4. `deploy --tab <ID>` apenas das abas que você alterou.
-5. `diff` de novo para confirmar que as abas alvo ficaram idênticas.
-6. Commitar o `flows.json` no mesmo estado que subiu.
+4. Se alterou a aba ACK Handling: `node src/DRY/horta/nodered/tools/test_ack_tab.mjs`
+   (critério de confirmação, Caixa Postal, REPRESENT, timeout de nó). Falha = não sobe.
+5. `deploy --tab <ID>` apenas das abas que você alterou.
+6. `diff` de novo para confirmar que as abas alvo ficaram idênticas.
+7. Commitar o `flows.json` no mesmo estado que subiu.
 
 `deploy --all` só com pedido explícito do dono do projeto.
 
