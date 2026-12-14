@@ -1,4 +1,7 @@
 ---
+type: implementation-readiness
+title: "Implementation Readiness Report — M360 Horta"
+created: 2026-10-17
 stepsCompleted: [step-01-document-discovery, step-02-prd-analysis, step-03-epic-coverage-validation, step-04-ux-alignment, step-05-epic-quality-review, step-06-final-assessment]
 mode: autonomo (rascunho; nenhum menu apresentado ao usuário; todo "C" tratado como selecionado)
 filesIncluded:

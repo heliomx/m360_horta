@@ -1,5 +1,6 @@
 ---
 name: 'M360 Horta — sistema'
+title: 'Architecture Spine — M360 Horta (sistema)'
 type: architecture-spine
 purpose: build-substrate
 altitude: initiative
