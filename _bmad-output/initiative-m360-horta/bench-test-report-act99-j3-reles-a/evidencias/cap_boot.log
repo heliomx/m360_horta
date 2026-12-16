@@ -1,0 +1,235 @@
+[13:47:13.606] [GW COM5] 217312 TSF:SAN:OK
+[13:47:36.447] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[13:47:36.447] [GW COM5] [HB] Heartbeat publicado com sucesso
+[13:47:36.447] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[13:47:40.255] [? COM4]  
+[13:47:40.255] [? COM4]  __  __       ____
+[13:47:40.255] [? COM4] |  \/  |_   _/ ___|  ___ _ __  ___  ___  _ __ ___
+[13:47:40.255] [? COM4] | |\/| | | | \___ \ / _ \ `_ \/ __|/ _ \| `__/ __|
+[13:47:40.255] [? COM4] | |  | | |_| |___| |  __/ | | \__ \  _  | |  \__ \
+[13:47:40.255] [? COM4] |_|  |_|\__, |____/ \___|_| |_|___/\___/|_|  |___/
+[13:47:40.337] [? COM4]         |___/                      2.3.2
+[13:47:40.337] [? COM4] 16 MCO:BGN:INIT NODE,CP=RLNNA---,FQ=16,REL=255,VER=2.3.2
+[13:47:40.337] [? COM4] 26 MCO:BGN:BFR
+[13:47:40.337] [? COM4] 28 TSM:INIT
+[13:47:40.337] [? COM4] 29 TSF:WUR:MS=0
+[13:47:40.337] [? COM4] 46 TSM:INIT:TSP OK
+[13:47:40.337] [? COM4] 48 TSM:INIT:STATID=99
+[13:47:40.337] [? COM4] 50 TSF:SID:OK,ID=99
+[13:47:40.337] [? COM4] 52 TSM:FPAR
+[13:47:40.337] [? COM4] 101 ?TSF:MSG:SEND,99-99-255-255,s=255,c=3,t=7,pt=0,l=0,sg=0,ft=0,st=OK:
+[13:47:40.382] [GW COM5] 244091 TSF:MSG:READ,99-99-255,s=255,c=3,t=7,pt=0,l=0,sg=0:
+[13:47:40.382] [GW COM5] 244096 TSF:MSG:BC
+[13:47:40.382] [GW COM5] 244098 TSF:MSG:FPAR REQ,ID=99
+[13:47:40.382] [GW COM5] 244101 TSF:PNG:SEND,TO=0
+[13:47:40.382] [GW COM5] 244103 TSF:CKU:OK
+[13:47:40.382] [GW COM5] 244104 TSF:MSG:GWL OK
+[13:47:40.954] [? COM4] 606 TSF:MSG:READ,0-0-99,s=255,c=3,t=8,pt=1,l=1,sg=0:0
+[13:47:40.954] [? COM4] 611 TSF:MSG:FPAR OK,ID=0,D=1
+[13:47:41.002] [GW COM5] 244595 TSF:MSG:SEND,0-0-99-99,s=255,c=3,t=8,pt=1,l=1,sg=0,ft=0,st=OK:0
+[13:47:42.403] [? COM4] 2109 TSM:FPAR:OK
+[13:47:42.403] [? COM4] 2110 TSM:ID
+[13:47:42.403] [? COM4] 2111 TSM:ID:OK
+[13:47:42.403] [? COM4] 2113 TSM:UPL
+[13:47:42.613] [? COM4] 2259 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=24,pt=1,l=1,sg=0,ft=0,st=OK:1
+[13:47:42.613] [? COM4] 2365 TSF:MSG:READ,0-0-99,s=255,c=3,t=25,pt=1,l=1,sg=0:1
+[13:47:42.613] [? COM4] 2370 TSF:MSG:PONG RECV,HP=1
+[13:47:42.613] [? COM4] 2373 TSM:UPL:OK
+[13:47:42.613] [? COM4] 2375 TSM:READY:ID=99,PAR=0,DIS=1
+[13:47:42.661] [GW COM5] 246242 TSF:MSG:READ,99-99-0,s=255,c=3,t=24,pt=1,l=1,sg=0:1
+[13:47:42.661] [GW COM5] 246247 TSF:MSG:PINGED,ID=99,HP=1
+[13:47:42.661] [GW COM5] 246349 TSF:MSG:SEND,0-0-99-99,s=255,c=3,t=25,pt=1,l=1,sg=0,ft=0,st=OK:1
+[13:47:42.820] [? COM4] 2523 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=15,pt=6,l=2,sg=0,ft=0,st=OK:0100
+[13:47:42.868] [GW COM5] 246504 TSF:MSG:READ,99-99-0,s=255,c=3,t=15,pt=6,l=2,sg=0:0100
+[13:47:42.868] [GW COM5] 246604 TSF:MSG:SEND,0-0-99-99,s=255,c=3,t=15,pt=6,l=2,sg=0,ft=0,st=OK:0100
+[13:47:43.028] [? COM4] 2621 TSF:MSG:READ,0-0-99,s=255,c=3,t=15,pt=6,l=2,sg=0:0100
+[13:47:43.028] [? COM4] 2776 TSF:MSG:SEND,99-99-0-0,s=255,c=0,t=17,pt=0,l=5,sg=0,ft=0,st=OK:2.3.2
+[13:47:43.075] [GW COM5] 246757 TSF:MSG:READ,99-99-0,s=255,c=0,t=17,pt=0,l=5,sg=0:2.3.2
+[13:47:43.075] [GW COM5] 📢 Evento: child_presentation
+[13:47:43.075] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: 2.3.2 = 2.3.2 (Child 255)
+[13:47:43.075] [GW COM5] ✅ MQTT publicado.
+[13:47:43.234] [? COM4] 2927 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=6,pt=1,l=1,sg=0,ft=0,st=OK:0
+[13:47:43.282] [GW COM5] 246908 TSF:MSG:READ,99-99-0,s=255,c=3,t=6,pt=1,l=1,sg=0:0
+[13:47:43.282] [GW COM5] 📢 Evento: node_config_request
+[13:47:43.282] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Mensagem interna Config Request (0)
+[13:47:43.282] [GW COM5] ✅ MQTT publicado.
+[13:47:43.696] [GW COM5] 247313 TSF:SAN:OK
+[13:47:45.350] [GW COM5] 249073 TSF:MSG:READ,99-99-0,s=255,c=3,t=11,pt=0,l=14,sg=0:NodeReles [ON]
+[13:47:45.350] [GW COM5] 📢 Evento: node_sketch_name
+[13:47:45.350] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Mensagem interna Internal (NodeReles [ON])
+[13:47:45.350] [GW COM5] ✅ MQTT publicado.
+[13:47:45.510] [? COM4] 5098 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=11,pt=0,l=14,sg=0,ft=0,st=OK:NodeReles [ON]
+[13:47:45.510] [? COM4] 5255 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=12,pt=0,l=5,sg=0,ft=0,st=OK:2.0.0
+[13:47:45.558] [GW COM5] 249230 TSF:MSG:READ,99-99-0,s=255,c=3,t=12,pt=0,l=5,sg=0:2.0.0
+[13:47:45.558] [GW COM5] 📢 Evento: node_sketch_version
+[13:47:45.558] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Mensagem interna Internal (2.0.0)
+[13:47:45.558] [GW COM5] ✅ MQTT publicado.
+[13:47:45.718] [? COM4] 5422 TSF:MSG:SEND,99-99-0-0,s=31,c=0,t=3,pt=0,l=13,sg=0,ft=0,st=OK:Sol.CanteiroA
+[13:47:45.766] [GW COM5] 249396 TSF:MSG:READ,99-99-0,s=31,c=0,t=3,pt=0,l=13,sg=0:Sol.CanteiroA
+[13:47:45.766] [GW COM5] 📢 Evento: child_presentation
+[13:47:45.766] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA = Sol.CanteiroA (Child 31)
+[13:47:45.766] [GW COM5] ✅ MQTT publicado.
+[13:47:45.925] [? COM4] 5588 TSF:MSG:SEND,99-99-0-0,s=32,c=0,t=3,pt=0,l=13,sg=0,ft=0,st=OK:Sol.CanteiroB
+[13:47:45.973] [GW COM5] 249563 TSF:MSG:READ,99-99-0,s=32,c=0,t=3,pt=0,l=13,sg=0:Sol.CanteiroB
+[13:47:45.973] [GW COM5] 📢 Evento: child_presentation
+[13:47:45.973] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroB = Sol.CanteiroB (Child 32)
+[13:47:45.973] [GW COM5] ✅ MQTT publicado.
+[13:47:46.132] [? COM4] 5756 TSF:MSG:SEND,99-99-0-0,s=33,c=0,t=3,pt=0,l=13,sg=0,ft=0,st=OK:Sol.CanteiroC
+[13:47:46.148] [GW COM5] 249730 TSF:MSG:READ,99-99-0,s=33,c=0,t=3,pt=0,l=13,sg=0:Sol.CanteiroC
+[13:47:46.148] [GW COM5] 📢 Evento: child_presentation
+[13:47:46.148] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroC = Sol.CanteiroC (Child 33)
+[13:47:46.148] [GW COM5] ✅ MQTT publicado.
+[13:47:46.307] [GW COM5] 249896 TSF:MSG:READ,99-99-0,s=34,c=0,t=3,pt=0,l=12,sg=0:Perist.SuplA
+[13:47:46.307] [GW COM5] 📢 Evento: child_presentation
+[13:47:46.307] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.SuplA = Perist.SuplA (Child 34)
+[13:47:46.307] [GW COM5] ✅ MQTT publicado.
+[13:47:46.339] [? COM4] 5923 TSF:MSG:SEND,99-99-0-0,s=34,c=0,t=3,pt=0,l=12,sg=0,ft=0,st=OK:Perist.SuplA
+[13:47:46.339] [? COM4] 6090 TSF:MSG:SEND,99-99-0-0,s=35,c=0,t=3,pt=0,l=12,sg=0,ft=0,st=OK:Perist.SuplB
+[13:47:46.486] [GW COM5] 250063 TSF:MSG:READ,99-99-0,s=35,c=0,t=3,pt=0,l=12,sg=0:Perist.SuplB
+[13:47:46.486] [GW COM5] 📢 Evento: child_presentation
+[13:47:46.486] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.SuplB = Perist.SuplB (Child 35)
+[13:47:46.486] [GW COM5] ✅ MQTT publicado.
+[13:47:46.486] [GW COM5] 250230 TSF:MSG:READ,99-99-0,s=36,c=0,t=3,pt=0,l=10,sg=0:Perist.pH+
+[13:47:46.545] [? COM4] 6258 TSF:MSG:SEND,99-99-0-0,s=36,c=0,t=3,pt=0,l=10,sg=0,ft=0,st=OK:Perist.pH+
+[13:47:46.656] [GW COM5] 📢 Evento: child_presentation
+[13:47:46.656] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.pH+ = Perist.pH+ (Child 36)
+[13:47:46.656] [GW COM5] ✅ MQTT publicado.
+[13:47:46.656] [GW COM5] 250396 TSF:MSG:READ,99-99-0,s=37,c=0,t=3,pt=0,l=10,sg=0:Perist.pH-
+[13:47:46.656] [GW COM5] 📢 Evento: child_presentation
+[13:47:46.752] [? COM4] 6425 TSF:MSG:SEND,99-99-0-0,s=37,c=0,t=3,pt=0,l=10,sg=0,ft=0,st=OK:Perist.pH-
+[13:47:46.826] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.pH- = Perist.pH- (Child 37)
+[13:47:46.826] [GW COM5] ✅ MQTT publicado.
+[13:47:46.826] [GW COM5] 250558 TSF:MSG:READ,99-99-0,s=38,c=0,t=3,pt=0,l=8,sg=0:BombaNFT
+[13:47:46.826] [GW COM5] 📢 Evento: child_presentation
+[13:47:46.966] [? COM4] 6587 TSF:MSG:SEND,99-99-0-0,s=38,c=0,t=3,pt=0,l=8,sg=0,ft=0,st=OK:BombaNFT
+[13:47:47.027] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: BombaNFT = BombaNFT (Child 38)
+[13:47:47.027] [GW COM5] ✅ MQTT publicado.
+[13:47:47.027] [GW COM5] 250719 TSF:MSG:READ,99-99-0,s=39,c=0,t=3,pt=0,l=8,sg=0:BombaOxi
+[13:47:47.027] [GW COM5] 📢 Evento: child_presentation
+[13:47:47.027] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: BombaOxi = BombaOxi (Child 39)
+[13:47:47.027] [GW COM5] ✅ MQTT publicado.
+[13:47:47.169] [? COM4] 6748 TSF:MSG:SEND,99-99-0-0,s=39,c=0,t=3,pt=0,l=8,sg=0,ft=0,st=OK:BombaOxi
+[13:47:47.169] [? COM4] 6915 TSF:MSG:SEND,99-99-0-0,s=21,c=0,t=21,pt=0,l=11,sg=0,ft=0,st=OK:Vazao.Irrig
+[13:47:47.233] [GW COM5] 250885 TSF:MSG:READ,99-99-0,s=21,c=0,t=21,pt=0,l=11,sg=0:Vazao.Irrig
+[13:47:47.233] [GW COM5] 📢 Evento: child_presentation
+[13:47:47.233] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Vazao.Irrig = Vazao.Irrig (Child 21)
+[13:47:47.233] [GW COM5] ✅ MQTT publicado.
+[13:47:47.376] [? COM4] 7076 TSF:MSG:SEND,99-99-0-0,s=254,c=0,t=23,pt=0,l=9,sg=0,ft=0,st=OK:Intervalo
+[13:47:47.434] [GW COM5] 251047 TSF:MSG:READ,99-99-0,s=254,c=0,t=23,pt=0,l=9,sg=0:Intervalo
+[13:47:47.434] [GW COM5] 📢 Evento: child_presentation
+[13:47:47.434] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Intervalo = Intervalo (Child 254)
+[13:47:47.434] [GW COM5] ✅ MQTT publicado.
+[13:47:47.510] [GW COM5] 251234 TSF:MSG:READ,99-99-0,s=255,c=0,t=30,pt=0,l=25,sg=0: MYSENSORS_LIBRARY_VERSIO
+[13:47:47.510] [GW COM5] 📢 Evento: child_presentation
+[13:47:47.510] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]:  MYSENSORS_LIBRAR =  MYSENSORS_LIBRARY_VERSIO (Child 255)
+[13:47:47.580] [? COM4] 7265 TSF:MSG:SEND,99-99-0-0,s=255,c=0,t=30,pt=0,l=25,sg=0,ft=0,st=OK: MYSENSORS_LIBRARY_VERSIO
+[13:47:47.723] [GW COM5] ✅ MQTT publicado.
+[13:47:47.723] [GW COM5] 251392 TSF:MSG:READ,99-99-0,s=253,c=0,t=36,pt=0,l=5,sg=0:Debug
+[13:47:47.723] [GW COM5] 📢 Evento: child_presentation
+[13:47:47.723] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Debug = Debug (Child 253)
+[13:47:47.723] [GW COM5] ✅ MQTT publicado.
+[13:47:47.787] [? COM4] 7422 TSF:MSG:SEND,99-99-0-0,s=253,c=0,t=36,pt=0,l=5,sg=0,ft=0,st=OK:Debug
+[13:47:47.787] [? COM4] ID:99
+[13:47:47.787] [? COM4] Parent:0
+[13:47:47.787] [? COM4] Dist:1
+[13:47:47.788] [? COM4] Ready:S
+[13:47:47.788] [? COM4] 7430 MCO:REG:REQ
+[13:47:47.924] [GW COM5] 251547 TSF:MSG:READ,99-99-0,s=255,c=3,t=26,pt=1,l=1,sg=0:2
+[13:47:47.925] [GW COM5] 251651 TSF:MSG:SEND,0-0-99-99,s=255,c=3,t=27,pt=1,l=1,sg=0,ft=0,st=OK:1
+[13:47:48.003] [? COM4] 7578 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=26,pt=1,l=1,sg=0,ft=0,st=OK:2
+[13:47:48.003] [? COM4] 7681 TSF:MSG:READ,0-0-99,s=255,c=3,t=27,pt=1,l=1,sg=0:1
+[13:47:48.003] [? COM4] 7686 MCO:PIM:NODE REG=1
+[13:47:48.003] [? COM4] 7689 MCO:BGN:STP
+[13:47:48.003] [? COM4] 7690 MCO:BGN:INIT OK,TSP=1
+[13:47:48.130] [GW COM5] 251810 TSF:MSG:READ,99-99-0,s=21,c=1,t=34,pt=7,l=5,sg=0:0.0
+[13:47:48.130] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Vazao.Irrig = 0.0 L/min (Child 21)
+[13:47:48.130] [GW COM5] ✅ MQTT publicado.
+[13:47:48.205] [? COM4] 7842 TSF:MSG:SEND,99-99-0-0,s=21,c=1,t=34,pt=7,l=5,sg=0,ft=0,st=OK:0.0
+[13:47:48.340] [GW COM5] 251968 TSF:MSG:READ,99-99-0,s=255,c=1,t=38,pt=7,l=5,sg=0:4.7
+[13:47:48.340] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]:  MYSENSORS_LIBRAR = 4.7 V (Child 255)
+[13:47:48.340] [GW COM5] ✅ MQTT publicado.
+[13:47:48.411] [? COM4] 8000 TSF:MSG:SEND,99-99-0-0,s=255,c=1,t=38,pt=7,l=5,sg=0,ft=0,st=OK:4.7
+[13:47:48.411] [? COM4] 8152 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=0,pt=1,l=1,sg=0,ft=0,st=OK:100
+[13:47:48.411] [? COM4] Bat:4.7
+[13:47:48.541] [GW COM5] 252119 TSF:MSG:READ,99-99-0,s=255,c=3,t=0,pt=1,l=1,sg=0:100
+[13:47:48.542] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Mensagem interna Battery Level (100)
+[13:47:48.542] [GW COM5] ✅ MQTT publicado.
+[13:47:53.919] [GW COM5] 257587 TSF:MSG:READ,1-1-255,s=255,c=3,t=7,pt=0,l=0,sg=0:
+[13:47:53.919] [GW COM5] 257592 TSF:MSG:BC
+[13:47:53.919] [GW COM5] 257594 TSF:MSG:FPAR REQ,ID=1
+[13:47:53.919] [GW COM5] 257596 TSF:PNG:SEND,TO=0
+[13:47:53.919] [GW COM5] 257599 TSF:CKU:OK
+[13:47:53.919] [GW COM5] 257600 TSF:MSG:GWL OK
+[13:47:53.982] [? COM4] 13633 TSF:MSG:READ,1-1-255,s=255,c=3,t=7,pt=0,l=0,sg=0:
+[13:47:53.982] [? COM4] 13638 TSF:MSG:BC
+[13:47:54.545] [GW COM5] 258275 TSF:MSG:SEND,0-0-1-1,s=255,c=3,t=8,pt=1,l=1,sg=0,ft=0,st=OK:0
+[13:47:56.189] [GW COM5] 259742 TSF:MSG:READ,1-1-0,s=255,c=3,t=24,pt=1,l=1,sg=0:1
+[13:47:56.189] [GW COM5] 259747 TSF:MSG:PINGED,ID=1,HP=1
+[13:47:56.189] [GW COM5] 259850 TSF:MSG:SEND,0-0-1-1,s=255,c=3,t=25,pt=1,l=1,sg=0,ft=0,st=OK:1
+[13:47:56.397] [GW COM5] 260006 TSF:MSG:READ,1-1-0,s=255,c=3,t=15,pt=6,l=2,sg=0:0100
+[13:47:56.397] [GW COM5] 260106 TSF:MSG:SEND,0-0-1-1,s=255,c=3,t=15,pt=6,l=2,sg=0,ft=0,st=OK:0100
+[13:47:56.604] [GW COM5] 260260 TSF:MSG:READ,1-1-0,s=255,c=0,t=17,pt=0,l=5,sg=0:2.3.2
+[13:47:56.604] [GW COM5] 📢 Evento: child_presentation
+[13:47:56.604] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: 2.3.2 = 2.3.2 (Child 255)
+[13:47:56.604] [GW COM5] ✅ MQTT publicado.
+[13:47:56.809] [GW COM5] 260412 TSF:MSG:READ,1-1-0,s=255,c=3,t=6,pt=1,l=1,sg=0:0
+[13:47:56.809] [GW COM5] 📢 Evento: node_config_request
+[13:47:56.809] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: Mensagem interna Config Request (0)
+[13:47:56.809] [GW COM5] ✅ MQTT publicado.
+[13:47:58.882] [GW COM5] 262583 TSF:MSG:READ,1-1-0,s=255,c=3,t=11,pt=0,l=15,sg=0:LP-Solo3dA [LP]
+[13:47:58.882] [GW COM5] 📢 Evento: node_sketch_name
+[13:47:58.882] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: Mensagem interna Internal (LP-Solo3dA [LP])
+[13:47:58.882] [GW COM5] ✅ MQTT publicado.
+[13:47:59.084] [GW COM5] 262741 TSF:MSG:READ,1-1-0,s=255,c=3,t=12,pt=0,l=5,sg=0:3.0.0
+[13:47:59.084] [GW COM5] 📢 Evento: node_sketch_version
+[13:47:59.084] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: Mensagem interna Internal (3.0.0)
+[13:47:59.084] [GW COM5] ✅ MQTT publicado.
+[13:47:59.292] [GW COM5] 262903 TSF:MSG:READ,1-1-0,s=1,c=0,t=35,pt=0,l=9,sg=0:A_1m_10cm
+[13:47:59.292] [GW COM5] 📢 Evento: child_presentation
+[13:47:59.292] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: A_1m_10cm = A_1m_10cm (Child 1)
+[13:47:59.292] [GW COM5] ✅ MQTT publicado.
+[13:47:59.483] [GW COM5] 263066 TSF:MSG:READ,1-1-0,s=2,c=0,t=35,pt=0,l=9,sg=0:A_1m_30cm
+[13:47:59.485] [GW COM5] 📢 Evento: child_presentation
+[13:47:59.485] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: A_1m_30cm = A_1m_30cm (Child 2)
+[13:47:59.485] [GW COM5] ✅ MQTT publicado.
+[13:47:59.651] [GW COM5] 263228 TSF:MSG:READ,1-1-0,s=3,c=0,t=35,pt=0,l=9,sg=0:A_3m_10cm
+[13:47:59.651] [GW COM5] 📢 Evento: child_presentation
+[13:47:59.651] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: A_3m_10cm = A_3m_10cm (Child 3)
+[13:47:59.651] [GW COM5] ✅ MQTT publicado.
+[13:47:59.651] [GW COM5] 263391 TSF:MSG:READ,1-1-0,s=4,c=0,t=35,pt=0,l=9,sg=0:A_3m_30cm
+[13:47:59.820] [GW COM5] 📢 Evento: child_presentation
+[13:47:59.820] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: A_3m_30cm = A_3m_30cm (Child 4)
+[13:47:59.820] [GW COM5] ✅ MQTT publicado.
+[13:47:59.820] [GW COM5] 263554 TSF:MSG:READ,1-1-0,s=5,c=0,t=35,pt=0,l=9,sg=0:A_5m_10cm
+[13:47:59.820] [GW COM5] 📢 Evento: child_presentation
+[13:47:59.986] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: A_5m_10cm = A_5m_10cm (Child 5)
+[13:47:59.986] [GW COM5] ✅ MQTT publicado.
+[13:47:59.986] [GW COM5] 263716 TSF:MSG:READ,1-1-0,s=6,c=0,t=35,pt=0,l=9,sg=0:A_5m_30cm
+[13:47:59.986] [GW COM5] 📢 Evento: child_presentation
+[13:48:00.193] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: A_5m_30cm = A_5m_30cm (Child 6)
+[13:48:00.193] [GW COM5] ✅ MQTT publicado.
+[13:48:00.193] [GW COM5] 263879 TSF:MSG:READ,1-1-0,s=254,c=0,t=23,pt=0,l=9,sg=0:Intervalo
+[13:48:00.193] [GW COM5] 📢 Evento: child_presentation
+[13:48:00.193] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: Intervalo = Intervalo (Child 254)
+[13:48:00.193] [GW COM5] ✅ MQTT publicado.
+[13:48:00.336] [GW COM5] 264067 TSF:MSG:READ,1-1-0,s=255,c=0,t=30,pt=0,l=25,sg=0: MYSENSORS_LIBRARY_VERSIO
+[13:48:00.336] [GW COM5] 📢 Evento: child_presentation
+[13:48:00.336] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]:  MYSENSORS_LIBRAR =  MYSENSORS_LIBRARY_VERSIO (Child 255)
+[13:48:00.336] [GW COM5] ✅ MQTT publicado.
+[13:48:00.542] [GW COM5] 264227 TSF:MSG:READ,1-1-0,s=253,c=0,t=36,pt=0,l=5,sg=0:Debug
+[13:48:00.542] [GW COM5] 📢 Evento: child_presentation
+[13:48:00.542] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do LP-Solo3dA [LP] [Nó 1]: Debug = Debug (Child 253)
+[13:48:00.542] [GW COM5] ✅ MQTT publicado.
+[13:48:00.750] [GW COM5] 264383 TSF:MSG:READ,1-1-0,s=255,c=3,t=26,pt=1,l=1,sg=0:2
+[13:48:00.750] [GW COM5] 264488 TSF:MSG:SEND,0-0-1-1,s=255,c=3,t=27,pt=1,l=1,sg=0,ft=0,st=OK:1
+[13:48:13.571] [GW COM5] 277314 TSF:SAN:OK
+[13:48:36.289] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[13:48:36.289] [GW COM5] [HB] Heartbeat publicado com sucesso
+[13:48:36.289] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[13:48:43.785] [GW COM5] 307315 TSF:SAN:OK
+[13:49:13.702] [GW COM5] 337316 TSF:SAN:OK
+[13:49:36.453] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[13:49:36.453] [GW COM5] [HB] Heartbeat publicado com sucesso
+[13:49:36.453] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[13:49:43.703] [GW COM5] 367317 TSF:SAN:OK
+[13:49:54.935] [CAP] fim da captura
