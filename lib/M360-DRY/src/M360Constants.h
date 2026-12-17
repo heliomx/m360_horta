@@ -6,6 +6,18 @@
 
 #include <Arduino.h>
 
+// Rádio do firmware, anexado à versão apresentada (I_SKETCH_VERSION) por
+// M360Node::begin() e pelo gateway, para o boot serial e o Node-RED mostrarem
+// em que rede a placa foi gravada. Na versão, não no nome: o Node-RED casa o
+// sketchName exato. O rádio é escolhido por rede/CAR (inventario.md §1.1).
+#if defined(MY_RADIO_RFM95)
+#define M360_RADIO_TAG "-lora"
+#elif defined(MY_RADIO_RF24)
+#define M360_RADIO_TAG "-nrf24"
+#else
+#define M360_RADIO_TAG ""
+#endif
+
 namespace M360 {
 
 	// IDs de Sensores Reservados (Globais)

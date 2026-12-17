@@ -204,8 +204,11 @@ namespace M360
 		strncpy_P(nameBuf, reinterpret_cast<PGM_P>(name), sizeof(nameBuf) - 7);
 		nameBuf[sizeof(nameBuf) - 7] = '\0';
 		strcat_P(nameBuf, suffix);
-		strncpy_P(verBuf, reinterpret_cast<PGM_P>(version), sizeof(verBuf) - 1);
-		verBuf[sizeof(verBuf) - 1] = '\0';
+		// Reserva lugar para o rádio (M360_RADIO_TAG, M360Constants.h) e o terminador.
+		const size_t tagLen = sizeof(M360_RADIO_TAG) - 1;
+		strncpy_P(verBuf, reinterpret_cast<PGM_P>(version), sizeof(verBuf) - 1 - tagLen);
+		verBuf[sizeof(verBuf) - 1 - tagLen] = '\0';
+		strcat_P(verBuf, PSTR(M360_RADIO_TAG));
 
 		sendSketchInfo(nameBuf, verBuf);
 

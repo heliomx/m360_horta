@@ -73,8 +73,8 @@ void updateLEDStatus();
 // ==== FUNÇÕES MYSENSORS ====
 
 void presentation() {
-	sendSketchInfo("Manejo360 Gateway MQTT", "2.0.0");
-	Serial.println("📡 Gateway MySensors apresentado (v2.0.0)");
+	sendSketchInfo("Manejo360 Gateway MQTT", "2.0.0" M360_RADIO_TAG);
+	Serial.println("📡 Gateway MySensors apresentado (v2.0.0" M360_RADIO_TAG ")");
 	// publishTransportEvent movido para setup() — MQTT não está inicializado aqui
 }
 
