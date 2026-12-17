@@ -325,7 +325,7 @@ Sincronizador ACK, não erro de log.
 | 4 / 11, 12 | `Coletor Telemetria Canteiro B & Clima` (grava `clima_dht11`), `Radar M360: Contexto 24h` (tópicos `/out/4/11/`, `/out/4/12/`), `Tratar Comandos e Convites Telegram` (`/status`) | **Fonte de clima** desde 2026-10-17: Motor de Regras do Canteiro B, relatório diário e `/status`. O Nó 4 é `LOW_POWER`, então o valor muda a cada intervalo do nó (30 min de fábrica) |
 | 1 / 1–6 | `Filtro Umidade Solo Canteiro A` (`type=37`) | Gráficos de solo |
 | 2 / 1–6 | `Filtro Umidade Solo Canteiro B` + `Coletor Telemetria Canteiro B & Clima` | Gráficos + irrigação |
-| qualquer / 255 | `Filtro Bateria SolarMini` (trata qualquer nó) | Gráfico de bateria |
+| 4 / 255 (e `I_BATTERY_LEVEL`) | `Filtro Bateria SolarMini` — só o Nó 4 da propriedade principal (`m360_gw_principal`), séries `Nível Bateria (%)` e `Tensão Bateria (V)` com nome fixo; o replay limpa do `hist_bateria` os pontos de outros nós (2026-12-17) | Gráfico de bateria |
 
 Comando MQTT em formato nativo (`M360_NATIVE_MQTT=1`) — ligar a Solenóide A (no gateway `0001` ou `0002`):
 
