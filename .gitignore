@@ -44,3 +44,6 @@ fp-info-cache
 *_drc_violations.json
 *_2d_view.*
 
+
+# Memória local do agente Radar M360 (pessoal, fora do repo compartilhado)
+_bmad/memory/m360-agent-ops-radar/
