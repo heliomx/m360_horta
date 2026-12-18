@@ -231,6 +231,40 @@ teste('Feedback: erro de botao desconhecido nao repinta o painel', () => {
     }
 });
 
+teste('Bombas por perfil: rotulos e cinza no solo-gotejamento, de volta na hidroponia', () => {
+    const env = ambiente();
+    const rot = (r) => [0, 1, 2, 3].map((i) => saida(r, i)[0]?.ui_update.label);
+    const cor = (r, i) => saida(r, i)[0]?.ui_update.buttonColor;
+    nos(env, { '0001:99': { perfil: 'hidroponia' }, '0002:99': { perfil: 'solo-gotejamento' } });
+    assert.deepEqual(rot(rodar(env, ID.bomFeedback, { topic: 'init' })),
+        ['Ligar Bomba NFT', 'Desligar Bomba NFT', 'Ligar Bomba Oxi', 'Desligar Bomba Oxi']);
+    env.global.set('m360_ui_gw', '0002');
+    let r = rodar(env, ID.bomFeedback, { topic: 'init' });
+    assert.deepEqual(rot(r), ['Ligar Bomba Irrig.', 'Desligar Bomba Irrig.', 'Sem Oxi (solo)', 'Sem Oxi (solo)']);
+    assert.equal(cor(r, 2), '#9ca3af');
+    // Erro no 38: o reset de 2 s repinta os quatro e o 39 continua cinza.
+    r = rodar(env, ID.bomFeedback, { status: 'error', buttonId: 'ad676d3d3b01fdfb', gwCar: '0002' });
+    env.avancar(2100);
+    assert.equal(cor(r, 2), '#9ca3af');
+    assert.equal(cor(r, 0), '#0284c7');
+    // Reflash para hidroponia: a 1a telemetria com perfil novo repinta com os rotulos de volta.
+    nos(env, { '0002:99': { perfil: 'hidroponia' } });
+    r = rodar(env, ID.bomFeedback, { payload: { gwCar: '0002', nodeId: 99, sensorId: 21, command: 1, ack: 0, type: 34, payload: '0' } });
+    assert.deepEqual(rot(r), ['Ligar Bomba NFT', 'Desligar Bomba NFT', 'Ligar Bomba Oxi', 'Desligar Bomba Oxi']);
+    // Sem mudanca de perfil, telemetria que nao e bomba nao repinta.
+    r = rodar(env, ID.bomFeedback, { payload: { gwCar: '0002', nodeId: 99, sensorId: 21, command: 1, ack: 0, type: 34, payload: '0' } });
+    assert.equal(r.ret, null);
+});
+teste('Bombas por perfil: Despachante recusa o 39 so no solo-gotejamento', () => {
+    const env = ambiente();
+    nos(env, { '0001:99': { perfil: 'hidroponia' }, '0002:99': { perfil: 'solo-gotejamento' } });
+    const cmd = (sensorId) => ({ payload: { nodeId: 99, sensorId, command: 1, type: 2, payload: '1' } });
+    env.global.set('m360_ui_gw', '0002');
+    assert.equal(rodar(env, ID.bomDispatch, cmd(39)).ret, null);
+    assert.equal(rodar(env, ID.bomDispatch, cmd(38)).ret[4].payload.sensorId, 38);
+    env.global.set('m360_ui_gw', '0001');
+    assert.equal(rodar(env, ID.bomDispatch, cmd(39)).ret[4].payload.sensorId, 39);
+});
 teste('Feedback: troca de gateway repinta todos os botoes', () => {
     const env = ambiente();
     assert.ok(rodar(env, ID.solFeedback, { topic: 'init' }).ret.every((o) => o !== null));

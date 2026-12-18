@@ -344,8 +344,9 @@ sua cópia do `nodeConfig.h`.
 > **Node-RED só conhece este perfil em parte** (épico Node-RED por perfil, em andamento). Já
 > fazem: o `Mapeia nós` detecta o perfil pelos children apresentados (§8.0), e o `Reconciliador
 > de Irrigacao` vigia a bomba 38 deste perfil com backstop de 21 min, acima dos 1200 s do
-> failsafe (na hidroponia o 38 continua fora do backstop). Ainda falta: a aba Irrigação e o Motor
-> de Regras foram escritos para a estufa, e os botões do painel manual são fixos (Bomba NFT/Oxi).
+> failsafe (na hidroponia o 38 continua fora do backstop), e o painel manual de bombas mostra
+> "Bomba Irrig." no 38 e deixa o 39 cinza e recusado (§8). Ainda falta: a aba Irrigação e o
+> Motor de Regras foram escritos para a estufa.
 > Uma propriedade com este perfil ainda não entra em produção.
 
 ---
@@ -363,8 +364,8 @@ Sincronizador ACK, não erro de log.
 | 99 / 31 | `Controlador Canteiro A`, `Despachante & Feedback Imediato Solenóides`, `mqtt out` | Liga/desliga Solenóide A |
 | 99 / 32 | `Motor de Regras Canteiro B`, `Despachante & Feedback Imediato Solenóides`, `mqtt out` | Liga/desliga Solenóide B |
 | 99 / 33 | `Despachante & Feedback Imediato Solenóides` (aba *Fluxo 2 - Solenóides*) | Liga/desliga Solenóide C |
-| 99 / 38 | `Despachante & Feedback Imediato Bombas` (aba *Fluxo 2 - Bombas*) | Liga/desliga Bomba NFT |
-| 99 / 39 | `Despachante & Feedback Imediato Bombas` | Liga/desliga Bomba Oxi |
+| 99 / 38 | `Despachante & Feedback Imediato Bombas` (aba *Fluxo 2 - Bombas*), `Reconciliador de Irrigacao` (só no solo-gotejamento) | Liga/desliga Bomba NFT; no perfil solo-gotejamento é a bomba de irrigação, e o `Processador Feedback Visual Bombas` troca o rótulo do botão para "Bomba Irrig." |
+| 99 / 39 | `Despachante & Feedback Imediato Bombas` | Liga/desliga Bomba Oxi. No perfil solo-gotejamento o child não existe: os botões ficam cinza ("Sem Oxi (solo)") e o Despachante recusa o comando sem ir ao rádio |
 | 99 / 11, 12 | `Filtro Temp/Hum Ar` → gráfico "Clima (Nó 99)" | Só exibição, e só com o Nó 99 no Nano (`nano99_0001`); a M360-ACT não publica esses children. **Não alimentam mais nenhuma lógica** (2026-10-17) |
 | 99 / 21 | `Filtro Vazão e Volume` (casa por `type=34`) | Vazão e acúmulo de volume |
 | 4 / 1, 11, 12 | `Filtro Clima SolarMini` | Gráficos de clima |
