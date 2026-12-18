@@ -160,6 +160,13 @@ em silêncio pelos nós, sem erro de compilação nem de log.
 `S_*`, `V_*` e demais atributos. Divergir aqui é o mesmo que quebrar o contrato
 com o Node-RED.
 
+Ferramenta: `python src/DRY/horta/tools/inventario_car.py` regenera
+`cars/<UF>-<CAR>/inventario-gerado.md` a partir dos `firmware.elf` (o que foi de fato
+compilado, `#ifdef` resolvidos), e `--check` falha se algum estiver defasado ou se um
+rótulo do binário não constar do `inventario.md`. Rodar os dois antes de commitar mudança
+em nó, `nodeConfig.h` ou env. O `--check` não compara `S_*`/`V_*`/pino com o `inventario.md`
+escrito à mão: essa conferência continua sendo de quem edita.
+
 > Alterar um `childId` sem atualizar o `flows.json` faz o nó **ignorar o comando
 > silenciosamente** — `M360Node::handleMessage()` casa `childId` exato e não
 > responde a IDs desconhecidos. O sintoma é timeout no Sincronizador ACK.

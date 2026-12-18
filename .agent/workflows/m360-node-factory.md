@@ -328,6 +328,7 @@ linha por `${lora_net.flags}` e `${lp_base.board_flags}` (Passo 1.4).
 ```
 src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h
 src/DRY/horta/cars/<UF>-<CAR>/platformio.ini   ([env:lp<NN>_<CAR>])
+src/DRY/horta/cars/<UF>-<CAR>/inventario-gerado.md  (python src/DRY/horta/tools/inventario_car.py)
 src/DRY/horta/inventario.md    (§1 + seção do nó — R12; na coluna Pino, "LP chN")
 ```
 

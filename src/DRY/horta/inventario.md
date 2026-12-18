@@ -32,6 +32,12 @@ O sub-projeto **Horta** opera com **dois gateways independentes** (`UF/CAR`), ca
 > de cada nó (`no<NN>/`: children, rótulos, failsafe). Mudar a cópia de um CAR não afeta os
 > outros. Nome do env: `<placa><nó>_<CAR>[_variante]` (`act99_0001`, `nano99_0001_rep`,
 > `act99_0002_lora`). Hoje as cópias de `DF-0001` e `DF-0002` são iguais para os Nós 1 e 99.
+>
+> **Tabela gerada por propriedade:** `cars/<UF>-<CAR>/inventario-gerado.md` lista os children
+> de cada env **lidos do binário compilado** (`NODE_ITEMS[]` no `firmware.elf`), gerado por
+> `python src/DRY/horta/tools/inventario_car.py`. Este arquivo continua sendo o contrato com o
+> Node-RED e guarda os porquês; o gerado é o que de fato está em cada firmware. O
+> `--check` falha se um gerado estiver defasado ou se um rótulo do binário não aparecer aqui.
 
 ### 1.1 Gateways e topologia por rede
 
