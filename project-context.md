@@ -27,7 +27,7 @@ _Regras que um agente erraria sem aviso. O detalhe vive nos documentos apontados
 
 ## Stack e versões
 
-- PlatformIO, monorepo com `extra_configs` (`src/DRY/horta`, `src/DRY/kit-helio`) e `src_dir = .`. Builds ficam em `%TEMP%\pio_builds`.
+- PlatformIO, monorepo com `extra_configs` (`src/DRY/horta`, `src/DRY/kit-helio`) e `src_dir = .`. Builds ficam em `%TEMP%\pio_builds`; as bibliotecas, em `.pio/libdeps` do projeto (`libdeps_dir`), fora do alcance da limpeza de temporários do Windows.
 - Nós: ATmega328P com Arduino e MySensors 2.3.2. A lib M360-DRY 2.2.0 está em `lib/M360-DRY/`.
 - Gateway: ESP8266 (espressif8266 2.6.3), ArduinoJson 6, PubSubClient 2.8, MQTT em modo nativo (`M360_NATIVE_MQTT=1`).
 - Rádio:

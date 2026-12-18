@@ -62,6 +62,14 @@ def workspace(secoes):
     return Path(ws if os.path.isabs(ws) else RAIZ / ws)
 
 
+def libdeps(secoes, ws):
+    # libdeps_dir fica no projeto (.pio/libdeps), fora do workspace no %TEMP%.
+    ld = secoes["platformio"].get("libdeps_dir")
+    if not ld:
+        return ws / "libdeps"
+    return Path(ld if os.path.isabs(ld) else RAIZ / ld)
+
+
 def envs_da_pasta(pasta):
     ini = (pasta / "platformio.ini").read_text(encoding="utf-8")
     return re.findall(r"^\[env:([^\]]+)\]", ini, re.M)
@@ -235,7 +243,7 @@ def main():
         envs = [e for p in pastas for e in envs_da_pasta(p)]
         subprocess.run([pio_exe(), "run"] + sum((["-e", e] for e in envs), []), cwd=RAIZ, check=True)
 
-    s_nomes, v_nomes = enums_mysensors(ws / "libdeps")
+    s_nomes, v_nomes = enums_mysensors(libdeps(secoes, ws))
     inventario = INVENTARIO.read_text(encoding="utf-8")
     erros = []
     for pasta in pastas:
