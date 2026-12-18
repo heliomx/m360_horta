@@ -64,6 +64,19 @@ teste('Reconciliador: bomba 38 so no solo-gotejamento, orfa depois de 21 min', (
     }
 });
 
+teste('Reconciliador: setor 4 (34) so no solo-gotejamento, orfao depois de 11 min', () => {
+    for (const [perfil, esperado] of [['solo-gotejamento', [34]], ['hidroponia', []]]) {
+        const env = ambiente();
+        nos(env, { '0003:99': { perfil, values: { 34: '1' }, lastSeen: Date.now() } });
+        rodar(env, ID.recon, {});
+        const ctx = env.contexts[ID.recon];
+        ctx.set('valve_since', { '0003:34': Date.now() - 600000 });
+        assert.equal(offs(rodar(env, ID.recon, {})).length, 0, perfil);
+        ctx.set('valve_since', { '0003:34': Date.now() - 661000 });
+        assert.deepEqual(offs(rodar(env, ID.recon, {})).map((p) => p.sensorId), esperado, perfil);
+    }
+});
+
 teste('Reconciliador: no calado nao gera OFF nem alerta repetido', () => {
     const env = ambiente();
     nos(env, { '0001:99': { values: { 32: '1' }, lastSeen: Date.now() - 700000 } });

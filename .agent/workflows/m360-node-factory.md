@@ -422,10 +422,13 @@ LoRa e registrar em `inventario.md` §1.1 antes de criar env ou gravar placa.
 - **Nó 99 de propriedade sem hidroponia:** partir do modelo `cars/_modelos/solo-gotejamento/no99/`
   (3 solenoides, bomba de irrigação e vazão), não da cópia da estufa.
 - **Nó 99: os children decidem o perfil no Node-RED.** O `Mapeia nós` não lê perfil do firmware:
-  deduz pelos children apresentados (`inventario.md` §8.0). Apresentar o 39 ou algum de 34–37 dá
-  `hidroponia`; o 38 sem nenhum deles dá `solo-gotejamento`; fora isso, `desconhecido`. Desse perfil
+  deduz pelos children apresentados (`inventario.md` §8.0). Apresentar o 39 dá `hidroponia`; sem o 39,
+  alguma solenoide (31–34) e/ou o 38 dá `solo-gotejamento`; fora isso, `desconhecido`. Desse perfil
   dependem o backstop da bomba 38 (`Reconciliador de Irrigacao`) e os botões do painel de bombas.
   Uma cópia do `nodeConfig.h` que acrescente ou tire algum desses children muda o perfil detectado.
+  Setor a mais no solo-gotejamento: o próximo canal do MUX (o 4º setor da `DF-0003` é o child 34,
+  canal 3). Propriedade LoRa nova: canal próprio da grade D-09 num bloco `[lora_<CAR>]` do
+  `platformio.ini` dela (`cars/DF-0003/` é o exemplo), para os IDs repetidos não se cruzarem.
   Perfil novo: atualizar a regra do `Mapeia nós`, os testes em `src/DRY/horta/nodered/tools/` e o
   §8.0 na mesma entrega.
 

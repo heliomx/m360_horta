@@ -40,7 +40,7 @@ pio run
 ### Ambientes disponíveis
 
 Desde 2026-12-18, **uma pasta por propriedade (CAR)**: os envs da Horta ficam em
-`src/DRY/horta/cars/<UF>-<CAR>/platformio.ini` (hoje `DF-0001`, a estufa, e `DF-0002`, LoRa),
+`src/DRY/horta/cars/<UF>-<CAR>/platformio.ini` (hoje `DF-0001`, a estufa; `DF-0002`, LoRa; e `DF-0003`, "Horta Daí", LoRa em 918,4 MHz),
 junto com a cópia própria dos `nodeConfig.h` de cada nó (`no<NN>/`). `src/DRY/horta/platformio.ini`
 guarda só o compartilhado (rádios, `[common]`, bases de placa). Kit Hélio: `src/DRY/kit-helio/platformio.ini`.
 Nome do env: `<placa><nó>_<CAR>[_variante]`, com `_lora` no fim em rede LoRa.
@@ -70,6 +70,9 @@ versão apresentada pelo firmware leva o rádio (`2.0.0-nrf24` / `2.0.0-lora`).
 | `act99_0001`                    | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (sem DHT) |
 | `act99_0001_rep`                | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (repeater, sem DHT) |
 | `act99_0002_lora`               | M360-ACT (Pro Mini 16 MHz) + RFM95W | COM15 | 99 (rede LoRa `0002`, sem DHT; fora de `default_envs`) |
+| `gw_0003_lora`                  | ESP8266 D1 Mini na M360-GW + RFM95W | COM5 | 0 (Gateway LoRa `0003` "Horta Daí", 918,4 MHz; fora de `default_envs`) |
+| `lp01_0003_lora`                | M360-LP (Pro Mini 3,3 V) + RFM95W | — | 1 (rede `0003`: 7 sondas, DHT11, DS18B20; fora de `default_envs`) |
+| `act99_0003_lora`               | M360-ACT (Pro Mini 3,3 V) + RFM95W | — | 99 (rede `0003`: solo-gotejamento, 4 setores sem bomba; fora de `default_envs`) |
 | `act99_modelo_solo`             | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (modelo solo-gotejamento em `cars/_modelos/`; só compila, não gravar) |
 | `d1_mini_kit_helio_gateway` | ESP8266 D1 Mini             | COM5  | 0 (Gateway Kit Hélio) |
 | `pro16MHz_miniDHT`          | Arduino Pro Mini (5V/16MHz) | —     | 11 |
