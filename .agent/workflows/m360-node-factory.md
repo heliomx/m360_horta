@@ -231,7 +231,7 @@ Antes de elicitar sensores, decidir o **caminho**:
 
 | Caminho | Quando | O que se cria |
 |---|---|---|
-| **A — Placa M360-LP** (`hardware/m360-lp/`, Pro Mini 3,3 V / 8 MHz) | Nó sensor da família de placas: sondas de solo pelo 74HC4051, DS18B20, DHT, bateria/solar ou fonte 5 V | **Só** `src/DRY/horta/nos/lp/config/<nó>/nodeConfig.h` + um `[env:lp_XX]`. Nenhum `.cpp` novo |
+| **A — Placa M360-LP** (`hardware/m360-lp/`, Pro Mini 3,3 V / 8 MHz) | Nó sensor da família de placas: sondas de solo pelo 74HC4051, DS18B20, DHT, bateria/solar ou fonte 5 V | **Só** `src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h` + um `[env:lp<NN>_<CAR>]` no `platformio.ini` da propriedade. Nenhum `.cpp` novo |
 | **B — Hardware próprio** (Nano, Pro Mini 16 MHz, M360-ACT, protótipo) | Qualquer outro caso | Pasta `src/DRY/horta/nos/<nomeNó>/` com `.cpp` + `sensorDrivers` (Passos 3–7) |
 
 > Decisão de 2026-10-14 (ver `nos/lp/README.md`): na LP, **um firmware por placa, uma
@@ -332,7 +332,7 @@ src/DRY/horta/cars/<UF>-<CAR>/inventario-gerado.md  (python src/DRY/horta/tools/
 src/DRY/horta/inventario.md    (§1 + seção do nó — R12; na coluna Pino, "LP chN")
 ```
 
-Depois: `pio run -e lp<NN>_<CAR>` e o checklist do Passo 8 (itens 18–20). Usar o Passo 1 apenas
+Depois: `pio run -e lp<NN>_<CAR>` e o checklist do Passo 8 (itens 18–21). Usar o Passo 1 apenas
 para elicitar child IDs, rótulos, alimentação e sensores (1.1, 1.3, 1.7, 1.8); os itens
 1.2, 1.4, 1.5 e 1.6 já estão decididos pela placa.
 
@@ -421,6 +421,13 @@ LoRa e registrar em `inventario.md` §1.1 antes de criar env ou gravar placa.
   O `[env:act99_0002_lora]` é o exemplo.
 - **Nó 99 de propriedade sem hidroponia:** partir do modelo `cars/_modelos/solo-gotejamento/no99/`
   (3 solenoides, bomba de irrigação e vazão), não da cópia da estufa.
+- **Nó 99: os children decidem o perfil no Node-RED.** O `Mapeia nós` não lê perfil do firmware:
+  deduz pelos children apresentados (`inventario.md` §8.0). Apresentar o 39 ou algum de 34–37 dá
+  `hidroponia`; o 38 sem nenhum deles dá `solo-gotejamento`; fora isso, `desconhecido`. Desse perfil
+  dependem o backstop da bomba 38 (`Reconciliador de Irrigacao`) e os botões do painel de bombas.
+  Uma cópia do `nodeConfig.h` que acrescente ou tire algum desses children muda o perfil detectado.
+  Perfil novo: atualizar a regra do `Mapeia nós`, os testes em `src/DRY/horta/nodered/tools/` e o
+  §8.0 na mesma entrega.
 
 ### O que impede o LoRa
 
@@ -849,6 +856,7 @@ Verificar cada item antes de entregar o código:
 | 18 | Nó na M360-LP com `.cpp` próprio, ou `lpNode.cpp`/`drivers/` editados para um nó só | Caminho A do Passo 0: o nó é só `cars/<UF>-<CAR>/no<NN>/nodeConfig.h` + env; o comum muda para todos ou não muda |
 | 19 | `nodeConfig.h` sem `#ifdef LP_NODE_ITEMS_SCOPE` em volta de `NODE_ITEMS[]`, ou com `LP_HAS_*` ausente em vez de `0` | Os drivers incluem o `nodeConfig.h` antes de `M360.h`; `#if` de macro ausente vale 0, mas explícito é o contrato |
 | 20 | Na LP, `pin` com número de pino físico (A0, 5…) ou `node.setupPins()` | `pin` carrega `LP_SRC_*`; pino real ali faz `pinMode` em linha de campo ou de rádio |
+| 21 | `inventario-gerado.md` da propriedade não regenerado, ou `inventario_car.py --check` com erro | O gerado sai do `firmware.elf`; o `--check` acusa gerado defasado, nó sem itens e rótulo do binário fora do `inventario.md` |
 
 ---
 
@@ -865,8 +873,12 @@ src/DRY/horta/nos/<nomeNó>/sensorDrivers.cpp
 src/DRY/horta/nos/<nomeNó>/esquema_eletrico.md
 src/DRY/horta/nos/<nomeNó>/diagrama_blocos.svg
 src/DRY/horta/cars/<UF>-<CAR>/platformio.ini  (env adicionado)
+src/DRY/horta/cars/<UF>-<CAR>/inventario-gerado.md  (python src/DRY/horta/tools/inventario_car.py)
 src/DRY/horta/inventario.md   (nó e children acrescentados — R12)
 ```
+
+Antes de entregar, nos dois caminhos: `python src/DRY/horta/tools/inventario_car.py` e depois
+`--check`, que deve sair sem erro (item 21 do Passo 8).
 
 ## Resumo de configuração
 
