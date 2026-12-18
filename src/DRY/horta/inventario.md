@@ -310,6 +310,35 @@ hardware já os desligou, e disparar o failsafe sobre um relé desligado geraria
 log e tráfego de rádio inúteis. O eco de `V_STATUS=0` do child preemptado é
 responsabilidade do `writeItem()` (ver §7.2).
 
+### 7.4 Perfil solo-gotejamento (modelo, desde 2026-12-18)
+
+Perfil padrão para propriedades **sem hidroponia** (cerca de 90% das previstas). **Nenhuma
+propriedade o usa ainda:** é um modelo em `cars/_modelos/solo-gotejamento/no99/nodeConfig.h`,
+compilado pelo env `act99_modelo_solo` só para provar que compila. Para implantar, copiar a pasta
+para `cars/<UF>-<CAR>/no99/` e criar o env da propriedade (ver `cars/_modelos/platformio.ini`).
+
+Mesma placa (M360-ACT) e **mesma fiação de quadro** do perfil hidroponia: as solenoides nos
+canais 0–2 do MUX e a bomba na porta do A0. Sem peristálticas (34–37), sem oxigenação (39) e
+sem DHT (11/12, a ACT não tem pino para ele). O nó apresenta **5 children**: 21, 31, 32, 33 e 38.
+
+| Child | Constante | Label | `kind` | `S_*` | `V_*` | Payload | Campo `pin` | Pino/canal | Failsafe | Carga |
+|---:|---|---|---|---|---|---|---|---|---:|---|
+| **21** | `CHILD_ID_FLOW` | `Vazao.Irrig` | `M360_SENSOR` | `S_WATER` | `V_FLOW` (34) | float, 1 casa | -1 | D3 (INT1) | — | YF-S201 |
+| **31** | `CHILD_ID_SOL_A` | `Sol.Setor1` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | bool (`0`/`1`) | `MUX_CHANNEL_OFFSET + 0` = 100 | MUX C0 | 600 s | Solenoide de gotejamento, setor 1 |
+| **32** | `CHILD_ID_SOL_B` | `Sol.Setor2` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | bool (`0`/`1`) | `MUX_CHANNEL_OFFSET + 1` = 101 | MUX C1 | 600 s | Solenoide de gotejamento, setor 2 |
+| **33** | `CHILD_ID_SOL_C` | `Sol.Setor3` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | bool (`0`/`1`) | `MUX_CHANNEL_OFFSET + 2` = 102 | MUX C2 | 600 s | Solenoide de gotejamento, setor 3 |
+| **38** | `CHILD_ID_BOMBA_IRRIG` (= `CHILD_ID_NFT_PUMP`) | `BombaIrrig` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | bool (`0`/`1`) | `PIN_NFT_PUMP` = A0 | Nativo A0 | **1200 s** | Bomba de irrigação |
+
+`reportIntervalMin` 0, `wakeOnRadio` false e `flags` 0 em todos. As solenoides seguem a regra
+de **um canal MUX por vez** (§7.2): ligar um setor desliga o anterior. A bomba é independente
+do MUX e tem prazo maior porque fica ligada enquanto os setores são regados em sequência
+(3 × 300 s = 900 s); uma propriedade que regue mais tempo seguido precisa aumentar o prazo na
+sua cópia do `nodeConfig.h`.
+
+> **Node-RED ainda não conhece este perfil.** A aba Irrigação e o Motor de Regras foram
+> escritos para a estufa (children 31–39 com os rótulos de lá). Antes de uma propriedade com
+> este perfil entrar em produção, o Node-RED precisa tratá-la — épico separado.
+
 ---
 
 ## 8. Contrato com o Node-RED

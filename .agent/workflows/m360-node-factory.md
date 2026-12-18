@@ -418,6 +418,8 @@ LoRa e registrar em `inventario.md` §1.1 antes de criar env ou gravar placa.
   o nome dela (`act99_<CAR>_lora`), trocar o `${common.flags}` por `${lora_net.flags}`, tirar o
   `MY_RF24_CE_PIN` e apontar o `-I` para a cópia do `no99/nodeConfig.h` da propriedade.
   O `[env:act99_0002_lora]` é o exemplo.
+- **Nó 99 de propriedade sem hidroponia:** partir do modelo `cars/_modelos/solo-gotejamento/no99/`
+  (3 solenoides, bomba de irrigação e vazão), não da cópia da estufa.
 
 ### O que impede o LoRa
 

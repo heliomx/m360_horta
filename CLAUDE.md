@@ -70,6 +70,7 @@ versão apresentada pelo firmware leva o rádio (`2.0.0-nrf24` / `2.0.0-lora`).
 | `act99_0001`                    | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (sem DHT) |
 | `act99_0001_rep`                | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (repeater, sem DHT) |
 | `act99_0002_lora`               | M360-ACT (Pro Mini 16 MHz) + RFM95W | COM15 | 99 (rede LoRa `0002`, sem DHT; fora de `default_envs`) |
+| `act99_modelo_solo`             | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (modelo solo-gotejamento em `cars/_modelos/`; só compila, não gravar) |
 | `d1_mini_kit_helio_gateway` | ESP8266 D1 Mini             | COM5  | 0 (Gateway Kit Hélio) |
 | `pro16MHz_miniDHT`          | Arduino Pro Mini (5V/16MHz) | —     | 11 |
 | `check_m360_dry`            | — (análise estática)        | —     | —  |

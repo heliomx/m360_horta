@@ -303,7 +303,7 @@ A lógica adotada no código é **LOW = LIGADO** (Active-LOW). Para garantir a m
 
 O Nó 99 utiliza a biblioteca unificada **M360-DRY** rodando sob o perfil de energia **`ALWAYS_ON`** (alimentado por fonte fixa).
 
-Os itens do nó (`NODE_ITEMS[]`, rótulos e tempos do failsafe) não estão no `.cpp`: vêm da cópia de cada propriedade em `src/DRY/horta/cars/<UF>-<CAR>/no99/nodeConfig.h`, escolhida pelo `-I` do env. Hoje são duas, ambas com o perfil hidroponia: `cars/DF-0001/no99/` (estufa: `act99_0001*`, `nano99_0001*`) e `cars/DF-0002/no99/` (`act99_0002_lora`).
+Os itens do nó (`NODE_ITEMS[]`, rótulos e tempos do failsafe) não estão no `.cpp`: vêm da cópia de cada propriedade em `src/DRY/horta/cars/<UF>-<CAR>/no99/nodeConfig.h`, escolhida pelo `-I` do env. Hoje são duas, ambas com o perfil hidroponia: `cars/DF-0001/no99/` (estufa: `act99_0001*`, `nano99_0001*`) e `cars/DF-0002/no99/` (`act99_0002_lora`). Para propriedade sem hidroponia, o ponto de partida é o modelo `cars/_modelos/solo-gotejamento/no99/` (3 solenoides, bomba de irrigação e vazão; `inventario.md` §7.4).
 
 ### 5.1 Codificação Virtual de Pinos (MUX)
 Como o multiplexador possui apenas um pino físico de entrada/saída ligado ao Arduino (**D8**, o `SIG`), os canais de controle do MUX são mapeados como pinos virtuais dentro do array `NODE_ITEMS[]` no firmware:
