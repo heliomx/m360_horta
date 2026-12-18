@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nodered-ops: guia rápido</title>
+<style>
+:root{--bg:#f7f8f5;--card:#fff;--ink:#1d2a22;--mute:#5b6a60;--line:#dbe2dc;--green:#1f6b45;--code:#eef2ee;--warn:#8a4b00;--warnbg:#fff5e3}
+@media (prefers-color-scheme:dark){:root{--bg:#121814;--card:#1a221d;--ink:#e6ede8;--mute:#9fb0a5;--line:#2d3932;--green:#79cfa0;--code:#222c26;--warn:#f0bd74;--warnbg:#2c2415}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Segoe UI",sans-serif}
+main{max-width:860px;margin:0 auto;padding:36px 20px 56px}
+h1{font-size:1.9rem;line-height:1.2;margin:0 0 6px}
+h2{font-size:1.2rem;margin:36px 0 12px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 10px}.lead,.mute{color:var(--mute)}
+code,pre{font-family:ui-monospace,Consolas,monospace;font-size:.9rem}
+code{background:var(--code);border-radius:4px;padding:1px 5px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;margin:8px 0 12px;padding:12px 88px 12px 14px;overflow-x:auto}
+pre code{background:none;padding:0}
+.box{position:relative}
+.box button{position:absolute;top:7px;right:7px;font:600 .8rem system-ui,"Segoe UI",sans-serif;color:var(--green);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.scroll{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}th{font-size:.85rem;color:var(--mute)}
+td:first-child{white-space:nowrap}
+ol{padding-left:22px;margin:0}ol>li{margin-bottom:18px}ul{padding-left:20px;margin:0}li{margin-bottom:6px}
+.warn{background:var(--warnbg);border:1px solid var(--line);border-radius:8px;padding:12px 16px}
+.warn strong{color:var(--warn)}
+.fp{overflow-wrap:anywhere}
+@media print{body{background:#fff;font-size:12px}main{padding:0}.box button{display:none}pre{padding-right:14px;white-space:pre-wrap}h2{break-after:avoid}.box,tr,.warn{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<h1>nodered-ops: guia rápido</h1>
+<p class="lead">Reinicie ou restaure o Node-RED de produção pelo terminal, sem acesso de administrador ao servidor.</p>
+
+<h2>Comandos</h2>
+<p>Depois da configuração abaixo, use <code>ssh nodered</code> seguido da ação:</p>
+<div class="scroll"><table>
+<thead><tr><th>Comando</th><th>O que faz</th></tr></thead>
+<tbody>
+<tr><td><code>ssh nodered status</code></td><td>Mostra o estado do container, a resposta do site e o último backup.</td></tr>
+<tr><td><code>ssh nodered restart</code></td><td>Faz um backup, reinicia o Node-RED e espera ele voltar. Costuma levar menos de 1 minuto.</td></tr>
+<tr><td><code>ssh nodered backup</code></td><td>Salva o estado atual. Use antes de um deploy arriscado.</td></tr>
+<tr><td><code>ssh nodered backups</code></td><td>Lista os backups, do mais novo para o mais antigo.</td></tr>
+<tr><td><code>ssh nodered restore NOME</code></td><td>Volta para o backup escolhido. Copie o nome exatamente como aparece em <code>backups</code>.</td></tr>
+</tbody></table></div>
+
+<h2>Qual usar</h2>
+<ul>
+<li><strong>O Node-RED travou:</strong> <code>restart</code>.</li>
+<li><strong>Um deploy quebrou os flows:</strong> <code>backups</code>, depois <code>restore</code> com um backup anterior ao deploy.</li>
+<li><strong>O restore não era o que você queria:</strong> restaure o backup <code>...-pre-restore</code> mais recente. Ele guarda o estado de antes.</li>
+</ul>
+
+<h2>Antes de usar restart ou restore</h2>
+<div class="warn"><ul>
+<li><strong>Os flows param</strong> enquanto o Node-RED reinicia, inclusive a irrigação.</li>
+<li><strong>O contexto em memória é perdido.</strong> Só continua o que está salvo em arquivo.</li>
+<li><strong>O restore troca</strong> os flows, as credenciais e o histórico dos gráficos. Ele não altera <code>settings.js</code> nem os módulos instalados.</li>
+<li><strong>Depois de um restore, recarregue o editor</strong> antes de fazer deploy, para não enviar os flows antigos da tela.</li>
+</ul></div>
+
+<h2>Configurar o acesso no Windows</h2>
+<p class="mute">Faça uma vez, no PowerShell do Windows 10 ou 11. Não precisa ser administrador.</p>
+<ol>
+<li><h3>Crie a chave</h3>
+<pre><code>mkdir -Force $HOME\.ssh | Out-Null
+ssh-keygen -t ed25519 -f $HOME\.ssh\nodered_ops</code></pre>
+<p>Uma senha protege a chave se alguém copiar o arquivo. Deixe-a em branco (Enter duas vezes) apenas se um script for usar a chave sozinho.</p>
+<p class="mute">Se o <code>ssh-keygen</code> não for encontrado, instale o "Cliente OpenSSH" em Configurações, nos recursos opcionais do Windows.</p></li>
+<li><h3>Envie a chave pública ao Helio</h3>
+<p>Este comando copia a chave pública. Cole na mensagem:</p>
+<pre><code>Get-Content $HOME\.ssh\nodered_ops.pub | Set-Clipboard</code></pre>
+<p><strong>Envie só o conteúdo do arquivo <code>.pub</code>.</strong> O arquivo <code>nodered_ops</code>, sem extensão, é a chave privada e não deve sair do seu computador.</p></li>
+<li><h3>Crie o atalho <code>ssh nodered</code></h3>
+<pre><code>Add-Content $HOME\.ssh\config @"
+
+Host nodered
+    HostName 72.62.142.165
+    User nodered-ops
+    IdentityFile ~/.ssh/nodered_ops
+    IdentitiesOnly yes
+"@</code></pre></li>
+<li><h3>Teste, depois que o Helio confirmar o cadastro</h3>
+<pre><code>ssh nodered status</code></pre>
+<p>Na primeira conexão, confira se a impressão digital ED25519 é esta e responda <code>yes</code>:</p>
+<p class="fp"><code>SHA256:3Aom/zUuacHwfHTaIsNU56ydGKKozX5kwsabq32l8Sk</code></p></li>
+</ol>
+
+<h2>Usar em um script</h2>
+<p>Este exemplo em PowerShell reinicia o Node-RED quando ele não está saudável:</p>
+<pre><code>ssh -o BatchMode=yes nodered status
+if ($LASTEXITCODE -eq 1) {
+    ssh -o BatchMode=yes nodered restart
+}</code></pre>
+<div class="scroll"><table>
+<thead><tr><th>Código de saída</th><th>Significado</th></tr></thead>
+<tbody>
+<tr><td>0</td><td>Deu certo. No <code>status</code>, o Node-RED está saudável.</td></tr>
+<tr><td>1</td><td>A operação falhou. No <code>status</code>, o Node-RED não está saudável ou ainda está iniciando.</td></tr>
+<tr><td>2</td><td>Comando inválido.</td></tr>
+<tr><td>255</td><td>A conexão SSH falhou.</td></tr>
+</tbody></table></div>
+
+<h2>Se algo der errado</h2>
+<div class="scroll"><table>
+<thead><tr><th>Mensagem</th><th>O que fazer</th></tr></thead>
+<tbody>
+<tr><td><code>Permission denied</code></td><td>Confirme com o Helio se a chave foi cadastrada e se o atalho usa o arquivo <code>nodered_ops</code>.</td></tr>
+<tr><td><code>outra operação está em andamento</code></td><td>Espere o outro comando terminar e tente de novo.</td></tr>
+<tr><td><code>não ficou saudável em 240s</code></td><td>Rode <code>status</code> de novo. Se continuar assim, restaure um backup anterior ou fale com o Helio.</td></tr>
+<tr><td><code>healthy</code>, mas o site não responde 200</td><td>O estado do container leva alguns minutos para acusar um travamento. Se o site não voltar, use <code>restart</code>.</td></tr>
+</tbody></table></div>
+<p class="mute" style="margin-top:14px">Há um backup automático por dia, às 03:30 (horário de Brasília). Ficam guardados os 14 diários mais recentes e os 20 de cada outro tipo. Todo uso é registrado com o nome da chave.</p>
+</main>
+<script>
+document.querySelectorAll('pre').forEach(function(p){
+  var d=document.createElement('div');d.className='box';p.replaceWith(d);d.append(p);
+  var b=document.createElement('button');b.type='button';b.textContent='Copiar';
+  b.onclick=function(){
+    var t=p.textContent,ok=function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},1500)};
+    var old=function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);if(document.execCommand('copy'))ok()};
+    navigator.clipboard?navigator.clipboard.writeText(t).then(ok,old):old();
+  };d.append(b);
+});
+</script>
+</body>
+</html>
