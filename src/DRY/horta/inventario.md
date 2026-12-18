@@ -402,8 +402,8 @@ desliga o anterior.
 > setor 4 (600 s), no mesmo canal 3 do MUX. Por isso o 34 não decide o perfil no Node-RED (§8.0): quem
 > decide é o 39. O `Reconciliador de Irrigacao` vigia o 34 só no perfil `solo-gotejamento`.
 >
-> **Node-RED ainda não opera esta propriedade por inteiro:** o painel manual de solenoides só tem botões
-> para 31–33 (o setor 4 não tem botão) e não há automação de rega. Ver §4.1.
+> **Node-RED ainda não opera esta propriedade por inteiro:** os 4 setores têm botão no `Painel de Válvulas`
+> (montado pela apresentação, §8), mas não há automação de rega. Ver §4.1.
 
 ---
 
@@ -417,10 +417,11 @@ Sincronizador ACK, não erro de log.
 
 | Nó / Child | Onde aparece no flow | Uso |
 |---|---|---|
-| 99 / 31 | `Controlador Canteiro A`, `Despachante & Feedback Imediato Solenóides`, `mqtt out` | Liga/desliga Solenóide A |
-| 99 / 32 | `Motor de Regras Canteiro B`, `Despachante & Feedback Imediato Solenóides`, `mqtt out` | Liga/desliga Solenóide B |
-| 99 / 33 | `Despachante & Feedback Imediato Solenóides` (aba *Fluxo 2 - Solenóides*) | Liga/desliga Solenóide C |
-| 99 / 34 (só solo-gotejamento de 4 setores) | `Reconciliador de Irrigacao` (backstop de 11 min) | Solenoide do setor 4 (`DF/0003`, §7.5). Sem botão no painel manual ainda. Na hidroponia o 34 é peristáltica e o Node-RED não o endereça |
+| 99 / 31 | `Controlador Canteiro A`, `Despachante & Feedback Imediato Solenóides`, `Painel de Válvulas (pela apresentação)`, `mqtt out` | Liga/desliga Solenóide A |
+| 99 / 32 | `Motor de Regras Canteiro B`, `Despachante & Feedback Imediato Solenóides`, `Painel de Válvulas (pela apresentação)`, `mqtt out` | Liga/desliga Solenóide B |
+| 99 / 33 | `Despachante & Feedback Imediato Solenóides`, `Painel de Válvulas (pela apresentação)` (aba *Fluxo 2 - Solenóides*) | Liga/desliga Solenóide C |
+| 99 / 34 (só solo-gotejamento de 4 setores) | `Reconciliador de Irrigacao` (backstop de 11 min), `Painel de Válvulas (pela apresentação)` | Solenoide do setor 4 (`DF/0003`, §7.5). Na hidroponia o 34 é peristáltica: o painel de válvulas não o mostra e o Node-RED não o endereça |
+| 99 / 31–37 (válvulas) | `Painel de Válvulas (pela apresentação)` (aba *Fluxo 2 - Solenóides*) | Um par Ligar/Desligar por child `S_BINARY` que o Nó 99 do gateway selecionado **apresentou**, com o rótulo da apresentação. Com o 39 apresentado (hidroponia), só 31–33; sem ele (solo-gotejamento), 31–37. Setor novo no `nodeConfig.h` ganha botão na próxima apresentação, sem editar o flow. Os botões fixos de 31–33 continuam ao lado até a conferência no campo |
 | 99 / 38 | `Despachante & Feedback Imediato Bombas` (aba *Fluxo 2 - Bombas*), `Reconciliador de Irrigacao` (só no solo-gotejamento) | Liga/desliga Bomba NFT; no perfil solo-gotejamento é a bomba de irrigação, e o `Processador Feedback Visual Bombas` troca o rótulo do botão para "Bomba Irrig." |
 | 99 / 39 | `Despachante & Feedback Imediato Bombas` | Liga/desliga Bomba Oxi. No perfil solo-gotejamento o child não existe: os botões ficam cinza ("Sem Oxi (solo)") e o Despachante recusa o comando sem ir ao rádio |
 | 99 / 11, 12 | `Filtro Temp/Hum Ar` → gráfico "Clima (Nó 99)" | Só exibição, e só com o Nó 99 no Nano (`nano99_0001`); a M360-ACT não publica esses children. **Não alimentam mais nenhuma lógica** (2026-10-17) |

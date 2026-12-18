@@ -905,7 +905,8 @@
         "wires": [
             [
                 "ebedc6108943d61b",
-                "fn_solenoides_feedback"
+                "fn_solenoides_feedback",
+                "fn_valvulas_painel"
             ]
         ]
     },
@@ -977,7 +978,8 @@
         "y": 80,
         "wires": [
             [
-                "fn_solenoides_feedback"
+                "fn_solenoides_feedback",
+                "fn_valvulas_painel"
             ]
         ]
     },
@@ -1020,6 +1022,55 @@
         ]
     },
     {
+        "id": "fn_valvulas_painel",
+        "type": "function",
+        "z": "a757ff0be26f944a",
+        "name": "Painel de Válvulas (pela apresentação)",
+        "func": "// Painel de Valvulas (Dashboard 2) -- botoes montados a partir da apresentacao do No 99.\n// Valvula = child S_BINARY que o proprio no apresentou, pela mesma regra de perfil do\n// Mapeia nos e do Reconciliador (inventario.md §8.0):\n//   com o 39 (Bomba Oxi, hidroponia) -> 31..33; 34..37 sao peristalticas (painel Bombas)\n//   sem o 39 (solo-gotejamento)      -> 31..37; 38 e a bomba de irrigacao\n// Rotulo = o texto da apresentacao (Sol.Setor1, Sol.CanteiroA...). Setor novo no\n// firmware aparece aqui na proxima apresentacao, sem editar o flow.\n//\n// Entradas: clique do ui-template ({acao:'valvula', sensorId, valor}), confirmacao do\n// Sincronizador ACK (status + buttonId 'valv:<child>:<valor>'), telemetria do No 99,\n// init / troca de gateway / atualizacao de nos (refaz a lista).\n// Saida 1: estado completo para o ui-template. Saida 2: comando ao Sincronizador ACK.\n\nvar COR = { normal: '#0284c7', ligada: '#10b981', erro: '#ef4444', pendente: '#f59e0b', caixa: '#6366f1' };\n\nvar gwSel = String(global.get('m360_ui_gw') || global.get('m360_gw_principal') || '0001');\nvar nodes; try { nodes = global.get('mys_nodes', 'file') || {}; } catch (e) { nodes = global.get('mys_nodes') || {}; }\nvar n99 = nodes[gwSel + ':99'] || null;\n\nvar st = flow.get('valvulas_painel');\nvar reinicia = msg.init === true || msg.topic === 'init' || !st || st.gw !== gwSel;\nif (reinicia) st = { gw: gwSel, estados: {}, marcas: {}, ultimo: '' };\n\nfunction valvulas() {\n    var ch = (n99 && n99.childs) || {};\n    var hidro = !!ch[39] || !!ch['39'];\n    var max = hidro ? 33 : 37;\n    var lista = [];\n    Object.keys(ch).forEach(function (k) {\n        var c = ch[k], id = Number(k);\n        if (!c || c.tipo !== 'S_BINARY' || id < 31 || id > max) return;\n        lista.push({ id: id, rotulo: c.de || ('Valvula ' + id) });\n    });\n    lista.sort(function (a, b) { return a.id - b.id; });\n    return lista;\n}\n\nfunction lida(id) {\n    var v = n99 && n99.values ? (n99.values[id] !== undefined ? n99.values[id] : n99.values[String(id)]) : undefined;\n    return String(v) === '1';\n}\n\nfunction cor(id, valor, ligada) {\n    var m = st.marcas[id + ':' + valor];\n    if (m) return COR[m];\n    return (valor === '1' && ligada) ? COR.ligada : COR.normal;\n}\n\nfunction vista(forcar) {\n    var lista = valvulas().map(function (v) {\n        if (st.estados[v.id] === undefined) st.estados[v.id] = lida(v.id);\n        var ligada = !!st.estados[v.id];\n        return { id: v.id, rotulo: v.rotulo, ligada: ligada, corLigar: cor(v.id, '1', ligada), corDesligar: cor(v.id, '0', ligada) };\n    });\n    var p = { gw: gwSel, temNo: !!n99, valvulas: lista };\n    var s = JSON.stringify(p);\n    flow.set('valvulas_painel', st);\n    if (!forcar && s === st.ultimo) return null;\n    st.ultimo = s;\n    flow.set('valvulas_painel', st);\n    return { payload: p };\n}\n\n// Marca temporaria: some depois de `ms` e repinta.\nfunction marcar(chave, tipo, ms) {\n    st.marcas[chave] = tipo;\n    if (!ms) return;\n    setTimeout(function () {\n        var s2 = flow.get('valvulas_painel');\n        if (!s2 || s2.gw !== gwSel || s2.marcas[chave] !== tipo) return;\n        delete s2.marcas[chave];\n        st = s2;\n        var o = vista(true);\n        if (o) node.send([o, null]);\n    }, ms);\n}\n\nvar p = msg.payload;\n\n// 1. Clique no painel\nif (p && typeof p === 'object' && p.acao === 'valvula') {\n    var sid = Number(p.sensorId), valor = String(p.valor);\n    var ok = valvulas().some(function (v) { return v.id === sid; });\n    if (!ok || (valor !== '0' && valor !== '1')) {\n        node.warn('Painel de Valvulas: clique descartado (child ' + p.sensorId + ' / ' + p.valor + ' nao e valvula do No 99 de ' + gwSel + ')');\n        return null;\n    }\n    marcar(sid + ':' + valor, 'pendente', 0);\n    var cmd = { payload: { nodeId: 99, sensorId: sid, command: 1, type: 2, payload: valor,\n        gwCar: gwSel, _buttonId: 'valv:' + sid + ':' + valor } };\n    return [vista(true), cmd];\n}\n\n// Daqui em diante so o gateway selecionado pinta o painel.\nvar gwMsg = msg.gwCar || (p && typeof p === 'object' ? p.gwCar : undefined);\nif (!reinicia && gwMsg !== undefined && gwMsg !== null && String(gwMsg) !== gwSel) return null;\n\n// 2. Resposta do Sincronizador ACK a um clique deste painel\nvar bid = (typeof msg.buttonId === 'string' && msg.buttonId.indexOf('valv:') === 0) ? msg.buttonId : null;\nif (bid && msg.status) {\n    var chave = bid.slice(5);\n    if (msg.status === 'error') marcar(chave, 'erro', 2000);\n    else if (msg.status === 'mailbox_enqueued') marcar(chave, 'caixa', 0);\n    else if (msg.status === 'mailbox_dispatched') marcar(chave, 'ligada', 1500);\n    else if (msg.status === 'success') {\n        var partes = chave.split(':');\n        delete st.marcas[chave];\n        if (partes[1] === '0') marcar(chave, 'ligada', 1200); // flash verde no Desligar\n    }\n}\n\n// 3. Eco de aplicacao do No 99 (ack 1 e o ACK de transporte: nao prova nada)\nvar eco = null;\nif (msg.status === 'success' && msg.sensorId !== undefined) eco = { sid: Number(msg.sensorId), v: String(msg.value) };\nelse if (p && typeof p === 'object' && Number(p.nodeId) === 99 && p.command === 1 && p.type === 2 &&\n    Number(p.ack) !== 1 && p.direction !== 'transport_ack') eco = { sid: Number(p.sensorId), v: String(p.payload) };\nif (eco && eco.sid >= 31 && eco.sid <= 37) {\n    var on = eco.v === '1' || eco.v === 'true';\n    // 31..37 ficam no MUX do No 99, um canal por vez: ligar um derruba os outros.\n    if (on) Object.keys(st.estados).forEach(function (k) { st.estados[k] = (Number(k) === eco.sid); });\n    st.estados[eco.sid] = on;\n    if (st.marcas[eco.sid + ':1'] === 'pendente' && on) delete st.marcas[eco.sid + ':1'];\n}\n\nreturn [vista(reinicia || !!bid || !!eco), null];\n",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 620,
+        "y": 900,
+        "wires": [
+            [
+                "ui_tpl_valvulas"
+            ],
+            [
+                "link_solenoides_cmd_out"
+            ]
+        ]
+    },
+    {
+        "id": "ui_tpl_valvulas",
+        "type": "ui-template",
+        "z": "a757ff0be26f944a",
+        "group": "3359fb236d6d775d",
+        "page": "",
+        "ui": "",
+        "name": "Painel de Válvulas",
+        "order": 7.5,
+        "width": 6,
+        "height": 0,
+        "head": "",
+        "format": "<div class=\"m360-valv\">\n  <div class=\"m360-valv-titulo\">Válvulas<span v-if=\"msg.payload && msg.payload.gw\"> · gateway {{ msg.payload.gw }}</span></div>\n  <div v-if=\"!msg.payload || !msg.payload.valvulas || !msg.payload.valvulas.length\" class=\"m360-valv-vazio\">\n    <span v-if=\"msg.payload && !msg.payload.temNo\">O Nó 99 deste gateway ainda não se apresentou.</span>\n    <span v-else>Nenhuma válvula apresentada pelo Nó 99. Use \"Re-apresentar\" no Nó 99.</span>\n  </div>\n  <div v-for=\"v in (msg.payload && msg.payload.valvulas) || []\" :key=\"v.id\" class=\"m360-valv-linha\">\n    <div class=\"m360-valv-rotulo\">{{ v.rotulo }} <small>({{ v.id }})</small></div>\n    <button class=\"m360-valv-btn\" :style=\"{ background: v.corLigar }\"\n            @click=\"send({ payload: { acao: 'valvula', sensorId: v.id, valor: '1' } })\">Ligar</button>\n    <button class=\"m360-valv-btn\" :style=\"{ background: v.corDesligar }\"\n            @click=\"send({ payload: { acao: 'valvula', sensorId: v.id, valor: '0' } })\">Desligar</button>\n  </div>\n</div>\n<style>\n.m360-valv { width: 100%; }\n.m360-valv-titulo { font-weight: 600; margin: 4px 0 8px; }\n.m360-valv-vazio { opacity: .75; font-size: .9rem; }\n.m360-valv-linha { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; margin-bottom: 8px; }\n.m360-valv-rotulo small { opacity: .6; }\n.m360-valv-btn { color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; font-weight: 600; cursor: pointer; }\n.m360-valv-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }\n</style>\n",
+        "storeOutMessages": true,
+        "passthru": false,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 900,
+        "y": 900,
+        "wires": [
+            [
+                "fn_valvulas_painel"
+            ]
+        ]
+    },
+    {
         "id": "ui_input_intervalo",
         "type": "ui-number-input",
         "z": "a757ff0be26f944a",
@@ -1058,7 +1109,8 @@
         "y": 740,
         "wires": [
             [
-                "ebedc6108943d61b"
+                "ebedc6108943d61b",
+                "fn_valvulas_painel"
             ]
         ]
     },
