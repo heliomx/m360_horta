@@ -1,0 +1,99 @@
+[16:12:14.680] [GW COM5] 8917656 TSF:SAN:OK
+[16:12:36.889] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[16:12:36.889] [GW COM5] [HB] Heartbeat publicado com sucesso
+[16:12:36.889] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[16:12:44.586] [GW COM5] 8947657 TSF:SAN:OK
+[16:13:14.669] [GW COM5] 8977658 TSF:SAN:OK
+[16:13:36.970] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[16:13:36.970] [GW COM5] [HB] Heartbeat publicado com sucesso
+[16:13:36.970] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[16:13:44.145] [GW COM5] 9007310 TSF:SRT:OK
+[16:13:44.553] [GW COM5] 9007659 TSF:SAN:OK
+[16:14:14.512] [GW COM5] 9037660 TSF:SAN:OK
+[16:14:31.844] [ACT COM4] 608128 TSF:MSG:SEND,99-99-0-0,s=255,c=1,t=38,pt=7,l=5,sg=0,ft=0,st=OK:4.7
+[16:14:31.846] [GW COM5] 9054962 TSF:MSG:READ,99-99-0,s=255,c=1,t=38,pt=7,l=5,sg=0:4.7
+[16:14:31.846] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]:  MYSENSORS_LIBRAR = 4.7 V (Child 255)
+[16:14:31.846] [GW COM5] ✅ MQTT publicado.
+[16:14:31.846] [GW COM5] 📨 Comando MQTT recebido:
+[16:14:31.846] [GW COM5]    Tópico: m360/DF/0002/in/99/32/1/0/2
+[16:14:31.860] [GW COM5] 📦 Nativo: nó=99 sensor=32 cmd=1 tipo=2 payload='0'
+[16:14:31.860] [GW COM5] 9055013 !TSF:MSG:SEND,0-0-99-99,s=32,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=NACK:0
+[16:14:31.860] [GW COM5] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Desligar Sol.CanteiroB (Child 32) -> ❌ Falha
+[16:14:32.062] [GW COM5] 📢 Evento: command_send_failed
+[16:14:32.682] [ACT COM4] 608910 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=0,pt=1,l=1,sg=0,ft=0,st=OK:100
+[16:14:32.682] [GW COM5] 9055743 TSF:MSG:READ,99-99-0,s=255,c=3,t=0,pt=1,l=1,sg=0:100
+[16:14:32.682] [ACT COM4] Bat:4.7
+[16:14:32.682] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Mensagem interna Battery Level (100)
+[16:14:32.682] [GW COM5] ✅ MQTT publicado.
+[16:14:37.034] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[16:14:37.034] [GW COM5] [HB] Heartbeat publicado com sucesso
+[16:14:37.034] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[16:14:44.692] [GW COM5] 9067661 TSF:SAN:OK
+[16:15:14.662] [GW COM5] 9097662 TSF:SAN:OK
+[16:15:31.702] [GW COM5] 9114821 TSF:MSG:READ,99-99-0,s=21,c=1,t=34,pt=7,l=5,sg=0:0.0
+[16:15:31.702] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Vazao.Irrig = 0.0 L/min (Child 21)
+[16:15:31.702] [GW COM5] ✅ MQTT publicado.
+[16:15:31.702] [GW COM5] 📨 Comando MQTT recebido:
+[16:15:31.702] [GW COM5]    Tópico: m360/DF/0002/in/99/31/1/0/2
+[16:15:31.786] [ACT COM4] 668143 TSF:MSG:SEND,99-99-0-0,s=21,c=1,t=34,pt=7,l=5,sg=0,ft=0,st=OK:0.0
+[16:15:31.802] [GW COM5] 📦 Nativo: nó=99 sensor=31 cmd=1 tipo=2 payload='1'
+[16:15:31.802] [GW COM5] 9114954 TSF:MSG:SEND,0-0-99-99,s=31,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=OK:1
+[16:15:31.802] [GW COM5] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Ligar Sol.CanteiroA (Child 31) -> ✅ Sucesso
+[16:15:31.993] [ACT COM4] 668274 TSF:MSG:READ,0-0-99,s=31,c=1,t=2,pt=0,l=1,sg=0:1
+[16:15:31.993] [ACT COM4] 668424 TSF:MSG:SEND,99-99-0-0,s=31,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:1
+[16:15:32.006] [GW COM5] 📤 ACK de transporte publicado — nó 99 sensor 31
+[16:15:32.006] [GW COM5] 9115101 TSF:MSG:READ,99-99-0,s=31,c=1,t=2,pt=1,l=1,sg=0:1
+[16:15:32.006] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA ligada/acionada (Child 31)
+[16:15:32.006] [GW COM5] ✅ MQTT publicado.
+[16:15:37.010] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[16:15:37.010] [GW COM5] [HB] Heartbeat publicado com sucesso
+[16:15:37.010] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[16:15:38.447] [ACT COM4] 674927 TSF:MSG:SEND,99-99-0-0,s=31,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:0
+[16:15:38.447] [ACT COM4] FAILSAFE OFF child 31
+[16:15:38.447] [GW COM5] 9121588 TSF:MSG:READ,99-99-0,s=31,c=1,t=2,pt=1,l=1,sg=0:0
+[16:15:38.447] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA desligada/desativada (Child 31)
+[16:15:38.447] [GW COM5] ✅ MQTT publicado.
+[16:15:44.648] [GW COM5] 9127663 TSF:SAN:OK
+[16:15:56.635] [GW COM5] 📨 Comando MQTT recebido:
+[16:15:56.635] [GW COM5]    Tópico: m360/DF/0002/in/99/31/1/0/2
+[16:15:56.635] [GW COM5] 📦 Nativo: nó=99 sensor=31 cmd=1 tipo=2 payload='1'
+[16:15:56.635] [GW COM5] 9139781 TSF:MSG:SEND,0-0-99-99,s=31,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=OK:1
+[16:15:56.644] [ACT COM4] 693167 TSF:MSG:READ,0-0-99,s=31,c=1,t=2,pt=0,l=1,sg=0:1
+[16:15:56.775] [GW COM5] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Ligar Sol.CanteiroA (Child 31) -> ✅ Sucesso
+[16:15:56.775] [GW COM5] 📤 ACK de transporte publicado — nó 99 sensor 31
+[16:15:56.775] [GW COM5] 9139928 TSF:MSG:READ,99-99-0,s=31,c=1,t=2,pt=1,l=1,sg=0:1
+[16:15:56.855] [ACT COM4] 693316 TSF:MSG:SEND,99-99-0-0,s=31,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:1
+[16:15:56.984] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA ligada/acionada (Child 31)
+[16:15:56.984] [GW COM5] ✅ MQTT publicado.
+[16:16:14.660] [GW COM5] 9157664 TSF:SAN:OK
+[16:16:22.355] [GW COM5] 📨 Comando MQTT recebido:
+[16:16:22.355] [GW COM5]    Tópico: m360/DF/0002/in/99/31/1/0/2
+[16:16:22.355] [GW COM5] 📦 Nativo: nó=99 sensor=31 cmd=1 tipo=2 payload='1'
+[16:16:22.434] [ACT COM4] 718972 TSF:MSG:READ,0-0-99,s=31,c=1,t=2,pt=0,l=1,sg=0:1
+[16:16:22.510] [GW COM5] 9165520 TSF:MSG:SEND,0-0-99-99,s=31,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=OK:1
+[16:16:22.510] [GW COM5] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Ligar Sol.CanteiroA (Child 31) -> ✅ Sucesso
+[16:16:22.510] [GW COM5] 📤 ACK de transporte publicado — nó 99 sensor 31
+[16:16:22.644] [ACT COM4] 719122 TSF:MSG:SEND,99-99-0-0,s=31,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:1
+[16:16:22.711] [GW COM5] 9165667 TSF:MSG:READ,99-99-0,s=31,c=1,t=2,pt=1,l=1,sg=0:1
+[16:16:22.711] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA ligada/acionada (Child 31)
+[16:16:22.711] [GW COM5] ✅ MQTT publicado.
+[16:16:24.998] [GW COM5] 📨 Comando MQTT recebido:
+[16:16:25.104] [GW COM5]    Tópico: m360/DF/0002/in/99/31/1/0/2
+[16:16:25.104] [GW COM5] 📦 Nativo: nó=99 sensor=31 cmd=1 tipo=2 payload='1'
+[16:16:25.104] [GW COM5] 9168246 TSF:MSG:SEND,0-0-99-99,s=31,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=OK:1
+[16:16:25.139] [ACT COM4] 721707 TSF:MSG:READ,0-0-99,s=31,c=1,t=2,pt=0,l=1,sg=0:1
+[16:16:25.308] [GW COM5] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Ligar Sol.CanteiroA (Child 31) -> ✅ Sucesso
+[16:16:25.308] [GW COM5] 📤 ACK de transporte publicado — nó 99 sensor 31
+[16:16:25.308] [GW COM5] 9168393 TSF:MSG:READ,99-99-0,s=31,c=1,t=2,pt=1,l=1,sg=0:1
+[16:16:25.308] [GW COM5] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA ligada/acionada (Child 31)
+[16:16:25.308] [GW COM5] ✅ MQTT publicado.
+[16:16:25.340] [ACT COM4] 721856 TSF:MSG:SEND,99-99-0-0,s=31,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:1
+[16:16:36.885] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[16:16:36.886] [GW COM5] [HB] Heartbeat publicado com sucesso
+[16:16:36.886] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[16:16:44.561] [GW COM5] 9187665 TSF:SAN:OK
+[16:17:14.544] [GW COM5] 9217666 TSF:SAN:OK
+[16:17:37.044] [GW COM5] [HB] Publicando heartbeat: m360/DF/0002/out
+[16:17:37.044] [GW COM5] [HB] Heartbeat publicado com sucesso
+[16:17:37.044] [GW COM5] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[16:17:39.519] [CAP] fim da captura

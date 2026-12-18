@@ -56,7 +56,7 @@ M360Node(const M360ItemDef* items, uint8_t count, float* lastValues, uint8_t* nN
 - Igual ao `M360_ALWAYS_ON` (timer por `millis()`, nunca dorme), mas exige `-D MY_REPEATER_FEATURE` no env: o MySensors encaminha mensagens de nós fora do alcance do gateway. Sufixo `[REP]`. Usado pelo Nó 99 nos envs `_rep`.
 
 ### Métodos Principais
-- `begin(F(name), F(version))`: Registra o nó no MySensors. Nome e versão ficam na Flash — um literal sem `F()` não compila. Adiciona sufixo ao nome (`[LP]`, `[ON]`, `[PAS]`, `[REP]`). Inicializa `lastValues[]` com `NAN` e `nNoUpdates[]` com `0`.
+- `begin(F(name), F(version))`: Registra o nó no MySensors. Nome e versão ficam na Flash — um literal sem `F()` não compila. Adiciona sufixo ao nome (`[LP]`, `[ON]`, `[PAS]`, `[REP]`) e, *(2.3.0)*, o rádio à versão (`M360_RADIO_TAG`: `-nrf24` ou `-lora`; `"2.0.0"` vira `"2.0.0-lora"`). O rádio vai na versão, não no nome, porque o Node-RED casa o `sketchName` exato. Inicializa `lastValues[]` com `NAN` e `nNoUpdates[]` com `0`.
 - `process()`: Executa no `loop()`. Cuida de leituras, envios e gerenciamento de sono/millis.
 - `handleMessage(msg)`: Executa no `receive()`. Processa: intervalo (`V_VAR1`/`V_VAR5` em childId 254), atuadores (`V_STATUS`), e comandos `V_CUSTOM` (ver tabela abaixo).
 - `onRead(callback)`: Registra sua função de leitura.

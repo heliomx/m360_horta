@@ -40,13 +40,21 @@ pio run
 
 Definidos em `src/DRY/horta/platformio.ini` e `src/DRY/kit-helio/platformio.ini`.
 
+**Rádio por CAR:** cada CAR (propriedade) tem um rádio só, para o gateway e todos os nós.
+Ao implantar um CAR novo, **perguntar ao usuário se será nRF24 ou LoRa** antes de criar
+env ou gravar placa. Todo env LoRa (`${lora_net.flags}`) termina em `_lora`; sem sufixo é
+nRF24. O mapa CAR → rádio → envs está em `src/DRY/horta/inventario.md` §1.1 e §1.2, e a
+versão apresentada pelo firmware leva o rádio (`2.0.0-nrf24` / `2.0.0-lora`).
+
 | `env`                       | Hardware                    | Porta | Nó |
 |-----------------------------|-----------------------------|-------|----|
 | `d1_mini_gateway`           | ESP8266 D1 Mini             | COM5  | 0 (Gateway Horta) |
 | `d1_mini_gw`                | ESP8266 D1 Mini na M360-GW  | COM5  | 0 (Gateway Horta, placa nova) |
+| `d1_mini_gateway_lora`      | ESP8266 D1 Mini + RFM95W    | COM5  | 0 (Gateway LoRa `0002`, protótipo; fora de `default_envs`) |
+| `d1_mini_gw_lora`           | ESP8266 D1 Mini na M360-GW + RFM95W | COM5 | 0 (Gateway LoRa, placa nova; fora de `default_envs`) |
 | `lp_01`                     | M360-LP (Pro Mini 3,3 V)    | —     | 1  |
 | `lp_02`                     | M360-LP (Pro Mini 3,3 V)    | —     | 2  |
-| `lp_lora_teste`             | M360-LP com mezanino RFM95W | —     | 1 (teste de compilação de nó LoRa; fora de `default_envs`) |
+| `lp_01_lora`                | M360-LP (Pro Mini 16 MHz ÷ 2) + RFM95W | — | 1 (rede LoRa `0002`; fora de `default_envs`) |
 | `nano_01nodeSolo3d`         | Arduino Nano (5V)           | —     | 1  |
 | `ProMini_01nodeSolo3d`      | Arduino Pro Mini (5V/16MHz) | —     | 1  |
 | `nano_02nodeSolo3d`         | Arduino Nano (5V)           | —     | 2  |

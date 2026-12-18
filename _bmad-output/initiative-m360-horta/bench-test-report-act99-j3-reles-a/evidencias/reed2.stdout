@@ -1,0 +1,30 @@
+[17:38:31.780] [PUB] m360/DF/0002/in/99/31/1/0/2 <- '1'
+[17:38:32.086] [GW] 📨 Comando MQTT recebido:
+[17:38:32.086] [GW]    Tópico: m360/DF/0002/in/99/31/1/0/2
+[17:38:32.086] [GW] 📦 Nativo: nó=99 sensor=31 cmd=1 tipo=2 payload='1'
+[17:38:32.086] [GW] 14094903 TSF:MSG:SEND,0-0-99-99,s=31,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=OK:1
+[17:38:32.103] [MQTT] m360/DF/0002/out/99/31/1/1/2 = 1
+[17:38:32.228] [GW] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Ligar Sol.CanteiroA (Child 31) -> ✅ Sucesso
+[17:38:32.235] [GW] 📤 ACK de transporte publicado — nó 99 sensor 31
+[17:38:32.235] [GW] 14095051 TSF:MSG:READ,99-99-0,s=31,c=1,t=2,pt=1,l=1,sg=0:1
+[17:38:32.245] [MQTT] m360/DF/0002/out/99/31/1/0/2 = 1
+[17:38:32.270] [ACT] 1386434 TSF:MSG:READ,0-0-99,s=31,c=1,t=2,pt=0,l=1,sg=0:1
+[17:38:32.270] [ACT] 1386584 TSF:MSG:SEND,99-99-0-0,s=31,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:1
+[17:38:32.437] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA ligada/acionada (Child 31)
+[17:38:32.437] [GW] ✅ MQTT publicado.
+[17:38:37.258] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":14100,"description":"heartbeat","event":"heartbeat","uptime":14100,"rssi":-66,"wifiRssi":-66,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:38:37.365] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:38:37.365] [GW] [HB] Heartbeat publicado com sucesso
+[17:38:37.365] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:39:37.259] [MQTT] m360/DF/0002/out/events = {"event":"node_lost","nodeId":1,"timestamp":14160,"rssi":-67,"details":"Inactivity detected: timeout 900 s"}
+[17:39:37.291] [GW] 📢 Evento: node_lost
+[17:39:37.291] [GW] ⚠️ Nó 1 perdido: timeout 900 s
+[17:39:37.291] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:39:37.291] [GW] [HB] Heartbeat publicado com sucesso
+[17:39:37.291] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:39:37.342] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":14160,"description":"heartbeat","event":"heartbeat","uptime":14160,"rssi":-67,"wifiRssi":-67,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:40:37.256] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":14220,"description":"heartbeat","event":"heartbeat","uptime":14220,"rssi":-67,"wifiRssi":-67,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:40:37.395] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:40:37.395] [GW] [HB] Heartbeat publicado com sucesso
+[17:40:37.395] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:41:30.672] [CAP] fim passo child 31=1

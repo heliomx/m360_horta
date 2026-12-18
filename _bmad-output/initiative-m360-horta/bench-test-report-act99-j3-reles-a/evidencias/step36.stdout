@@ -1,0 +1,35 @@
+[17:29:15.079] [PUB] m360/DF/0002/in/99/36/1/0/2 <- '1'
+[17:29:15.137] [GW] 📨 Comando MQTT recebido:
+[17:29:15.137] [GW]    Tópico: m360/DF/0002/in/99/36/1/0/2
+[17:29:15.137] [GW] 📦 Nativo: nó=99 sensor=36 cmd=1 tipo=2 payload='1'
+[17:29:15.253] [MQTT] m360/DF/0002/out/99/36/1/1/2 = 1
+[17:29:15.279] [ACT] 828269 TSF:MSG:READ,0-0-99,s=36,c=1,t=2,pt=0,l=1,sg=0:1
+[17:29:15.345] [GW] 13538088 TSF:MSG:SEND,0-0-99-99,s=36,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=OK:1
+[17:29:15.345] [GW] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Ligar Perist.pH+ (Child 36) -> ✅ Sucesso
+[17:29:15.345] [GW] 📤 ACK de transporte publicado — nó 99 sensor 36
+[17:29:15.394] [MQTT] m360/DF/0002/out/99/35/1/0/2 = 0
+[17:29:15.486] [ACT] 828419 TSF:MSG:SEND,99-99-0-0,s=35,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:0
+[17:29:15.486] [ACT] MUX preempcao OFF child 35
+[17:29:15.519] [GW] 13538236 TSF:MSG:READ,99-99-0,s=35,c=1,t=2,pt=1,l=1,sg=0:0
+[17:29:15.519] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.SuplB desligada/desativada (Child 35)
+[17:29:15.519] [GW] ✅ MQTT publicado.
+[17:29:15.519] [GW] 13538387 TSF:MSG:READ,99-99-0,s=36,c=1,t=2,pt=1,l=1,sg=0:1
+[17:29:15.636] [MQTT] m360/DF/0002/out/99/36/1/0/2 = 1
+[17:29:15.686] [ACT] 828570 TSF:MSG:SEND,99-99-0-0,s=36,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:1
+[17:29:15.720] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.pH+ ligada/acionada (Child 36)
+[17:29:15.720] [GW] ✅ MQTT publicado.
+[17:29:37.218] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":13560,"description":"heartbeat","event":"heartbeat","uptime":13560,"rssi":-67,"wifiRssi":-67,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:29:37.313] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:29:37.313] [GW] [HB] Heartbeat publicado com sucesso
+[17:29:37.313] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:30:37.234] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":13620,"description":"heartbeat","event":"heartbeat","uptime":13620,"rssi":-67,"wifiRssi":-67,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:30:37.315] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:30:37.315] [GW] [HB] Heartbeat publicado com sucesso
+[17:30:37.315] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:31:15.125] [MQTT] m360/DF/0002/out/99/36/1/0/2 = 0
+[17:31:15.155] [ACT] 948426 TSF:MSG:SEND,99-99-0-0,s=36,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:0
+[17:31:15.155] [ACT] FAILSAFE OFF child 36
+[17:31:15.187] [GW] 13657953 TSF:MSG:READ,99-99-0,s=36,c=1,t=2,pt=1,l=1,sg=0:0
+[17:31:15.187] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.pH+ desligada/desativada (Child 36)
+[17:31:15.187] [GW] ✅ MQTT publicado.
+[17:31:29.228] [CAP] fim passo child 36=1

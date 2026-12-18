@@ -1,0 +1,180 @@
+[17:33:47.304] [PUB] m360/DF/0002/in/99/31/1/0/2 <- '1'
+[17:33:47.359] [GW] 📨 Comando MQTT recebido:
+[17:33:47.359] [GW]    Tópico: m360/DF/0002/in/99/31/1/0/2
+[17:33:47.359] [GW] 📦 Nativo: nó=99 sensor=31 cmd=1 tipo=2 payload='1'
+[17:33:47.451] [MQTT] m360/DF/0002/out/99/31/1/1/2 = 1
+[17:33:47.501] [ACT] 1101112 TSF:MSG:READ,0-0-99,s=31,c=1,t=2,pt=0,l=1,sg=0:1
+[17:33:47.560] [GW] 13810271 TSF:MSG:SEND,0-0-99-99,s=31,c=1,t=2,pt=0,l=1,sg=0,ft=0,st=OK:1
+[17:33:47.560] [GW] 🎯 [ENVIO] Mensagem enviada para o NodeReles [ON] [Nó 99]: Ligar Sol.CanteiroA (Child 31) -> ✅ Sucesso
+[17:33:47.560] [GW] 📤 ACK de transporte publicado — nó 99 sensor 31
+[17:33:47.701] [ACT] 1101261 TSF:MSG:SEND,99-99-0-0,s=31,c=1,t=2,pt=1,l=1,sg=0,ft=0,st=OK:1
+[17:33:47.717] [MQTT] m360/DF/0002/out/99/31/1/0/2 = 1
+[17:33:47.768] [GW] 13810419 TSF:MSG:READ,99-99-0,s=31,c=1,t=2,pt=1,l=1,sg=0:1
+[17:33:47.768] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA ligada/acionada (Child 31)
+[17:33:47.768] [GW] ✅ MQTT publicado.
+[17:34:37.280] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":13860,"description":"heartbeat","event":"heartbeat","uptime":13860,"rssi":-65,"wifiRssi":-65,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:34:37.343] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:34:37.343] [GW] [HB] Heartbeat publicado com sucesso
+[17:34:37.343] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:35:12.346] [ACT] REED:REPAREAR
+[17:35:12.399] [MQTT] m360/DF/0002/out/99/253/1/0/47 = REJOIN
+[17:35:12.456] [ACT] 1186256 TSF:MSG:SEND,99-99-0-0,s=253,c=1,t=47,pt=0,l=6,sg=0,ft=0,st=OK:REJOIN
+[17:35:12.456] [ACT] REJOIN:INI
+[17:35:12.456] [ACT] 1186264 TSF:CRT:OK
+[17:35:12.456] [ACT] 1186266 TSM:INIT
+[17:35:12.456] [ACT] 1186283 TSM:INIT:TSP OK
+[17:35:12.456] [ACT] 1186285 TSM:INIT:STATID=99
+[17:35:12.456] [ACT] 1186288 TSF:SID:OK,ID=99
+[17:35:12.456] [ACT] 1186290 TSM:FPAR
+[17:35:12.458] [GW] 13895208 TSF:MSG:READ,99-99-0,s=253,c=1,t=47,pt=0,l=6,sg=0:REJOIN
+[17:35:12.458] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Debug: "REJOIN" (Child 253)
+[17:35:12.458] [GW] ✅ MQTT publicado.
+[17:35:12.458] [GW] 13895295 TSF:MSG:READ,99-99-255,s=255,c=3,t=7,pt=0,l=0,sg=0:
+[17:35:12.662] [GW] 13895300 TSF:MSG:BC
+[17:35:12.663] [ACT] 1186340 ?TSF:MSG:SEND,99-99-255-255,s=255,c=3,t=7,pt=0,l=0,sg=0,ft=0,st=OK:
+[17:35:12.663] [GW] 13895302 TSF:MSG:FPAR REQ,ID=99
+[17:35:12.663] [GW] 13895305 TSF:PNG:SEND,TO=0
+[17:35:12.663] [GW] 13895307 TSF:CKU:OK
+[17:35:12.663] [GW] 13895309 TSF:MSG:GWL OK
+[17:35:13.287] [GW] 13896060 TSF:MSG:SEND,0-0-99-99,s=255,c=3,t=8,pt=1,l=1,sg=0,ft=0,st=OK:0
+[17:35:13.287] [ACT] 1187109 TSF:MSG:READ,0-0-99,s=255,c=3,t=8,pt=1,l=1,sg=0:0
+[17:35:13.287] [ACT] 1187115 TSF:MSG:FPAR OK,ID=0,D=1
+[17:35:14.536] [ACT] 1188349 TSM:FPAR:OK
+[17:35:14.536] [ACT] 1188350 TSM:ID
+[17:35:14.536] [ACT] 1188353 TSM:ID:OK
+[17:35:14.536] [ACT] 1188355 TSM:UPL
+[17:35:14.746] [GW] 13897447 TSF:MSG:READ,99-99-0,s=255,c=3,t=24,pt=1,l=1,sg=0:1
+[17:35:14.746] [GW] 13897452 TSF:MSG:PINGED,ID=99,HP=1
+[17:35:14.746] [GW] 13897554 TSF:MSG:SEND,0-0-99-99,s=255,c=3,t=25,pt=1,l=1,sg=0,ft=0,st=OK:1
+[17:35:14.746] [ACT] 1188500 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=24,pt=1,l=1,sg=0,ft=0,st=OK:1
+[17:35:14.746] [ACT] 1188606 TSF:MSG:READ,0-0-99,s=255,c=3,t=25,pt=1,l=1,sg=0:1
+[17:35:14.746] [ACT] 1188612 TSF:MSG:PONG RECV,HP=1
+[17:35:14.746] [ACT] 1188615 TSM:UPL:OK
+[17:35:14.746] [ACT] 1188617 TSM:READY:ID=99,PAR=0,DIS=1
+[17:35:14.910] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13897,"rssi":-66,"details":"Child presentation: ID 31, Type 3, Label: Sol.CanteiroA"}
+[17:35:14.950] [ACT] 1188780 TSF:MSG:SEND,99-99-0-0,s=31,c=0,t=3,pt=0,l=13,sg=0,ft=0,st=OK:Sol.CanteiroA
+[17:35:14.950] [GW] 13897725 TSF:MSG:READ,99-99-0,s=31,c=0,t=3,pt=0,l=13,sg=0:Sol.CanteiroA
+[17:35:14.950] [GW] 📢 Evento: child_presentation
+[17:35:14.950] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroA = Sol.CanteiroA (Child 31)
+[17:35:14.950] [GW] ✅ MQTT publicado.
+[17:35:14.982] [MQTT] m360/DF/0002/out/99/31/0/0/3 = Sol.CanteiroA
+[17:35:15.080] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13897,"rssi":-67,"details":"Child presentation: ID 32, Type 3, Label: Sol.CanteiroB"}
+[17:35:15.144] [MQTT] m360/DF/0002/out/99/32/0/0/3 = Sol.CanteiroB
+[17:35:15.158] [ACT] 1188947 TSF:MSG:SEND,99-99-0-0,s=32,c=0,t=3,pt=0,l=13,sg=0,ft=0,st=OK:Sol.CanteiroB
+[17:35:15.158] [GW] 13897893 TSF:MSG:READ,99-99-0,s=32,c=0,t=3,pt=0,l=13,sg=0:Sol.CanteiroB
+[17:35:15.158] [GW] 📢 Evento: child_presentation
+[17:35:15.158] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroB = Sol.CanteiroB (Child 32)
+[17:35:15.158] [GW] ✅ MQTT publicado.
+[17:35:15.241] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13898,"rssi":-68,"details":"Child presentation: ID 33, Type 3, Label: Sol.CanteiroC"}
+[17:35:15.312] [MQTT] m360/DF/0002/out/99/33/0/0/3 = Sol.CanteiroC
+[17:35:15.361] [ACT] 1189115 TSF:MSG:SEND,99-99-0-0,s=33,c=0,t=3,pt=0,l=13,sg=0,ft=0,st=OK:Sol.CanteiroC
+[17:35:15.361] [GW] 13898060 TSF:MSG:READ,99-99-0,s=33,c=0,t=3,pt=0,l=13,sg=0:Sol.CanteiroC
+[17:35:15.361] [GW] 📢 Evento: child_presentation
+[17:35:15.361] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Sol.CanteiroC = Sol.CanteiroC (Child 33)
+[17:35:15.361] [GW] ✅ MQTT publicado.
+[17:35:15.417] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13898,"rssi":-67,"details":"Child presentation: ID 34, Type 3, Label: Perist.SuplA"}
+[17:35:15.490] [MQTT] m360/DF/0002/out/99/34/0/0/3 = Perist.SuplA
+[17:35:15.554] [GW] 13898227 TSF:MSG:READ,99-99-0,s=34,c=0,t=3,pt=0,l=12,sg=0:Perist.SuplA
+[17:35:15.554] [GW] 📢 Evento: child_presentation
+[17:35:15.554] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.SuplA = Perist.SuplA (Child 34)
+[17:35:15.554] [GW] ✅ MQTT publicado.
+[17:35:15.570] [ACT] 1189282 TSF:MSG:SEND,99-99-0-0,s=34,c=0,t=3,pt=0,l=12,sg=0,ft=0,st=OK:Perist.SuplA
+[17:35:15.570] [ACT] 1189450 TSF:MSG:SEND,99-99-0-0,s=35,c=0,t=3,pt=0,l=12,sg=0,ft=0,st=OK:Perist.SuplB
+[17:35:15.586] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13898,"rssi":-67,"details":"Child presentation: ID 35, Type 3, Label: Perist.SuplB"}
+[17:35:15.651] [MQTT] m360/DF/0002/out/99/35/0/0/3 = Perist.SuplB
+[17:35:15.715] [GW] 13898394 TSF:MSG:READ,99-99-0,s=35,c=0,t=3,pt=0,l=12,sg=0:Perist.SuplB
+[17:35:15.715] [GW] 📢 Evento: child_presentation
+[17:35:15.715] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.SuplB = Perist.SuplB (Child 35)
+[17:35:15.715] [GW] ✅ MQTT publicado.
+[17:35:15.747] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13898,"rssi":-66,"details":"Child presentation: ID 36, Type 3, Label: Perist.pH+"}
+[17:35:15.779] [ACT] 1189617 TSF:MSG:SEND,99-99-0-0,s=36,c=0,t=3,pt=0,l=10,sg=0,ft=0,st=OK:Perist.pH+
+[17:35:15.812] [MQTT] m360/DF/0002/out/99/36/0/0/3 = Perist.pH+
+[17:35:15.895] [GW] 13898561 TSF:MSG:READ,99-99-0,s=36,c=0,t=3,pt=0,l=10,sg=0:Perist.pH+
+[17:35:15.895] [GW] 📢 Evento: child_presentation
+[17:35:15.895] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.pH+ = Perist.pH+ (Child 36)
+[17:35:15.895] [GW] ✅ MQTT publicado.
+[17:35:15.895] [GW] 13898727 TSF:MSG:READ,99-99-0,s=37,c=0,t=3,pt=0,l=10,sg=0:Perist.pH-
+[17:35:15.912] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13898,"rssi":-67,"details":"Child presentation: ID 37, Type 3, Label: Perist.pH-"}
+[17:35:15.983] [MQTT] m360/DF/0002/out/99/37/0/0/3 = Perist.pH-
+[17:35:15.991] [ACT] 1189784 TSF:MSG:SEND,99-99-0-0,s=37,c=0,t=3,pt=0,l=10,sg=0,ft=0,st=OK:Perist.pH-
+[17:35:16.061] [GW] 📢 Evento: child_presentation
+[17:35:16.061] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Perist.pH- = Perist.pH- (Child 37)
+[17:35:16.061] [GW] ✅ MQTT publicado.
+[17:35:16.061] [GW] 13898889 TSF:MSG:READ,99-99-0,s=38,c=0,t=3,pt=0,l=8,sg=0:BombaNFT
+[17:35:16.061] [GW] 📢 Evento: child_presentation
+[17:35:16.071] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13898,"rssi":-67,"details":"Child presentation: ID 38, Type 3, Label: BombaNFT"}
+[17:35:16.157] [MQTT] m360/DF/0002/out/99/38/0/0/3 = BombaNFT
+[17:35:16.199] [ACT] 1189946 TSF:MSG:SEND,99-99-0-0,s=38,c=0,t=3,pt=0,l=8,sg=0,ft=0,st=OK:BombaNFT
+[17:35:16.216] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: BombaNFT = BombaNFT (Child 38)
+[17:35:16.216] [GW] ✅ MQTT publicado.
+[17:35:16.216] [GW] 13899050 TSF:MSG:READ,99-99-0,s=39,c=0,t=3,pt=0,l=8,sg=0:BombaOxi
+[17:35:16.216] [GW] 📢 Evento: child_presentation
+[17:35:16.234] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13899,"rssi":-67,"details":"Child presentation: ID 39, Type 3, Label: BombaOxi"}
+[17:35:16.313] [MQTT] m360/DF/0002/out/99/39/0/0/3 = BombaOxi
+[17:35:16.393] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: BombaOxi = BombaOxi (Child 39)
+[17:35:16.393] [GW] ✅ MQTT publicado.
+[17:35:16.393] [GW] 13899217 TSF:MSG:READ,99-99-0,s=21,c=0,t=21,pt=0,l=11,sg=0:Vazao.Irrig
+[17:35:16.393] [GW] 📢 Evento: child_presentation
+[17:35:16.393] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Vazao.Irrig = Vazao.Irrig (Child 21)
+[17:35:16.409] [ACT] 1190108 TSF:MSG:SEND,99-99-0-0,s=39,c=0,t=3,pt=0,l=8,sg=0,ft=0,st=OK:BombaOxi
+[17:35:16.409] [ACT] 1190275 TSF:MSG:SEND,99-99-0-0,s=21,c=0,t=21,pt=0,l=11,sg=0,ft=0,st=OK:Vazao.Irrig
+[17:35:16.413] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13899,"rssi":-67,"details":"Child presentation: ID 21, Type 21, Label: Vazao.Irrig"}
+[17:35:16.489] [MQTT] m360/DF/0002/out/99/21/0/0/21 = Vazao.Irrig
+[17:35:16.568] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13899,"rssi":-67,"details":"Child presentation: ID 254, Type 23, Label: Intervalo"}
+[17:35:16.598] [GW] ✅ MQTT publicado.
+[17:35:16.598] [GW] 13899379 TSF:MSG:READ,99-99-0,s=254,c=0,t=23,pt=0,l=9,sg=0:Intervalo
+[17:35:16.598] [GW] 📢 Evento: child_presentation
+[17:35:16.598] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Intervalo = Intervalo (Child 254)
+[17:35:16.598] [GW] ✅ MQTT publicado.
+[17:35:16.616] [ACT] 1190437 TSF:MSG:SEND,99-99-0-0,s=254,c=0,t=23,pt=0,l=9,sg=0,ft=0,st=OK:Intervalo
+[17:35:16.636] [MQTT] m360/DF/0002/out/99/254/0/0/23 = Intervalo
+[17:35:16.742] [GW] 13899566 TSF:MSG:READ,99-99-0,s=255,c=0,t=30,pt=0,l=25,sg=0: MYSENSORS_LIBRARY_VERSIO
+[17:35:16.742] [GW] 📢 Evento: child_presentation
+[17:35:16.742] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]:  MYSENSORS_LIBRAR =  MYSENSORS_LIBRARY_VERSIO (Child 255)
+[17:35:16.760] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13899,"rssi":-67,"details":"Child presentation: ID 255, Type 30, Label:  MYSENSORS_LIBRARY_VERSIO"}
+[17:35:16.831] [ACT] 1190625 TSF:MSG:SEND,99-99-0-0,s=255,c=0,t=30,pt=0,l=25,sg=0,ft=0,st=OK: MYSENSORS_LIBRARY_VERSIO
+[17:35:16.831] [MQTT] m360/DF/0002/out/99/255/0/0/30 =  MYSENSORS_LIBRARY_VERSIO
+[17:35:16.910] [MQTT] m360/DF/0002/out/events = {"event":"child_presentation","nodeId":99,"timestamp":13899,"rssi":-67,"details":"Child presentation: ID 253, Type 36, Label: Debug"}
+[17:35:16.958] [GW] ✅ MQTT publicado.
+[17:35:16.958] [GW] 13899724 TSF:MSG:READ,99-99-0,s=253,c=0,t=36,pt=0,l=5,sg=0:Debug
+[17:35:16.958] [GW] 📢 Evento: child_presentation
+[17:35:16.958] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Debug = Debug (Child 253)
+[17:35:16.958] [GW] ✅ MQTT publicado.
+[17:35:16.980] [MQTT] m360/DF/0002/out/99/253/0/0/36 = Debug
+[17:35:17.038] [ACT] 1190784 TSF:MSG:SEND,99-99-0-0,s=253,c=0,t=36,pt=0,l=5,sg=0,ft=0,st=OK:Debug
+[17:35:17.038] [ACT] REPRES:OK
+[17:35:17.054] [MQTT] m360/DF/0002/out/99/21/1/0/34 = 0.0
+[17:35:17.166] [GW] 13899880 TSF:MSG:READ,99-99-0,s=21,c=1,t=34,pt=7,l=5,sg=0:0.0
+[17:35:17.166] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Vazao.Irrig = 0.0 L/min (Child 21)
+[17:35:17.166] [GW] ✅ MQTT publicado.
+[17:35:17.230] [MQTT] m360/DF/0002/out/99/255/1/0/38 = 3.4
+[17:35:17.246] [ACT] 1190940 TSF:MSG:SEND,99-99-0-0,s=21,c=1,t=34,pt=7,l=5,sg=0,ft=0,st=OK:0.0
+[17:35:17.246] [ACT] 1191098 TSF:MSG:SEND,99-99-0-0,s=255,c=1,t=38,pt=7,l=5,sg=0,ft=0,st=OK:3.4
+[17:35:17.342] [GW] 13900038 TSF:MSG:READ,99-99-0,s=255,c=1,t=38,pt=7,l=5,sg=0:3.4
+[17:35:17.342] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]:  MYSENSORS_LIBRAR = 3.4 V (Child 255)
+[17:35:17.342] [GW] ✅ MQTT publicado.
+[17:35:17.342] [GW] 13900189 TSF:MSG:READ,99-99-0,s=255,c=3,t=0,pt=1,l=1,sg=0:29
+[17:35:17.375] [MQTT] m360/DF/0002/out/99/255/3/0/0 = 29
+[17:35:17.448] [ACT] 1191249 TSF:MSG:SEND,99-99-0-0,s=255,c=3,t=0,pt=1,l=1,sg=0,ft=0,st=OK:29
+[17:35:17.448] [ACT] Bat:3.4
+[17:35:17.515] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Mensagem interna Battery Level (29)
+[17:35:17.515] [GW] ✅ MQTT publicado.
+[17:35:17.515] [GW] 13900350 TSF:MSG:READ,99-99-0,s=253,c=1,t=47,pt=0,l=9,sg=0:REJOIN:OK
+[17:35:17.534] [MQTT] m360/DF/0002/out/99/253/1/0/47 = REJOIN:OK
+[17:35:17.659] [ACT] 1191411 TSF:MSG:SEND,99-99-0-0,s=253,c=1,t=47,pt=0,l=9,sg=0,ft=0,st=OK:REJOIN:OK
+[17:35:17.659] [ACT] REJOIN:OK
+[17:35:17.718] [GW] 📨 [RECEBIDO] Mensagem recebida do NodeReles [ON] [Nó 99]: Debug: "REJOIN:OK" (Child 253)
+[17:35:17.718] [GW] ✅ MQTT publicado.
+[17:35:37.236] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":13920,"description":"heartbeat","event":"heartbeat","uptime":13920,"rssi":-66,"wifiRssi":-66,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:35:37.411] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:35:37.411] [GW] [HB] Heartbeat publicado com sucesso
+[17:35:37.411] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:36:37.251] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":13980,"description":"heartbeat","event":"heartbeat","uptime":13980,"rssi":-66,"wifiRssi":-66,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:36:37.380] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:36:37.380] [GW] [HB] Heartbeat publicado com sucesso
+[17:36:37.380] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:37:37.253] [MQTT] m360/DF/0002/out = {"nodeId":0,"sensorId":255,"command":3,"ack":0,"type":22,"payload":"","timestamp":14040,"description":"heartbeat","event":"heartbeat","uptime":14040,"rssi":-67,"wifiRssi":-67,"batteryLevel":100,"ip":"<ip-gateway>","version":"2.0","source":"gateway"}
+[17:37:37.357] [GW] [HB] Publicando heartbeat: m360/DF/0002/out
+[17:37:37.357] [GW] [HB] Heartbeat publicado com sucesso
+[17:37:37.357] [GW] 📊 MQTT: Status enviado em: m360/DF/0002/gateway/status
+[17:37:46.340] [CAP] fim passo child 31=1

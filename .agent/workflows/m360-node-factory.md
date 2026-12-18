@@ -382,6 +382,9 @@ O rádio é escolhido **por rede**, nunca por nó: um gateway e todos os seus n�
 rádio (AD-15 do spine). A pergunta ao usuário é **"em que rede este nó (ou gateway) vai
 entrar?"**, e não "que rádio este nó usa".
 
+Rede = CAR (propriedade), decisão de 2026-12-17. **CAR novo:** perguntar se será nRF24 ou
+LoRa e registrar em `inventario.md` §1.1 antes de criar env ou gravar placa.
+
 ```
 [ ] Rede da estufa (Horta)  → nRF24L01+. É a rede em produção: gateway e Nós 1, 2, 4 e 99,
                               também nas placas M360 pelo header nRF24 legado (decisão de 2026-10-17)
@@ -401,9 +404,9 @@ entrar?"**, e não "que rádio este nó usa".
   e mudá-lo levaria a estufa inteira para LoRa sem aviso.
 - **Nunca** misturar rádios numa rede. Um nó LoRa só conversa com um gateway LoRa, e vice-versa.
 - **Nó LP numa rede LoRa:** `${lora_net.flags}` seguido de `${lp_base.board_flags}`, no lugar de
-  `${lp_base.build_flags}`. O env `lp_lora_teste` é o exemplo.
-- **Gateway LoRa:** copiar o `[env:d1_mini_gw]` com outro nome e trocar só o `${common.flags}` por
-  `${lora_net.flags}`. O resto das flags do gateway fica igual.
+  `${lp_base.build_flags}`. O env `lp_01_lora` é o exemplo.
+- **Gateway LoRa:** usar o `[env:d1_mini_gw_lora]` (o CAR vem do portal, não do env).
+- **Nome do env:** todo env com `${lora_net.flags}` termina em `_lora` (`lp_01_lora`, `act_99_lora`).
 - **Nó 99 numa rede LoRa:** copiar o `[env:act_99]` com outro nome e trocar só o `${common.flags}`
   por `${lora_net.flags}`.
 
