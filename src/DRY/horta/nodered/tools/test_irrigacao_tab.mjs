@@ -49,6 +49,21 @@ teste('Reconciliador: bombas 38/39 nunca; solenoide orfao so depois de 660 s', (
     assert.equal(saida(r, 1)[0].telegram_event.canteiro, 'A');
 });
 
+teste('Reconciliador: bomba 38 so no solo-gotejamento, orfa depois de 21 min', () => {
+    for (const [perfil, esperado] of [['solo-gotejamento', [38]], ['hidroponia', []], [undefined, []]]) {
+        const env = ambiente();
+        nos(env, { '0003:99': { perfil, values: { 38: '1' }, lastSeen: Date.now() } });
+        rodar(env, ID.recon, {}); // arma o relogio
+        const ctx = env.contexts[ID.recon];
+        ctx.set('valve_since', { '0003:38': Date.now() - 1250000 }); // 1200 s do failsafe + folga
+        assert.equal(offs(rodar(env, ID.recon, {})).length, 0, String(perfil));
+        ctx.set('valve_since', { '0003:38': Date.now() - 1261000 });
+        const r = rodar(env, ID.recon, {});
+        assert.deepEqual(offs(r).map((p) => p.sensorId), esperado, String(perfil));
+        if (esperado.length) assert.match(saida(r, 1)[0].telegram_event.modo, /bomba de irrigacao 38/);
+    }
+});
+
 teste('Reconciliador: no calado nao gera OFF nem alerta repetido', () => {
     const env = ambiente();
     nos(env, { '0001:99': { values: { 32: '1' }, lastSeen: Date.now() - 700000 } });

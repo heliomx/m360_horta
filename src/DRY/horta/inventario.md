@@ -341,9 +341,12 @@ do MUX e tem prazo maior porque fica ligada enquanto os setores são regados em 
 (3 × 300 s = 900 s); uma propriedade que regue mais tempo seguido precisa aumentar o prazo na
 sua cópia do `nodeConfig.h`.
 
-> **Node-RED ainda não conhece este perfil.** A aba Irrigação e o Motor de Regras foram
-> escritos para a estufa (children 31–39 com os rótulos de lá). Antes de uma propriedade com
-> este perfil entrar em produção, o Node-RED precisa tratá-la — épico separado.
+> **Node-RED só conhece este perfil em parte** (épico Node-RED por perfil, em andamento). Já
+> fazem: o `Mapeia nós` detecta o perfil pelos children apresentados (§8.0), e o `Reconciliador
+> de Irrigacao` vigia a bomba 38 deste perfil com backstop de 21 min, acima dos 1200 s do
+> failsafe (na hidroponia o 38 continua fora do backstop). Ainda falta: a aba Irrigação e o Motor
+> de Regras foram escritos para a estufa, e os botões do painel manual são fixos (Bomba NFT/Oxi).
+> Uma propriedade com este perfil ainda não entra em produção.
 
 ---
 
@@ -392,6 +395,7 @@ eles (§1.2). Por isso o Node-RED identifica tudo por **gateway + nó**:
 | Todo comando enviado ao `Sincronizador ACK` leva **`gwCar`**. **Sem ele, ou com um gateway que ainda não publicou nada, o comando é rejeitado** — não existe gateway padrão. O prefixo do tópico de saída é o que o próprio gateway publicou (`global.m360_gateways`) | `Sincronizador ACK` |
 | O eco de aplicação só confirma comando do **mesmo** gateway; cada gateway tem fila de ACK própria | `Sincronizador ACK` |
 | **Caixa Postal com entrega confirmada** (nós `[LP]`, desde 2026-12-17): no despertar, cada comando administrativo sai **um por vez** e só conta como entregue com prova do nó — **child 254: eco do nó com o mesmo valor** (`ack` 0, qualquer `V_VAR*`); demais: ACK de rádio do próprio nó (`transport_ack`). `command_send_failed` (o `MQTT IN Eventos` também alimenta o Sincronizador) ou silêncio de `mailbox_try_ms` (1,2 s) → nova tentativa no mesmo despertar, até `mailbox_max_tries` (3); esgotou → volta para `m360_mailbox` com `retryAfter` (20 s, não sai de novo no mesmo ciclo) e status `mailbox_requeued`. Validade: relé `mailbox_ttl_ms` (30 min); administrativo `mailbox_ttl_admin_ms` (6 h). Relé de nó `[LP]` segue pela fila de ACK. O `Monitor de Falhas` não alerta `command_send_failed` de nó com entrega da Caixa Postal nos últimos 15 s (`global.m360_mailbox_tx`) — o resultado sai como `mailbox_confirmed` / `mailbox_requeued` | `Sincronizador ACK`, `Monitor de Falhas` |
+| **Perfil do Nó 99** (desde 2026-12-18): `mys_nodes["<CAR>:99"].perfil` vale `hidroponia` (apresentou o 39 e/ou o 34–37), `solo-gotejamento` (apresentou o 38 sem nenhum deles, §7.4) ou `desconhecido`. Sai dos childs apresentados, sem campo no firmware, e só é recalculado na telemetria que vem depois da apresentação. Por isso tirar o 39 e o 34–37 do perfil hidroponia muda o perfil detectado. O child 38 é a Bomba NFT num perfil e a bomba de irrigação no outro: quem trata o 38 consulta `perfil` | `Mapeia nós` |
 | `global.m360_gw_principal` (`0001`) é a propriedade da **automação de irrigação**, do `/status` e do Radar. Os demais gateways têm mapa, gráficos, tabela do watchdog, alertas e o painel manual | `Configurações Globais M360` |
 | O painel manual (solenoides, bombas e comando administrativo) envia ao gateway do seletor **"Gateway (propriedade)"** (`global.m360_ui_gw`) | aba *Fluxo 2 - Solenóides* |
 | O seletor também filtra a page1 (desde 2026-12-18): o **Mapa de Rede** mostra só os cards do gateway selecionado (os selos de status continuam com todos) e os **gráficos** mostram só ele, com o gateway no título (`Nó <GW>/<ID>`). Cada gráfico guarda um histórico por gateway (`hist_<gráfico>_<CAR>`, 7 dias / 3000 pontos); gráfico sem nenhum ponto do gateway fica oculto até chegar o primeiro. Os filtros dos gráficos aceitam todos os gateways; a troca de gateway dispara `Replay Histórico Gráficos` e `Processador do Mapa` pelo link `Troca de Gateway -> Graficos e Mapa`. O seletor é global do servidor: trocar numa tela troca em todas | `Filtro *`, `Salvar Histórico *`, `Replay Histórico Gráficos`, `Processador do Mapa` (aba *ACK Handling*) |
