@@ -2,7 +2,7 @@
 
 Este documento detalha as conexões físicas e lógicas do **Nó 01 (Solo3dNano)** (Monitoramento 3D de Solo, versão Arduino Nano), responsável por ler 6 sensores de umidade diretamente.
 
-> Este documento é da versão **Arduino Nano** (envs `nano_01nodeSolo3d`, `ProMini_01nodeSolo3d`). Na placa **M360-LP** o mesmo nó usa o firmware comum em `../lp/` (config em `../lp/config/node01/nodeConfig.h`, env `lp_01`): sondas pela porta J1 via 74HC4051 em A0, VSW em D4 ativo em LOW, reed em D3. Pinagem em `hardware/ARQUITETURA_FAMILIA.md` §4.3 e `../lp/README.md`.
+> Este documento é da versão **Arduino Nano** (envs `nano01_0001`, `promini01_0001`). Na placa **M360-LP** o mesmo nó usa o firmware comum em `../lp/` (config em `../../cars/DF-0001/no01/nodeConfig.h`, env `lp01_0001`): sondas pela porta J1 via 74HC4051 em A0, VSW em D4 ativo em LOW, reed em D3. Pinagem em `hardware/ARQUITETURA_FAMILIA.md` §4.3 e `../lp/README.md`.
 
 ---
 

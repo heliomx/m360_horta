@@ -56,9 +56,9 @@ graph TD
 
 ## Tabela de Pinagem (Pinout)
 
-> Esta tabela e o diagrama acima são do **protótipo** (env `d1_mini_gateway`), que tem nRF24.
+> Esta tabela e o diagrama acima são do **protótipo** (env `d1gw_0001`), que tem nRF24.
 > O env é fixo em nRF24 (`[proto_rf24]` no `platformio.ini`), independentemente do `radio_flags`.
-> Na placa M360-GW use `d1_mini_gw` (rádio selecionável, verde no D4; ver "Variante M360-GW" abaixo).
+> Na placa M360-GW use `gw_0001` (rádio selecionável, verde no D4; ver "Variante M360-GW" abaixo).
 
 ### NRF24L01 (Comunicação SPI)
 | Pino Módulo | Pino NodeMCU (ESP8266) | Descrição |
@@ -86,11 +86,11 @@ Acompanham o estado da conectividade do Gateway.
 
 ---
 
-## Variante M360-GW (env `d1_mini_gw`)
+## Variante M360-GW (env `gw_0001`)
 
 A placa M360-GW (`hardware/m360-gw/`, detalhes em `hardware/ARQUITETURA_FAMILIA.md` §6) usa o mesmo
 fonte `libDryGatewayMqtt.cpp`. A diferença fica atrás da flag `-D M360_BOARD_GW`, que só o env
-`d1_mini_gw` define; `d1_mini_gateway` continua servindo o protótipo acima.
+`gw_0001` define; `d1gw_0001` continua servindo o protótipo acima.
 
 | Sinal | Protótipo | M360-GW | Observação |
 | :--- | :--- | :--- | :--- |

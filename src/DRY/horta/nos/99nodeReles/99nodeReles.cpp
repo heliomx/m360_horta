@@ -5,7 +5,7 @@
  * (optoacoplador)
  *           + nRF24L01+ (adaptador socket regulado 3.3V) — CE=D9, CSN=D10
  *
- * Variante M360-ACT (Pro Mini 3,3 V / 8 MHz, env act_99, -D NODE99_BOARD_ACT):
+ * Variante M360-ACT (Pro Mini 3,3 V / 8 MHz, env act99_0001, -D NODE99_BOARD_ACT):
  * mesmos child IDs e rótulos para os atuadores (31–39) e a vazão (21), SEM os
  * children 11/12 (não há DHT na placa). Pinagem e regras em sensorDrivers.h.
  *
@@ -32,11 +32,12 @@
  *   │  D3  │ Sensor de Vazão YF-S201 (INT1)                   │
  *   └──────┴──────────────────────────────────────────────────┘
  *
- * Macros MY_* definidas no platformio.ini (envs nano_99reles* e act_99*)
+ * Macros MY_* definidas no platformio.ini da propriedade (envs nano99_* e act99_*,
+ * em src/DRY/horta/cars/<UF>-<CAR>/platformio.ini)
  */
 
 // ===== CONFIGURAÇÃO MYSENSORS =====
-// Macros MY_* definidas no platformio.ini [env:nano_99reles]
+// Macros MY_* definidas no platformio.ini [env:nano99_0001]
 // MySensors.h deve vir antes de M360.h para garantir sei() antes dos
 // construtores globais
 
@@ -51,7 +52,7 @@ static unsigned long lastRssiLog = 0;
 #endif
 
 // ===== INSTRUMENTACAO DE DIAGNOSTICO (temporaria) =====
-// Ativada apenas por -D NODE99_HEALTH_LOG (env nano_99reles_diag).
+// Ativada apenas por -D NODE99_HEALTH_LOG (env nano99_0001_diag).
 // Objetivo: separar travamento do loop() de exaustao de RAM.
 //   - o tick para de sair  -> o loop() travou; bissectar node.process()
 //   - o tick sai e ram cai -> colisao pilha/heap se aproximando
@@ -69,8 +70,8 @@ static int freeRam() {
 #endif
 
 // ===== ITENS DO NÓ, RÓTULOS E FAILSAFE POR CHILD =====
-// Vêm do perfil da propriedade: config/<perfil>/nodeConfig.h, escolhido pelo -I
-// do env em platformio.ini. Este fonte é o mesmo para todos os perfis.
+// Vêm da cópia da propriedade: cars/<UF>-<CAR>/no99/nodeConfig.h, escolhida pelo
+// -I do env. Este fonte é o mesmo para todas as propriedades.
 #include "nodeConfig.h"
 
 static const uint8_t NODE_ITEMS_COUNT =
@@ -84,7 +85,7 @@ static uint8_t nNoUpdates[NODE_ITEMS_COUNT];
 
 // ===== INSTÂNCIA DO MOTOR =====
 // MY_REPEATER_FEATURE (via build_flags) ativa encaminhamento de mensagens de
-// outros nós. Use: pio run -e nano_99reles_rep -t upload
+// outros nós. Use: pio run -e nano99_0001_rep -t upload
 #ifdef MY_REPEATER_FEATURE
 static M360::M360Node node(NODE_ITEMS, NODE_ITEMS_COUNT, lastValues, nNoUpdates,
                            M360::M360_REPEATER);

@@ -10,7 +10,7 @@
 
 > **Placa identificada em 10/09/2026:** com o RAW alimentado, o VCC mede 5 V — é a
 > versão de 5 V. As ilhas 8M/16M/3V3/5V do verso vieram sem marcação e o ressonador
-> não tem valor impresso; o clock de 16 MHz é o do env `ProMini_04noodeSolarMini`
+> não tem valor impresso; o clock de 16 MHz é o do env `promini04_0001`
 > (`board = pro16MHzatmega328`).
 
 > **Autonomia:** consumo, geração do painel e margem estão em

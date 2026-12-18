@@ -56,7 +56,7 @@ A LibDRY implementa quatro perfis, selecionados no ato da criação do objeto:
 
 ### `M360_REPEATER`
 - **Comportamento:** Igual ao `M360_ALWAYS_ON`, com `-D MY_REPEATER_FEATURE` no env: o MySensors mantém a tabela de rotas e encaminha mensagens de nós fora do alcance do gateway.
-- **Uso:** Nó em fonte fixa numa posição central — o Nó 99 nos envs `nano_99reles_rep` e `act_99_rep`.
+- **Uso:** Nó em fonte fixa numa posição central — o Nó 99 nos envs `nano99_0001_rep` e `act99_0001_rep`.
 
 ---
 

@@ -250,8 +250,11 @@ src/DRY/horta/nos/lp/
 ├── lpPins.h              pinagem fixa da placa + códigos LP_SRC_* para o campo `pin`
 ├── lpDrivers.h/.cpp      VSW, ordem de ligar/desligar, despacho das leituras
 ├── drivers/              soilMux.cpp · dht.cpp · onewire.cpp · battery.cpp (cada um atrás de #if)
-└── config/<nó>/nodeConfig.h   ← o ÚNICO arquivo que o nó novo acrescenta
 ```
+
+O nó novo acrescenta só `src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h`, na pasta da
+propriedade onde ele vai ser instalado (uma pasta por CAR desde 2026-12-18; cada CAR tem a
+própria cópia, mesmo quando começa igual à de outra propriedade).
 
 ### `nodeConfig.h` — o que o agente escreve
 
@@ -288,17 +291,21 @@ do pino virtual do Nó 99, e por isso `setupPins()` é omitido (R7). Canal ↔ p
 (`ARQUITETURA_FAMILIA.md` §7): ch0/ch1 estaca de 1 m (10/30 cm), ch2/ch3 de 3 m, ch4/ch5 de
 5 m; ch6/ch7 saem pela J2 (reserva).
 
-### Env — o que o agente acrescenta ao `src/DRY/horta/platformio.ini`
+### Env — o que o agente acrescenta ao `src/DRY/horta/cars/<UF>-<CAR>/platformio.ini`
+
+Nome: `<placa><nó>_<CAR>[_variante]`, e `_lora` no fim se a rede for LoRa (`lp03_0001`,
+`lp01_0002_lora`). Propriedade nova: criar a pasta e o `platformio.ini` dela (modelo:
+`cars/DF-0002/`) e acrescentá-lo ao `extra_configs` do `platformio.ini` da raiz.
 
 ```ini
-[env:lp_XX]
+[env:lp<NN>_<CAR>]
 extends = lp_base
 build_flags =
     ${lp_base.build_flags}
     -D MY_NODE_ID=<ID>
     -D MY_DEBUG                         ; só em desenvolvimento
     ; -D M360_DEFAULT_INTERVAL=30       ; só LP_POWER_BATTERY (R13)
-    -Isrc/DRY/horta/nos/lp/config/nodeXX
+    -Isrc/DRY/horta/cars/<UF>-<CAR>/no<NN>
 ```
 
 `lp_base` já traz placa, `lib_ldf_mode = chain+`, as libs e os pinos dos dois rádios
@@ -319,12 +326,12 @@ linha por `${lora_net.flags}` e `${lp_base.board_flags}` (Passo 1.4).
 ### Entregáveis do caminho A
 
 ```
-src/DRY/horta/nos/lp/config/nodeXX/nodeConfig.h
-src/DRY/horta/platformio.ini   ([env:lp_XX])
+src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h
+src/DRY/horta/cars/<UF>-<CAR>/platformio.ini   ([env:lp<NN>_<CAR>])
 src/DRY/horta/inventario.md    (§1 + seção do nó — R12; na coluna Pino, "LP chN")
 ```
 
-Depois: `pio run -e lp_XX` e o checklist do Passo 8 (itens 18–20). Usar o Passo 1 apenas
+Depois: `pio run -e lp<NN>_<CAR>` e o checklist do Passo 8 (itens 18–20). Usar o Passo 1 apenas
 para elicitar child IDs, rótulos, alimentação e sensores (1.1, 1.3, 1.7, 1.8); os itens
 1.2, 1.4, 1.5 e 1.6 já estão decididos pela placa.
 
@@ -404,11 +411,13 @@ LoRa e registrar em `inventario.md` §1.1 antes de criar env ou gravar placa.
   e mudá-lo levaria a estufa inteira para LoRa sem aviso.
 - **Nunca** misturar rádios numa rede. Um nó LoRa só conversa com um gateway LoRa, e vice-versa.
 - **Nó LP numa rede LoRa:** `${lora_net.flags}` seguido de `${lp_base.board_flags}`, no lugar de
-  `${lp_base.build_flags}`. O env `lp_01_lora` é o exemplo.
-- **Gateway LoRa:** usar o `[env:d1_mini_gw_lora]` (o CAR vem do portal, não do env).
-- **Nome do env:** todo env com `${lora_net.flags}` termina em `_lora` (`lp_01_lora`, `act_99_lora`).
-- **Nó 99 numa rede LoRa:** copiar o `[env:act_99]` com outro nome e trocar só o `${common.flags}`
-  por `${lora_net.flags}`.
+  `${lp_base.build_flags}`. O env `lp01_0002_lora` é o exemplo.
+- **Gateway LoRa:** usar o `[env:gw_0002_lora]` (o CAR vem do portal, não do env).
+- **Nome do env:** todo env com `${lora_net.flags}` termina em `_lora` (`lp01_0002_lora`, `act99_0002_lora`).
+- **Nó 99 numa rede LoRa:** copiar o `[env:act99_0001]` para o `platformio.ini` da propriedade, com
+  o nome dela (`act99_<CAR>_lora`), trocar o `${common.flags}` por `${lora_net.flags}`, tirar o
+  `MY_RF24_CE_PIN` e apontar o `-I` para a cópia do `no99/nodeConfig.h` da propriedade.
+  O `[env:act99_0002_lora]` é o exemplo.
 
 ### O que impede o LoRa
 
@@ -444,8 +453,8 @@ DIO0 / NSS: padrão da lib (D2 / D10 no AVR; D1 / D8 no ESP8266) — só definir
 > remapeamento via `#define MY_RF24_CE_PIN` / `MY_RF24_CSN_PIN`. Se o nó usa
 > SoftwareSerial (RS485, GPS) ou outro periférico que dispute D9/D10, mova o
 > **periférico**, nunca o rádio.
-> Em Pro Mini e ESP8266 o remapeamento funciona (o protótipo do gateway, `d1_mini_gateway`, usa
-> `MY_RF24_CE_PIN=2`/`CSN=15`; a M360-GW, `d1_mini_gw`, usa `MY_RF24_CE_PIN=5`).
+> Em Pro Mini e ESP8266 o remapeamento funciona (o protótipo do gateway, `d1gw_0001`, usa
+> `MY_RF24_CE_PIN=2`/`CSN=15`; a M360-GW, `gw_0001`, usa `MY_RF24_CE_PIN=5`).
 
 ## 1.5 Gestão de VCC dos sensores
 
@@ -581,7 +590,7 @@ src/DRY/horta/nos/<nomeNó>/
 
 > O sketch fica **direto na pasta do nó**. O subdiretório `withLibDRY/` foi
 > abandonado — nenhum nó do projeto o utiliza.
-> **Caminho A (M360-LP): nada disto é criado** — só `nos/lp/config/<nó>/nodeConfig.h` (Passo 0).
+> **Caminho A (M360-LP): nada disto é criado** — só `cars/<UF>-<CAR>/no<NN>/nodeConfig.h` (Passo 0).
 
 ---
 
@@ -746,7 +755,9 @@ void receive(const MyMessage& msg) {
 
 # Passo 6 — Atualização do `platformio.ini`
 
-Adicionar o novo environment. Exemplo para Arduino Nano:
+Adicionar o novo environment no `platformio.ini` da propriedade,
+`src/DRY/horta/cars/<UF>-<CAR>/platformio.ini`, com o nome `<placa><nó>_<CAR>`
+(`_lora` no fim em rede LoRa). Exemplo para Arduino Nano:
 
 ```ini
 ; =======================================================
@@ -832,7 +843,7 @@ Verificar cada item antes de entregar o código:
 | 15 | Ordem errada de includes (`M360.h` antes de `MySensors.h`) | Causa banner truncado + hang; ordem correta: `Arduino.h` → `MySensors.h` → `M360.h` → `sensorDrivers.h` |
 | 16 | `src/DRY/horta/` alterado sem atualizar `inventario.md` | Ver R12 — inventário é contrato com o Node-RED |
 | 17 | `M360_LOW_POWER` sem warm-up, warm-up medido por `millis()`, ou transição com `setInterval(<constante>)` | Ver R13 — sem warm-up o nó demora 1 intervalo para a 1ª leitura; `millis()` para no sono; a constante descarta o intervalo da EEPROM |
-| 18 | Nó na M360-LP com `.cpp` próprio, ou `lpNode.cpp`/`drivers/` editados para um nó só | Caminho A do Passo 0: o nó é só `config/<nó>/nodeConfig.h` + env; o comum muda para todos ou não muda |
+| 18 | Nó na M360-LP com `.cpp` próprio, ou `lpNode.cpp`/`drivers/` editados para um nó só | Caminho A do Passo 0: o nó é só `cars/<UF>-<CAR>/no<NN>/nodeConfig.h` + env; o comum muda para todos ou não muda |
 | 19 | `nodeConfig.h` sem `#ifdef LP_NODE_ITEMS_SCOPE` em volta de `NODE_ITEMS[]`, ou com `LP_HAS_*` ausente em vez de `0` | Os drivers incluem o `nodeConfig.h` antes de `M360.h`; `#if` de macro ausente vale 0, mas explícito é o contrato |
 | 20 | Na LP, `pin` com número de pino físico (A0, 5…) ou `node.setupPins()` | `pin` carrega `LP_SRC_*`; pino real ali faz `pinMode` em linha de campo ou de rádio |
 
@@ -850,7 +861,7 @@ src/DRY/horta/nos/<nomeNó>/sensorDrivers.h
 src/DRY/horta/nos/<nomeNó>/sensorDrivers.cpp
 src/DRY/horta/nos/<nomeNó>/esquema_eletrico.md
 src/DRY/horta/nos/<nomeNó>/diagrama_blocos.svg
-src/DRY/horta/platformio.ini  (env adicionado)
+src/DRY/horta/cars/<UF>-<CAR>/platformio.ini  (env adicionado)
 src/DRY/horta/inventario.md   (nó e children acrescentados — R12)
 ```
 

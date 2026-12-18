@@ -1,8 +1,8 @@
 /*
- * nodeConfig.h — Nó 2 na M360-LP: Canteiro B, 6 sondas de solo, fonte fixa 5 V
+ * nodeConfig.h — Propriedade DF/0001 (estufa, nRF24), Nó 2 na M360-LP: Canteiro B, 6 sondas de solo, fonte fixa 5 V
  *
- * Incluído por lpNode.cpp e pelos drivers via -Isrc/DRY/horta/nos/lp/config/node02
- * (env lp_02). Contrato com o Node-RED: inventario.md §5 — child IDs e rótulos
+ * Incluído por lpNode.cpp e pelos drivers via -Isrc/DRY/horta/cars/DF-0001/no02
+ * (env lp02_0001). Contrato com o Node-RED: inventario.md §5 — child IDs e rótulos
  * são os mesmos do 02nodeSolo3dNano.cpp (Nano), só o hardware mudou.
  *
  * Porta J1 SOLO (ARQUITETURA_FAMILIA.md §7): ch0/ch1 estaca de 1 m (10/30 cm),

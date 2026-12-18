@@ -2,7 +2,8 @@
 
 Um único fonte (`lpNode.cpp` + `lpDrivers.cpp` + `drivers/`) serve todos os nós montados na
 **M360-LP** (Pro Mini 3,3 V / 8 MHz, `hardware/m360-lp/`). O que muda entre nós fica em
-`config/<nó>/nodeConfig.h`, escolhido pelo `-I` do env em `src/DRY/horta/platformio.ini`.
+`src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h` — uma cópia por propriedade —, escolhido
+pelo `-I` do env no `platformio.ini` da propriedade (`cars/<UF>-<CAR>/platformio.ini`).
 
 Por que assim, e não um `.cpp` por nó nem um binário genérico configurado em campo:
 ver a decisão em `hardware/ARQUITETURA_FAMILIA.md` §2 (decisão 8) e o workflow
@@ -19,11 +20,12 @@ ver a decisão em `hardware/ARQUITETURA_FAMILIA.md` §2 (decisão 8) e o workflo
 | `drivers/onewire.cpp` | DS18B20 em A1 (`LP_HAS_ONEWIRE`) |
 | `drivers/battery.cpp` | Bateria pelo A6 com correção por bandgap (`LP_POWER_BATTERY`) |
 | `lpNode.cpp` | Nó declarativo: hooks MySensors, `M360Node`, warm-up e corte de bateria |
-| `config/node01/nodeConfig.h` | Nó 1, Canteiro A — fonte fixa, 6 sondas |
-| `config/node02/nodeConfig.h` | Nó 2, Canteiro B — fonte fixa, 6 sondas |
+| `../../cars/DF-0001/no01/nodeConfig.h` | Estufa, Nó 1, Canteiro A — bateria + painel solar, 6 sondas |
+| `../../cars/DF-0001/no02/nodeConfig.h` | Estufa, Nó 2, Canteiro B — fonte fixa, 6 sondas |
+| `../../cars/DF-0002/no01/nodeConfig.h` | Rede LoRa, Nó 1 — cópia da do Nó 1 da estufa |
 
 Cada driver é um arquivo inteiro atrás de `#if LP_HAS_*`: sem a flag, o driver vira uma unidade
-vazia e a biblioteca dele, embora compilada pelo PlatformIO, não é linkada. Medido: `lp_01`
+vazia e a biblioteca dele, embora compilada pelo PlatformIO, não é linkada. Medido: `lp01_0001`
 (só solo) ocupa 20 502 B de Flash e 657 B de RAM, contra 20 556 / 662 do mesmo nó no Nano.
 
 ## Pinagem que o firmware assume (netlist de 2026-10-14)
@@ -66,14 +68,15 @@ no **Passo 0** escolher o **caminho A (placa M360-LP)**, elicitar só o que vari
 do Passo 8, itens 18 a 20. O workflow traz o modelo completo do `nodeConfig.h` e do env. Os
 passos abaixo são o resumo do que ele produz:
 
-1. Copiar `config/node01/` para `config/nodeXX/` e editar `nodeConfig.h`: nome, versão,
+1. Copiar `cars/DF-0001/no01/` para `cars/<UF>-<CAR>/no<NN>/` e editar `nodeConfig.h`: nome, versão,
    `LP_POWER_FIXED_5V` **ou** `LP_POWER_BATTERY`, flags `LP_HAS_*`, rótulos PROGMEM e
    `NODE_ITEMS[]` com `pin` = `LP_SRC_SOIL(ch)`, `LP_SRC_DHT_TEMP`, `LP_SRC_DHT_HUM` ou
    `LP_SRC_DS18B20`.
-2. Acrescentar `[env:lp_XX]` em `src/DRY/horta/platformio.ini` estendendo `lp_base`, com
-   `MY_NODE_ID` e `-Isrc/DRY/horta/nos/lp/config/nodeXX`.
+2. Acrescentar `[env:lp<NN>_<CAR>]` (`_lora` no fim em rede LoRa) em
+   `src/DRY/horta/cars/<UF>-<CAR>/platformio.ini` estendendo `lp_base`, com `MY_NODE_ID` e
+   `-Isrc/DRY/horta/cars/<UF>-<CAR>/no<NN>`.
 3. Atualizar `src/DRY/horta/inventario.md` (§1 e seção do nó) na mesma entrega.
-4. `pio run -e lp_XX`.
+4. `pio run -e lp<NN>_<CAR>`.
 
 I2C: a placa tem SDA/SCL com pull-ups para o VSW, mas nenhum sensor I2C foi escolhido ainda.
 Quando houver, o driver entra em `drivers/` atrás de `LP_HAS_I2C_<sensor>`, com `Wire.end()`

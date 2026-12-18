@@ -27,12 +27,18 @@ O sub-projeto **Horta** opera com **dois gateways independentes** (`UF/CAR`), ca
 > aparece no boot serial e na descrição do nó no Node-RED: conferir ali em que rede a placa
 > foi gravada.
 
+> **Uma pasta por CAR no firmware, desde 2026-12-18:** `src/DRY/horta/cars/<UF>-<CAR>/`
+> tem o `platformio.ini` com os envs da propriedade e a **cópia própria** do `nodeConfig.h`
+> de cada nó (`no<NN>/`: children, rótulos, failsafe). Mudar a cópia de um CAR não afeta os
+> outros. Nome do env: `<placa><nó>_<CAR>[_variante]` (`act99_0001`, `nano99_0001_rep`,
+> `act99_0002_lora`). Hoje as cópias de `DF-0001` e `DF-0002` são iguais para os Nós 1 e 99.
+
 ### 1.1 Gateways e topologia por rede
 
 | Gateway (`UF/CAR`) | Prefixo MQTT | Rádio | Env do Gateway (Nó 0) | Nós na rede | Finalidade |
 |---|---|---|---|---|---|
-| **`DF/0001`** | `m360/DF/0001` | **nRF24L01+** (2,4 GHz, ch 76, 250 kbps) | `d1_mini_gateway` (protótipo) · `d1_mini_gw` (M360-GW) | **1, 2, 4, 99** | Rede da estufa em campo |
-| **`DF/0002`** | `m360/DF/0002` | **RFM95W / LoRa** (916,8 MHz, BW125/CR45/SF7) | `d1_mini_gateway_lora` (protótipo) · `d1_mini_gw_lora` (M360-GW) | **1, 99** | Segunda rede (LoRa — Nós **01** e **99**) |
+| **`DF/0001`** | `m360/DF/0001` | **nRF24L01+** (2,4 GHz, ch 76, 250 kbps) | `d1gw_0001` (protótipo) · `gw_0001` (M360-GW) | **1, 2, 4, 99** | Rede da estufa em campo |
+| **`DF/0002`** | `m360/DF/0002` | **RFM95W / LoRa** (916,8 MHz, BW125/CR45/SF7) | `d1gw_0002_lora` (protótipo) · `gw_0002_lora` (M360-GW) | **1, 99** | Segunda rede (LoRa — Nós **01** e **99**) |
 
 > **O CAR não vem do env:** fica na `M360DeviceConfig` (EEPROM) e é gravado pelo
 > portal web do gateway (`/save`). `M360_CAR_NUMBER` de `M360Credentials.h` (`0000`)
@@ -45,20 +51,20 @@ O sub-projeto **Horta** opera com **dois gateways independentes** (`UF/CAR`), ca
 
 | Gateway | Nó | Env PlatformIO | Placa | Perfil | Children | Consumido pelo Node-RED |
 |---|---:|---|---|---|---|---|
-| **`0001`** | **0** | `d1_mini_gateway` (protótipo) · `d1_mini_gw` (M360-GW) | ESP8266 D1 Mini · D1 Mini no carrier M360-GW | — | — | Gateway MQTT `m360/DF/0001` (não tem children) |
-| **`0001`** | **1** | `lp_01` (M360-LP) · `nano_01nodeSolo3d` · `ProMini_01nodeSolo3d` (legado) | Pro Mini 3,3 V/8 MHz · Nano 5V · Pro Mini 16MHz | `LOW_POWER` na M360-LP (bateria) · `ALWAYS_ON` nos legados | 1–6 | Sim — Filtro Umidade Solo Canteiro A |
-| **`0001`** | **2** | `lp_02` (M360-LP) · `nano_02nodeSolo3d` (legado) | Pro Mini 3,3 V/8 MHz · Nano 5V | `ALWAYS_ON` | 1–6 | Sim — Filtro Canteiro B + Motor de Regras |
-| **`0001`** | **4** | `ProMini_04noodeSolarMini` | Pro Mini 16MHz | `LOW_POWER` | 1, 11, 12 | Sim — Filtro Clima SolarMini; **fonte de clima** do Motor de Regras, do Radar M360 e do `/status` do Telegram (11, 12) |
-| **`0001`** | **99** | `act_99` (M360-ACT) · `act_99_rep` · `nano_99reles` · `nano_99reles_rep` (legado) | Pro Mini 3,3 V/8 MHz · Nano 5V | `ALWAYS_ON` (`REPEATER` nos `_rep`) | ACT: 21, 31–39 · Nano: 11, 12, 21, 31–39 | Sim — comandos e vazão; clima (11, 12) só com o Nano e só para o gráfico "Clima (Nó 99)" — a fonte de clima é o Nó 4 |
-| **`0002`** | **0** | `d1_mini_gateway_lora` (protótipo) · `d1_mini_gw_lora` (M360-GW) | ESP8266 D1 Mini · D1 Mini no carrier M360-GW | — | — | Gateway MQTT `m360/DF/0002` (não tem children) |
-| **`0002`** | **1** | `lp_01_lora` (M360-LP) | Pro Mini 16 MHz com clock ÷ 2 (`LP_CLOCK_DIV2`), roda a 8 MHz | `LOW_POWER` (bateria + painel solar, intervalo 30 min) | 1–6 | Sim — Filtro Umidade Solo Canteiro A |
-| **`0002`** | **99** | `act_99_lora` (M360-ACT com mezanino RFM95W, COM15) | Pro Mini 16 MHz (`pro16MHzatmega328`), 5 V na entrada | `ALWAYS_ON` | 21, 31–39 | Sim — comandos (31–39) e vazão (21) |
+| **`0001`** | **0** | `d1gw_0001` (protótipo) · `gw_0001` (M360-GW) | ESP8266 D1 Mini · D1 Mini no carrier M360-GW | — | — | Gateway MQTT `m360/DF/0001` (não tem children) |
+| **`0001`** | **1** | `lp01_0001` (M360-LP) · `nano01_0001` · `promini01_0001` (legado) | Pro Mini 3,3 V/8 MHz · Nano 5V · Pro Mini 16MHz | `LOW_POWER` na M360-LP (bateria) · `ALWAYS_ON` nos legados | 1–6 | Sim — Filtro Umidade Solo Canteiro A |
+| **`0001`** | **2** | `lp02_0001` (M360-LP) · `nano02_0001` (legado) | Pro Mini 3,3 V/8 MHz · Nano 5V | `ALWAYS_ON` | 1–6 | Sim — Filtro Canteiro B + Motor de Regras |
+| **`0001`** | **4** | `promini04_0001` | Pro Mini 16MHz | `LOW_POWER` | 1, 11, 12 | Sim — Filtro Clima SolarMini; **fonte de clima** do Motor de Regras, do Radar M360 e do `/status` do Telegram (11, 12) |
+| **`0001`** | **99** | `act99_0001` (M360-ACT) · `act99_0001_rep` · `nano99_0001` · `nano99_0001_rep` (legado) | Pro Mini 3,3 V/8 MHz · Nano 5V | `ALWAYS_ON` (`REPEATER` nos `_rep`) | ACT: 21, 31–39 · Nano: 11, 12, 21, 31–39 | Sim — comandos e vazão; clima (11, 12) só com o Nano e só para o gráfico "Clima (Nó 99)" — a fonte de clima é o Nó 4 |
+| **`0002`** | **0** | `d1gw_0002_lora` (protótipo) · `gw_0002_lora` (M360-GW) | ESP8266 D1 Mini · D1 Mini no carrier M360-GW | — | — | Gateway MQTT `m360/DF/0002` (não tem children) |
+| **`0002`** | **1** | `lp01_0002_lora` (M360-LP) | Pro Mini 16 MHz com clock ÷ 2 (`LP_CLOCK_DIV2`), roda a 8 MHz | `LOW_POWER` (bateria + painel solar, intervalo 30 min) | 1–6 | Sim — Filtro Umidade Solo Canteiro A |
+| **`0002`** | **99** | `act99_0002_lora` (M360-ACT com mezanino RFM95W, COM15) | Pro Mini 16 MHz (`pro16MHzatmega328`), 5 V na entrada | `ALWAYS_ON` | 21, 31–39 | Sim — comandos (31–39) e vazão (21) |
 
 **Total por gateway:**
 - **Gateway `0001`:** 27 children declarados (6 + 6 + 3 + 12) com o Nó 99 no Nano, ou 25 na M360-ACT (sem os children 11 e 12); mais os 3 reservados (253, 254, 255) por nó.
 - **Gateway `0002`:** 16 children declarados (6 no Nó 1 + 10 no Nó 99 na M360-ACT: child 21 e 31–39); mais os 3 reservados (253, 254, 255) por nó.
 
-*Nota de Hardware:* Os children, rótulos (`label`), tipos `S_*`/`V_*` e payloads dos Nós **1** (§4) e **99** (§7) são idênticos nos gateways `0001` e `0002`. Todos os módulos nRF24L01+ possuem capacitor de desacoplamento instalado (premissa de hardware confirmada). O rádio é escolhido por rede: a rede **`0001`** (estufa) usa **nRF24L01+** (`[common] radio_flags` e `[proto_rf24]`), o Kit Hélio usa `[kit_helio]` (Apêndice A), e a rede **`0002`** usa **RFM95W / LoRa 916,8 MHz** (`${lora_net.flags}`: `d1_mini_gateway_lora`, `d1_mini_gw_lora`, `lp_01_lora` e `act_99_lora`).
+*Nota de Hardware:* Os children, rótulos (`label`), tipos `S_*`/`V_*` e payloads dos Nós **1** (§4) e **99** (§7) são idênticos nos gateways `0001` e `0002`. Todos os módulos nRF24L01+ possuem capacitor de desacoplamento instalado (premissa de hardware confirmada). O rádio é escolhido por rede: a rede **`0001`** (estufa) usa **nRF24L01+** (`[common] radio_flags` e `[proto_rf24]`), o Kit Hélio usa `[kit_helio]` (Apêndice A), e a rede **`0002`** usa **RFM95W / LoRa 916,8 MHz** (`${lora_net.flags}`: `d1gw_0002_lora`, `gw_0002_lora`, `lp01_0002_lora` e `act99_0002_lora`).
 
 ---
 
@@ -129,7 +135,7 @@ Definidas em [`lib/M360-DRY/src/M360Constants.h`](../../../lib/M360-DRY/src/M360
 
 ## 4. Nó 1 — `01nodeSolo3dNano` (Canteiro A)
 
-**Env:** `lp_01` (placa M360-LP, `nos/lp/config/node01/nodeConfig.h`) · `lp_01_lora` (M360-LP com Pro Mini de 16 MHz e clock dividido por 2, rede LoRa `0002`; chamava-se `lp_01_div2` até 2026-12-17 — gravado em 2026-11-26) · `nano_01nodeSolo3d` (Nano 5V) · `ProMini_01nodeSolo3d` (Pro Mini 16MHz) — legados
+**Env:** `lp01_0001` (placa M360-LP, `cars/DF-0001/no01/nodeConfig.h`) · `lp01_0002_lora` (M360-LP com Pro Mini de 16 MHz e clock dividido por 2, rede LoRa `0002`, `cars/DF-0002/no01/nodeConfig.h`; chamava-se `lp_01_lora` até 2026-12-18 e `lp_01_div2` até 2026-12-17 — gravado em 2026-11-26) · `nano01_0001` (Nano 5V) · `promini01_0001` (Pro Mini 16MHz) — legados
 **Perfil:** na M360-LP, `M360_LOW_POWER` desde 2026-11-26 — bateria 3,7 V + painel solar (TP4056+DW01 em J_VIN), `smartSleep()` entre leituras, bateria no child 255 pelo A6, sem rádio abaixo de 3,0 V; 10 ciclos de 30 s após o boot e depois o intervalo da EEPROM (child 254) — **30 min** no `lp_01_div2` (`M360_DEFAULT_INTERVAL=30`; gravado também na EEPROM da placa em campo). Nos legados (Nano/Pro Mini 16MHz), `M360_ALWAYS_ON` — fonte fixa 5 V. O trilho dos sensores (VSW na LP, D3 no Nano) só liga durante a varredura
 **Hardware:** M360-LP: 6 sondas resistivas pela porta J1 via 74HC4051 (ch0–ch5 em A0). Nano: 6 eletrodos direto em A0–A5
 
@@ -151,7 +157,7 @@ Coluna **Pino**: na M360-LP o `pin` do item é o código `LP_SRC_SOIL(ch)` (100+
 
 ## 5. Nó 2 — `02nodeSolo3dNano` (Canteiro B)
 
-**Env:** `lp_02` (placa M360-LP, `nos/lp/config/node02/nodeConfig.h`) · `nano_02nodeSolo3d` (Nano 5V, legado)
+**Env:** `lp02_0001` (placa M360-LP, `cars/DF-0001/no02/nodeConfig.h`) · `nano02_0001` (Nano 5V, legado)
 **Perfil:** `M360_ALWAYS_ON` — fonte fixa 5 V
 **Hardware:** idêntico ao nó 1, instalado no canteiro B. Alimenta o **Motor de Regras Canteiro B**.
 
@@ -168,7 +174,7 @@ Coluna **Pino**: na M360-LP o `pin` do item é o código `LP_SRC_SOIL(ch)` (100+
 
 ## 6. Nó 4 — `04noodeSolarMini` (clima + solo, alimentação solar)
 
-**Env:** `ProMini_04noodeSolarMini` (Pro Mini 5V/16MHz)
+**Env:** `promini04_0001` (Pro Mini 5V/16MHz)
 **Perfil:** `M360_LOW_POWER`
 **Hardware:** DHT11 (ar) + DS18B20 (solo), 18650 direto no VCC carregada por painel solar (TP4056)
 
@@ -205,8 +211,8 @@ por porta. O `reportIntervalMin = 1` declarado não tem efeito (campo não lido 
 
 ## 7. Nó 99 — `99nodeReles` (atuação central da estufa)
 
-**Env:** `act_99` · `act_99_rep` (placa **M360-ACT**, Pro Mini 3,3 V / 8 MHz, `-D NODE99_BOARD_ACT`) · `act_99_lora` (mesma placa na rede LoRa `0002`, mezanino RFM95W, `${lora_net.flags}`) · `nano_99reles` · `nano_99reles_rep` (Nano 5 V, legado). Os `_rep` são o mesmo hardware com `MY_REPEATER_FEATURE`. É um fonte só: a flag muda a pinagem e remove o DHT.
-**Itens:** `NODE_ITEMS[]`, rótulos e tempos do failsafe ficam no perfil `nos/99nodeReles/config/hidroponia/nodeConfig.h` (todos os envs acima, via `-I`), desde 2026-12-18 — o `.cpp` é o mesmo para qualquer perfil. As tabelas abaixo descrevem esse perfil.
+**Env:** `act99_0001` · `act99_0001_rep` (placa **M360-ACT**, Pro Mini 3,3 V / 8 MHz, `-D NODE99_BOARD_ACT`) · `act99_0002_lora` (mesma placa na rede LoRa `0002`, mezanino RFM95W, `${lora_net.flags}`) · `nano99_0001` · `nano99_0001_rep` (Nano 5 V, legado). Os `_rep` são o mesmo hardware com `MY_REPEATER_FEATURE`. É um fonte só: a flag muda a pinagem e remove o DHT.
+**Itens:** `NODE_ITEMS[]`, rótulos e tempos do failsafe ficam na cópia de cada propriedade (via `-I`), desde 2026-12-18: `cars/DF-0001/no99/nodeConfig.h` (`act99_0001*`, `nano99_0001*`) e `cars/DF-0002/no99/nodeConfig.h` (`act99_0002_lora`). O `.cpp` é o mesmo para todas. As duas cópias têm hoje o perfil **hidroponia**, descrito nas tabelas abaixo.
 **Perfil:** `M360_ALWAYS_ON` — fonte fixa, timer por `millis()`, nunca dorme; `M360_REPEATER` nos envs `_rep`
 **Repareamento (só M360-ACT):** ímã no reed (A4) por 3 s → nova busca do gateway, reapresentação dos children e reenvio da vazão (21) e da bateria, sem reboot; o estado dos relés 31–39 **não** é reenviado; publica `REJOIN` / `REJOIN:OK` no child 253 (debug). Nenhum child novo.
 **Hardware:** MUX CD74HC4067 + 9 relés + sensor de vazão YF-S201; **DHT11 só no Nano** — a M360-ACT não tem o sensor (decisão de 2026-10-14)
@@ -219,7 +225,7 @@ por porta. O `reportIntervalMin = 1` declarado não tem efeito (campo não lido 
 | **12** | `CHILD_ID_DHT_HUM` | `Umidade do Ar` | `M360_SENSOR` | `S_HUM` | `V_HUM` (1) | float, 1 casa | D2 — **só Nano** | 0 | false | 0 |
 | **21** | `CHILD_ID_FLOW` | `Vazao.Irrig` | `M360_SENSOR` | `S_WATER` | `V_FLOW` (34) | float, 1 casa | D3 (INT1) — Nano `INPUT_PULLUP`, ACT `INPUT` | 0 | false | 0 |
 
-**Na M360-ACT (`act_99`) os children 11 e 12 não existem:** `NODE_ITEMS[]` é
+**Na M360-ACT (`act99_0001`) os children 11 e 12 não existem:** `NODE_ITEMS[]` é
 compilado sem eles atrás de `#ifndef NODE99_BOARD_ACT`, e a placa não tem DHT.
 O nó apresenta 10 children (21 e 31–39). Na ACT o D3 fica em `INPUT` puro
 porque a placa condiciona o sinal (R3 10 kΩ em série, R4 100 kΩ para GND,
@@ -280,7 +286,7 @@ leitura normal (`command=1`, `type=2`, `ack=0`) e reconcilia o estado.
 
 Mecanismo em `99nodeReles.cpp` (`armFailsafe()`, `checkActuatorFailsafe()`),
 avaliado a cada volta do `loop()`; a tabela de prazos (`maxOnSecondsFor()`) é do
-perfil, em `config/hidroponia/nodeConfig.h`.
+perfil, em `cars/DF-0001/no99/nodeConfig.h`.
 
 **Por que existe:** nenhuma camada acima do nó garante o comando OFF. O
 desligamento da irrigação é agendado por `setTimeout()` dentro de um function
@@ -321,7 +327,7 @@ Sincronizador ACK, não erro de log.
 | 99 / 33 | `Despachante & Feedback Imediato Solenóides` (aba *Fluxo 2 - Solenóides*) | Liga/desliga Solenóide C |
 | 99 / 38 | `Despachante & Feedback Imediato Bombas` (aba *Fluxo 2 - Bombas*) | Liga/desliga Bomba NFT |
 | 99 / 39 | `Despachante & Feedback Imediato Bombas` | Liga/desliga Bomba Oxi |
-| 99 / 11, 12 | `Filtro Temp/Hum Ar` → gráfico "Clima (Nó 99)" | Só exibição, e só com o Nó 99 no Nano (`nano_99reles`); a M360-ACT não publica esses children. **Não alimentam mais nenhuma lógica** (2026-10-17) |
+| 99 / 11, 12 | `Filtro Temp/Hum Ar` → gráfico "Clima (Nó 99)" | Só exibição, e só com o Nó 99 no Nano (`nano99_0001`); a M360-ACT não publica esses children. **Não alimentam mais nenhuma lógica** (2026-10-17) |
 | 99 / 21 | `Filtro Vazão e Volume` (casa por `type=34`) | Vazão e acúmulo de volume |
 | 4 / 1, 11, 12 | `Filtro Clima SolarMini` | Gráficos de clima |
 | 4 / 11, 12 | `Coletor Telemetria Canteiro B & Clima` (grava `clima_dht11`), `Radar M360: Contexto 24h` (tópicos `/out/4/11/`, `/out/4/12/`), `Tratar Comandos e Convites Telegram` (`/status`) | **Fonte de clima** desde 2026-10-17: Motor de Regras do Canteiro B, relatório diário e `/status`. O Nó 4 é `LOW_POWER`, então o valor muda a cada intervalo do nó (30 min de fábrica) |

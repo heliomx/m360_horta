@@ -101,7 +101,7 @@ Só depende da biblioteca padrão do Python 3.
 
 - **Irrigação** (`tab_irrigacao_m360`): abre solenoides de verdade. Só subir
   com o Nó 99 e o gateway já gravados com o failsafe de atuação
-  (Nó 99: `nano_99reles` ou `act_99`/`act_99_rep`; gateway: `d1_mini_gateway` ou `d1_mini_gw`).
+  (Nó 99: `nano99_0001` ou `act99_0001`/`act99_0001_rep`; gateway: `d1gw_0001` ou `gw_0001`).
   Todos esses envs compilam com o failsafe.
 - Um redeploy mata os `setTimeout` de desligamento dentro dos function nodes
   dos canteiros. Quem cobre isso é o failsafe do firmware e o reconciliador

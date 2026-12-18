@@ -1,8 +1,9 @@
 /*
- * nodeConfig.h — Nó 99, perfil HIDROPONIA (estufa: gotejamento + NFT + peristálticas)
+ * nodeConfig.h — Propriedade DF/0001 (estufa, nRF24), Nó 99: perfil HIDROPONIA
+ *                (gotejamento + NFT + peristálticas)
  *
- * Incluído só por 99nodeReles.cpp, via -Isrc/DRY/horta/nos/99nodeReles/config/hidroponia
- * (envs nano_99reles*, act_99*). O firmware do nó é um só; o que muda entre
+ * Incluído só por 99nodeReles.cpp, via -Isrc/DRY/horta/cars/DF-0001/no99
+ * (envs nano99_0001*, act99_0001*). O firmware do nó é um só; o que muda entre
  * propriedades é este arquivo: quais children existem, com que rótulo e com
  * que tempo máximo ligado (failsafe).
  *

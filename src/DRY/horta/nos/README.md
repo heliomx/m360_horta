@@ -9,11 +9,11 @@ Node-RED é o [`inventario.md`](../inventario.md).
 
 | Pasta | Nó | Hardware | Envs |
 |---|---:|---|---|
-| `lp/` | 1, 2 | Placa **M360-LP** (Pro Mini 3,3 V / 8 MHz): firmware comum + `config/<nó>/nodeConfig.h` | `lp_01`, `lp_02` |
-| `01nodeSolo3dNano/` | 1 | Nano 5 V, 6 eletrodos em A0–A5 (legado, em campo) | `nano_01nodeSolo3d`, `ProMini_01nodeSolo3d` |
-| `02nodeSolo3dNano/` | 2 | Idem, Canteiro B | `nano_02nodeSolo3d` |
-| `04noodeSolarMini/` | 4 | Pro Mini 16 MHz, DHT11 + DS18B20, solar | `ProMini_04noodeSolarMini` |
-| `99nodeReles/` | 99 | Nano 5 V (com DHT11) **ou** placa **M360-ACT** (sem DHT11, flag `NODE99_BOARD_ACT`) | `nano_99reles`, `nano_99reles_rep`, `act_99`, `act_99_rep` |
+| `lp/` | 1, 2 | Placa **M360-LP** (Pro Mini 3,3 V / 8 MHz): firmware comum; config por nó em `../cars/<UF>-<CAR>/no<NN>/` | `lp01_0001`, `lp02_0001`, `lp01_0002_lora` |
+| `01nodeSolo3dNano/` | 1 | Nano 5 V, 6 eletrodos em A0–A5 (legado, em campo) | `nano01_0001`, `promini01_0001` |
+| `02nodeSolo3dNano/` | 2 | Idem, Canteiro B | `nano02_0001` |
+| `04noodeSolarMini/` | 4 | Pro Mini 16 MHz, DHT11 + DS18B20, solar | `promini04_0001` |
+| `99nodeReles/` | 99 | Nano 5 V (com DHT11) **ou** placa **M360-ACT** (sem DHT11, flag `NODE99_BOARD_ACT`) | `nano99_0001`, `nano99_0001_rep`, `act99_0001`, `act99_0001_rep`, `act99_0002_lora` |
 | `01nodeSolo3dMini/` | — | Só documentação, defasada (projeto de 18 canais que não existe) | — |
 
 Os nós 5, 13 e 80 foram removidos (inventário, Apêndice B).
@@ -27,7 +27,7 @@ Passo 0 decide o caminho:
 
 | Caminho | Quando | O que se cria |
 |---|---|---|
-| **A — placa M360-LP** | Nó sensor da família: solo pelo 74HC4051, DS18B20, DHT, fonte 5 V ou bateria/solar | `lp/config/<nó>/nodeConfig.h` + `[env:lp_XX]` em `../platformio.ini`. Nenhum `.cpp` |
+| **A — placa M360-LP** | Nó sensor da família: solo pelo 74HC4051, DS18B20, DHT, fonte 5 V ou bateria/solar | `../cars/<UF>-<CAR>/no<NN>/nodeConfig.h` + `[env:lp<NN>_<CAR>]` em `../cars/<UF>-<CAR>/platformio.ini`. Nenhum `.cpp` |
 | **B — hardware próprio** | Qualquer outro caso | Pasta `<nomeNó>/` com `.cpp` declarativo, `sensorDrivers.h/.cpp`, `esquema_eletrico.md` e `diagrama_blocos.svg` |
 
 Regras que não se negociam, nos dois caminhos: macros `MY_*` só no `platformio.ini`; ordem de

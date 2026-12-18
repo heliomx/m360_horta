@@ -6,7 +6,7 @@ Entregar firmwares estáveis e verificados para os nós sensores/atuadores e gat
 
 ## Padrões Obrigatórios de Nós (`lib/M360-DRY`)
 
-- **Placa M360-LP primeiro:** ao criar nó sensor, verificar se cabe apenas como `src/DRY/horta/nos/lp/config/<nó>/nodeConfig.h` + env no `platformio.ini`, evitando duplicar `.cpp`.
+- **Placa M360-LP primeiro:** ao criar nó sensor, verificar se cabe apenas como `src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h` + env no `platformio.ini` da propriedade, evitando duplicar `.cpp`.
 - **Estrutura DRY:** `NODE_ITEMS[]` em `static const`, rótulos em `PROGMEM` com `M360_LABEL()`, **sem `messages[]`**, `node.begin(F(nome), F(versão))`, exatamente um perfil de energia (`M360_LOW_POWER`, `M360_ALWAYS_ON`, `M360_PASSIVE`, `M360_REPEATER` ou `LP_POWER_*`).
 - **IDs reservados:** `253` Debug remoto (`V_TEXT`), `254` Intervalo (`V_VAR1`), `255` Bateria (`V_VOLTAGE`).
 - **EEPROM nós:** endereços `512–515` apenas via `M360::saveInterval()` (nunca `EEPROM.put()` direto; `0–511` pertence ao MySensors).
