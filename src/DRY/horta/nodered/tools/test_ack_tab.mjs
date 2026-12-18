@@ -157,4 +157,26 @@ teste('Timeout de no: [ON] usa 10x o intervalo; [LP] usa o intervalo', () => {
     assert.equal(n['0001:4'].timeoutSec, 2700);
 });
 
+teste('Perfil do No 99: pelos childs apresentados, recalculado so na telemetria', () => {
+    const env = ambiente();
+    const boot = (childs) => {
+        rodar(env, ID.mapeia, eco({ sensorId: 255, command: 0, type: 17, payload: '2.6' }));
+        const durante = childs.map((c) => {
+            rodar(env, ID.mapeia, eco({ sensorId: c, command: 0, type: 3, payload: 'x' }));
+            return env.global.get('mys_nodes')['0001:99'].perfil;
+        });
+        rodar(env, ID.mapeia, eco({ sensorId: 21, type: 34, payload: '0' }));
+        return [durante, env.global.get('mys_nodes')['0001:99'].perfil];
+    };
+    // Hidroponia apresenta o 38 antes do 39: no meio da rajada nao pode virar solo-gotejamento.
+    assert.deepEqual(boot([31, 32, 33, 34, 35, 36, 37, 38, 39, 21]), [Array(10).fill(undefined), 'hidroponia']);
+    // Reflash para solo-gotejamento: mantem o anterior ate a primeira telemetria.
+    assert.deepEqual(boot([31, 32, 33, 38, 21]), [Array(5).fill('hidroponia'), 'solo-gotejamento']);
+    // DF/0003: 4 setores, o 34 e solenoide (canal 3 do MUX), sem bomba e sem o 39.
+    assert.deepEqual(boot([31, 32, 33, 34, 21])[1], 'solo-gotejamento');
+    assert.deepEqual(boot([21])[1], 'desconhecido');
+    rodar(env, ID.mapeia, eco({ nodeId: 2, sensorId: 1, type: 37, payload: '500' }));
+    assert.equal(env.global.get('mys_nodes')['0001:2'].perfil, undefined);
+});
+
 executar(testes);

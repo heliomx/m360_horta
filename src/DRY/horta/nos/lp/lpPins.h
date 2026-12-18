@@ -4,7 +4,7 @@
  * Fonte: hardware/m360-lp/M360-LP.kicad_sch (netlist conferida em 2026-10-14)
  * e hardware/ARQUITETURA_FAMILIA.md §4.3. Nada aqui varia entre nós: o que
  * varia (sensores presentes, rótulos, child IDs, alimentação) fica em
- * config/<nó>/nodeConfig.h.
+ * src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h.
  *
  * Pinos do rádio (DIO0=D2, DIO1=D9, NSS=D10, RESET=D8; nRF24 legado CE=D2,
  * CSN=D10) são do MySensors e entram pelo platformio.ini ([lp_base]) — R1.

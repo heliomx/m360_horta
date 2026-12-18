@@ -10,7 +10,8 @@ Sistema IoT de monitoramento agrícola M360 Horta.
 - **Kit Hélio** — gateway em `src/DRY/kit-helio/gateway/`, nós em `src/DRY/kit-helio/nos/`
 
 O `platformio.ini` da raiz define `src_dir = .`, portanto todo `build_src_filter`
-parte de `src/DRY/...`. Os envs vivem nos `platformio.ini` de cada sub-projeto.
+parte de `src/DRY/...`. Os envs da Horta vivem no `platformio.ini` de cada propriedade
+(`src/DRY/horta/cars/<UF>-<CAR>/`); os do Kit Hélio, no `platformio.ini` do sub-projeto.
 
 ---
 
@@ -38,7 +39,11 @@ pio run
 
 ### Ambientes disponíveis
 
-Definidos em `src/DRY/horta/platformio.ini` e `src/DRY/kit-helio/platformio.ini`.
+Desde 2026-12-18, **uma pasta por propriedade (CAR)**: os envs da Horta ficam em
+`src/DRY/horta/cars/<UF>-<CAR>/platformio.ini` (hoje `DF-0001`, a estufa; `DF-0002`, LoRa; e `DF-0003`, "Horta Daí", LoRa em 918,4 MHz),
+junto com a cópia própria dos `nodeConfig.h` de cada nó (`no<NN>/`). `src/DRY/horta/platformio.ini`
+guarda só o compartilhado (rádios, `[common]`, bases de placa). Kit Hélio: `src/DRY/kit-helio/platformio.ini`.
+Nome do env: `<placa><nó>_<CAR>[_variante]`, com `_lora` no fim em rede LoRa.
 
 **Rádio por CAR:** cada CAR (propriedade) tem um rádio só, para o gateway e todos os nós.
 Ao implantar um CAR novo, **perguntar ao usuário se será nRF24 ou LoRa** antes de criar
@@ -48,23 +53,27 @@ versão apresentada pelo firmware leva o rádio (`2.0.0-nrf24` / `2.0.0-lora`).
 
 | `env`                       | Hardware                    | Porta | Nó |
 |-----------------------------|-----------------------------|-------|----|
-| `d1_mini_gateway`           | ESP8266 D1 Mini             | COM5  | 0 (Gateway Horta) |
-| `d1_mini_gw`                | ESP8266 D1 Mini na M360-GW  | COM5  | 0 (Gateway Horta, placa nova) |
-| `d1_mini_gateway_lora`      | ESP8266 D1 Mini + RFM95W    | COM5  | 0 (Gateway LoRa `0002`, protótipo; fora de `default_envs`) |
-| `d1_mini_gw_lora`           | ESP8266 D1 Mini na M360-GW + RFM95W | COM5 | 0 (Gateway LoRa, placa nova; fora de `default_envs`) |
-| `lp_01`                     | M360-LP (Pro Mini 3,3 V)    | —     | 1  |
-| `lp_02`                     | M360-LP (Pro Mini 3,3 V)    | —     | 2  |
-| `lp_01_lora`                | M360-LP (Pro Mini 16 MHz ÷ 2) + RFM95W | — | 1 (rede LoRa `0002`; fora de `default_envs`) |
-| `nano_01nodeSolo3d`         | Arduino Nano (5V)           | —     | 1  |
-| `ProMini_01nodeSolo3d`      | Arduino Pro Mini (5V/16MHz) | —     | 1  |
-| `nano_02nodeSolo3d`         | Arduino Nano (5V)           | —     | 2  |
-| `ProMini_04noodeSolarMini`  | Arduino Pro Mini (5V/16MHz) | —     | 4  |
-| `nano_99reles`              | Arduino Nano (5V)           | —     | 99 |
-| `nano_99reles_rep`          | Arduino Nano (5V)           | —     | 99 (repeater) |
-| `nano_99reles_diag`         | Arduino Nano (5V)           | COM10 | 99 (diagnóstico, `NODE99_HEALTH_LOG`) |
-| `act_99`                    | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (sem DHT) |
-| `act_99_rep`                | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (repeater, sem DHT) |
-| `act_99_lora`               | M360-ACT (Pro Mini 16 MHz) + RFM95W | COM15 | 99 (rede LoRa `0002`, sem DHT; fora de `default_envs`) |
+| `d1gw_0001`           | ESP8266 D1 Mini             | COM5  | 0 (Gateway Horta) |
+| `gw_0001`                | ESP8266 D1 Mini na M360-GW  | COM5  | 0 (Gateway Horta, placa nova) |
+| `d1gw_0002_lora`      | ESP8266 D1 Mini + RFM95W    | COM5  | 0 (Gateway LoRa `0002`, protótipo; fora de `default_envs`) |
+| `gw_0002_lora`           | ESP8266 D1 Mini na M360-GW + RFM95W | COM5 | 0 (Gateway LoRa, placa nova; fora de `default_envs`) |
+| `lp01_0001`                     | M360-LP (Pro Mini 3,3 V)    | —     | 1  |
+| `lp02_0001`                     | M360-LP (Pro Mini 3,3 V)    | —     | 2  |
+| `lp01_0002_lora`                | M360-LP (Pro Mini 16 MHz ÷ 2) + RFM95W | — | 1 (rede LoRa `0002`; fora de `default_envs`) |
+| `nano01_0001`         | Arduino Nano (5V)           | —     | 1  |
+| `promini01_0001`      | Arduino Pro Mini (5V/16MHz) | —     | 1  |
+| `nano02_0001`         | Arduino Nano (5V)           | —     | 2  |
+| `promini04_0001`  | Arduino Pro Mini (5V/16MHz) | —     | 4  |
+| `nano99_0001`              | Arduino Nano (5V)           | —     | 99 |
+| `nano99_0001_rep`          | Arduino Nano (5V)           | —     | 99 (repeater) |
+| `nano99_0001_diag`         | Arduino Nano (5V)           | COM10 | 99 (diagnóstico, `NODE99_HEALTH_LOG`) |
+| `act99_0001`                    | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (sem DHT) |
+| `act99_0001_rep`                | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (repeater, sem DHT) |
+| `act99_0002_lora`               | M360-ACT (Pro Mini 16 MHz) + RFM95W | COM15 | 99 (rede LoRa `0002`, sem DHT; fora de `default_envs`) |
+| `gw_0003_lora`                  | ESP8266 D1 Mini na M360-GW + RFM95W | COM5 | 0 (Gateway LoRa `0003` "Horta Daí", 918,4 MHz; fora de `default_envs`) |
+| `lp01_0003_lora`                | M360-LP (Pro Mini 3,3 V) + RFM95W | — | 1 (rede `0003`: 7 sondas, DHT11, DS18B20; fora de `default_envs`) |
+| `act99_0003_lora`               | M360-ACT (Pro Mini 3,3 V) + RFM95W | — | 99 (rede `0003`: solo-gotejamento, 4 setores sem bomba; fora de `default_envs`) |
+| `act99_modelo_solo`             | M360-ACT (Pro Mini 3,3 V)   | —     | 99 (modelo solo-gotejamento em `cars/_modelos/`; só compila, não gravar) |
 | `d1_mini_kit_helio_gateway` | ESP8266 D1 Mini             | COM5  | 0 (Gateway Kit Hélio) |
 | `pro16MHz_miniDHT`          | Arduino Pro Mini (5V/16MHz) | —     | 11 |
 | `check_m360_dry`            | — (análise estática)        | —     | —  |
@@ -153,6 +162,13 @@ em silêncio pelos nós, sem erro de compilação nem de log.
 `NODE_ITEMS[]` / `nodeItems[]` aparece no inventário com o mesmo `label`,
 `S_*`, `V_*` e demais atributos. Divergir aqui é o mesmo que quebrar o contrato
 com o Node-RED.
+
+Ferramenta: `python src/DRY/horta/tools/inventario_car.py` regenera
+`cars/<UF>-<CAR>/inventario-gerado.md` a partir dos `firmware.elf` (o que foi de fato
+compilado, `#ifdef` resolvidos), e `--check` falha se algum estiver defasado ou se um
+rótulo do binário não constar do `inventario.md`. Rodar os dois antes de commitar mudança
+em nó, `nodeConfig.h` ou env. O `--check` não compara `S_*`/`V_*`/pino com o `inventario.md`
+escrito à mão: essa conferência continua sendo de quem edita.
 
 > Alterar um `childId` sem atualizar o `flows.json` faz o nó **ignorar o comando
 > silenciosamente** — `M360Node::handleMessage()` casa `childId` exato e não
@@ -243,7 +259,7 @@ void receive(const MyMessage& msg) { node.handleMessage(msg); }
 | `M360_REPEATER` | Igual ao `ALWAYS_ON` + `MY_REPEATER_FEATURE` no env | Nó 99 nos envs `_rep` |
 
 > Na placa M360-LP não há `.cpp` por nó: firmware comum em `src/DRY/horta/nos/lp/` e um
-> `config/<nó>/nodeConfig.h` por nó (workflow `m360-node-factory`, Passo 0, caminho A).
+> `cars/<UF>-<CAR>/no<NN>/nodeConfig.h` por nó (workflow `m360-node-factory`, Passo 0, caminho A).
 
 ---
 
@@ -268,7 +284,7 @@ void receive(const MyMessage& msg) { node.handleMessage(msg); }
 
 Pinos (`lib/M360-DRY/src/M360Leds.h`): vermelho D2, amarelo D0 e verde D1 no protótipo. Na placa
 M360-GW o D1 é o DIO0 do RFM95W, e o verde sai pelo D4 (GPIO2, gate do 2N7002 Q1, ativo em HIGH
-como os outros) — selecionado por `-D M360_BOARD_GW`, que só o env `d1_mini_gw` define. A chamada
+como os outros) — selecionado por `-D M360_BOARD_GW`, que só o env `gw_0001` define. A chamada
 é `initLEDs(LED_RED, LED_YELLOW, LED_GREEN)`, na ordem do protótipo `(redPin, yellowPin, greenPin)`.
 
 ---
@@ -277,7 +293,8 @@ como os outros) — selecionado por `-D M360_BOARD_GW`, que só o env `d1_mini_g
 
 ```
 src/DRY/
-├── horta/                       Sub-projeto Horta (platformio.ini próprio)
+├── horta/                       Sub-projeto Horta (platformio.ini só com o compartilhado)
+│   ├── cars/<UF>-<CAR>/         Uma pasta por propriedade: platformio.ini (envs) + no<NN>/nodeConfig.h
 │   ├── gateway/                 libDryGatewayMqtt.cpp (usa M360::M360Gateway)
 │   ├── nodered/flows.json       Fluxos Node-RED (dashboard + irrigação + ACK)
 │   ├── inventario.md            Nós e child IDs — contrato com o Node-RED
@@ -285,7 +302,7 @@ src/DRY/
 │       ├── lp/                  Firmware comum da placa M360-LP (Pro Mini 3,3 V) — ver README.md
 │       │   ├── lpNode.cpp       Nó declarativo único; lpPins.h, lpDrivers.h/.cpp
 │       │   ├── drivers/         soilMux, dht, onewire, battery — cada um atrás de #if LP_HAS_*
-│       │   └── config/nodeXX/   nodeConfig.h por nó (envs lp_01, lp_02); só isto muda entre nós
+│       │   └── (sem config: a de cada nó fica em cars/<UF>-<CAR>/no<NN>/)
 │       ├── 01nodeSolo3dMini/    Só documentação defasada (projeto de 18 canais que não existe)
 │       ├── 01nodeSolo3dNano/    Solo resistivo — 6 canais nativos no Nano (Nó 1, ON; na M360-LP usa lp/)
 │       ├── 02nodeSolo3dNano/    Solo resistivo — 6 canais nativos no Nano (Nó 2, ON; na M360-LP usa lp/)
@@ -409,9 +426,9 @@ o firmware da aplicação (um sketch MySensors puro, 419 bytes de RAM, ficou
 igualmente surdo); o datarate; o módulo do nó; e alimentar o rádio do nó por
 fonte independente.
 
-**Ferramenta de diagnóstico:** `env:nano_99reles_diag` compila o Nó 99 com
+**Ferramenta de diagnóstico:** `env:nano99_0001_diag` compila o Nó 99 com
 `-D NODE99_HEALTH_LOG` — tick de 5 s com uptime e RAM livre, e sonda de TX a
-cada 30 s. A instrumentação vive atrás do `#ifdef`, então `nano_99reles`
+cada 30 s. A instrumentação vive atrás do `#ifdef`, então `nano99_0001`
 compila idêntico. Para testar a descida **sem acionar relé**, publique vazio em
 `m360/{UF}/{CAR}/in/99/11/2/0/0` (C_REQ, somente leitura) e observe
 `.../out/events`.

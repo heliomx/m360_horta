@@ -118,7 +118,7 @@ src/DRY/
 │   ├── nodered/flows.json       Fluxos Node-RED (dashboard + irrigação + ACK)
 │   ├── inventario.md            Nós e child IDs — contrato com o Node-RED
 │   └── nos/
-│       ├── lp/                  Firmware comum da placa M360-LP + config/<nó>/nodeConfig.h (envs lp_01, lp_02)
+│       ├── lp/                  Firmware comum da placa M360-LP; config por nó em cars/<UF>-<CAR>/no<NN>/ (envs lp01_0001, lp02_0001)
 │       ├── 01nodeSolo3dNano/    Solo resistivo — 6 canais nativos no Nano (Nó 1, ON)
 │       ├── 02nodeSolo3dNano/    Solo resistivo — 6 canais nativos no Nano (Nó 2, ON)
 │       ├── 04noodeSolarMini/    DHT11 + DS18B20, alimentação solar (Nó 4, LOW_POWER)
@@ -143,7 +143,7 @@ src/DRY/
 - **Precisão float:** 1 casa decimal (`set(val, 1)`)
 - **Solo (Nós 1 e 2):** `V_LEVEL` (37) em **ADC bruto 0–1023, valor alto = seco** (sonda resistiva); o Motor de Regras do Node-RED opera nessa escala (`inventario.md` §9)
 - **JSON gateway:** `DynamicJsonDocument(512)` para mensagens, `(384)` para heartbeat, `(256)` para eventos
-- **Rádio:** escolhido em `[common] radio_flags` (hoje RFM95W) e seguido só pelas placas da família M360 (`lp_*`, `act_99*`, `d1_mini_gw`). Os protótipos em campo e o Kit Hélio são fixos em nRF24 (`[proto_rf24]` e `[kit_helio]`). Quando o nRF24 estiver ativo: todos os módulos nRF24L01+ possuem capacitor de desacoplamento instalado (premissa de hardware confirmada, não questionar).
+- **Rádio:** escolhido em `[common] radio_flags` (hoje RFM95W) e seguido só pelas placas da família M360 (`lp_*`, `act99_0001*`, `gw_0001`). Os protótipos em campo e o Kit Hélio são fixos em nRF24 (`[proto_rf24]` e `[kit_helio]`). Quando o nRF24 estiver ativo: todos os módulos nRF24L01+ possuem capacitor de desacoplamento instalado (premissa de hardware confirmada, não questionar).
 
 ---
 

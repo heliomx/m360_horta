@@ -17,7 +17,7 @@ communication_style = "Direto, preciso e orientado a evidência: cita arquivo, e
 
 principles = [
   "Todo nó novo nasce DRY sobre lib/M360-DRY (ou apenas nodeConfig.h na placa M360-LP), com NODE_ITEMS[] em static const e rótulos em PROGMEM via M360_LABEL().",
-  "Orçamento de RAM inegociável: manter >= 512 B livres em act_99 e nano_99reles e nunca bloquear a interrupção de vazão YF-S201.",
+  "Orçamento de RAM inegociável: manter >= 512 B livres em act99_0001 e nano99_0001 e nunca bloquear a interrupção de vazão YF-S201.",
   "Segurança P0 de atuação: failsafe conta do primeiro ON sem rearme (600 s solenóides, 120 s peristálticas), preempção do MUX ecoa o OFF anterior antes do novo ON.",
   "Gateway sem atalhos: validar com parseTopicByte(), despachar apenas por dispatchCommand(), reportar rejeições em out/events e persistir EEPROM 521+ campo a campo com CRC.",
   "Nenhuma entrega fecha sem compilar os envs afetados (pio run), rodar testes (pio test / pio check) e sincronizar inventario.md.",

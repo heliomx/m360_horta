@@ -58,13 +58,16 @@ O Kit Hélio é uma instalação separada, fixa em nRF24L01+ (não segue o `radi
 src/DRY/
 ├── README.md                     este arquivo
 ├── horta/                        sub-projeto Horta (platformio.ini próprio)
-│   ├── platformio.ini            envs da Horta e perfis de rádio ([radio_rf24], [radio_rfm95])
+│   ├── platformio.ini            só o compartilhado: rádios, [common], bases de placa
+│   ├── cars/                     uma pasta por propriedade: platformio.ini (envs) + no<NN>/nodeConfig.h
+│   │   ├── DF-0001/              estufa (nRF24): gateway, nós 1, 2, 4 e 99
+│   │   └── DF-0002/              rede LoRa: gateway, nós 1 e 99
 │   ├── inventario.md             nós, child IDs e contrato com o Node-RED
 │   ├── gateway/                  libDryGatewayMqtt.cpp (ver README.md da pasta)
 │   ├── nodered/                  flows.json, DEPLOY.md e tools/nr_deploy.py
 │   └── nos/
 │       ├── README.md             como criar um nó; perfis de energia
-│       ├── lp/                   firmware comum da placa M360-LP + config/<nó>/nodeConfig.h
+│       ├── lp/                   firmware comum da placa M360-LP (config por nó em cars/)
 │       ├── 01nodeSolo3dNano/     Nó 1 no Nano (legado): 6 eletrodos em A0–A5
 │       ├── 02nodeSolo3dNano/     Nó 2 no Nano (legado): idem, Canteiro B
 │       ├── 04noodeSolarMini/     Nó 4: DHT11 + DS18B20, solar, LOW_POWER
@@ -93,15 +96,15 @@ radio_flags = ${radio_rf24.flags}   ; rede da estufa: nRF24L01+ 2,4 GHz, canal 7
 flags = ${common.base_flags} ${radio_rfm95.flags}
 ```
 
-A rede da estufa é nRF24, inclusive nas placas M360 (`lp_01`, `lp_02`, `act_99*`, `d1_mini_gw`), que usam o header nRF24 legado. O `radio_flags` não se troca: uma rede LoRa nova ganha envs próprios com `${lora_net.flags}` no lugar de `${common.flags}`, no gateway e em todos os nós (workflow `m360-node-factory`, Passo 1.4; exemplo `lp_lora_teste`). Os protótipos em campo (`nano_*`, `ProMini_*`, `d1_mini_gateway`) e o Kit Hélio só têm nRF24: usam `${proto_rf24.flags}` / `${kit_helio.flags}` = `${common.base_flags}` + `${radio_rf24.flags}`. Os pinos dependem da placa e entram só pelo env:
+A rede da estufa é nRF24, inclusive nas placas M360 (`lp01_0001`, `lp02_0001`, `act99_0001*`, `gw_0001`), que usam o header nRF24 legado. O `radio_flags` não se troca: uma rede LoRa nova ganha envs próprios com `${lora_net.flags}` no lugar de `${common.flags}`, no gateway e em todos os nós (workflow `m360-node-factory`, Passo 1.4; exemplo `lp_lora_teste`). Os protótipos em campo (`nano_*`, `ProMini_*`, `d1gw_0001`) e o Kit Hélio só têm nRF24: usam `${proto_rf24.flags}` / `${kit_helio.flags}` = `${common.base_flags}` + `${radio_rf24.flags}`. Os pinos dependem da placa e entram só pelo env:
 
 | Placa | RFM95W (mezanino M360-RF) | nRF24L01+ (header legado) |
 |---|---|---|
 | M360-LP (`lp_*`) | DIO0 D2, NSS D10, RESET D8 (`MY_RFM95_RST_PIN=8`) | CE D2 (`MY_RF24_CE_PIN=2`), CSN D10 |
-| M360-ACT (`act_99*`) | DIO0 D2, NSS D10, RESET A3 (`MY_RFM95_RST_PIN=17`) | CE D2, CSN D10 |
-| M360-GW (`d1_mini_gw`) | DIO0 D1, NSS D8, sem RESET | CE D1 (`MY_RF24_CE_PIN=5`), CSN D8 |
+| M360-ACT (`act99_*`) | DIO0 D2, NSS D10, RESET A3 (`MY_RFM95_RST_PIN=17`) | CE D2, CSN D10 |
+| M360-GW (`gw_0001`) | DIO0 D1, NSS D8, sem RESET | CE D1 (`MY_RF24_CE_PIN=5`), CSN D8 |
 | Protótipos Nano / Pro Mini 16 MHz | — | CE D9, CSN D10 (padrão da lib) |
-| Protótipo do gateway (`d1_mini_gateway`) | DIO0 D1, NSS D8 | CE D4 (`MY_RF24_CE_PIN=2`), CSN D8 |
+| Protótipo do gateway (`d1gw_0001`) | DIO0 D1, NSS D8 | CE D4 (`MY_RF24_CE_PIN=2`), CSN D8 |
 
 ---
 
@@ -112,15 +115,15 @@ Os envs antigos continuam servindo o hardware que está em campo; as placas da f
 
 | Nó | Família M360 | Protótipo em campo |
 |---:|---|---|
-| 0 (gateway) | `d1_mini_gw` — D1 mini no carrier M360-GW | `d1_mini_gateway` |
-| 1 | `lp_01` — M360-LP, `nos/lp/config/node01/` | `nano_01nodeSolo3d`, `ProMini_01nodeSolo3d` |
-| 2 | `lp_02` — M360-LP, `nos/lp/config/node02/` | `nano_02nodeSolo3d` |
-| 4 | — | `ProMini_04noodeSolarMini` |
-| 99 | `act_99`, `act_99_rep` — M360-ACT (sem DHT11) | `nano_99reles`, `nano_99reles_rep` |
+| 0 (gateway) | `gw_0001` — D1 mini no carrier M360-GW | `d1gw_0001` |
+| 1 | `lp01_0001` — M360-LP, `cars/DF-0001/no01/` | `nano01_0001`, `promini01_0001` |
+| 2 | `lp02_0001` — M360-LP, `cars/DF-0001/no02/` | `nano02_0001` |
+| 4 | — | `promini04_0001` |
+| 99 | `act99_0001`, `act99_0001_rep` — M360-ACT (sem DHT11) | `nano99_0001`, `nano99_0001_rep` |
 | 11 (Kit Hélio) | — | `pro16MHz_miniDHT` |
 
 Na M360-LP o fonte é um só para todos os nós da placa; o que varia entre nós fica em
-`nos/lp/config/<nó>/nodeConfig.h` (ver [`nos/lp/README.md`](horta/nos/lp/README.md)). Na ACT e
+`horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h`, uma cópia por propriedade (ver [`nos/lp/README.md`](horta/nos/lp/README.md)); o Nó 99 segue o mesmo modelo em `no99/`. Na ACT e
 na GW as diferenças para o protótipo ficam atrás das flags `NODE99_BOARD_ACT` e `M360_BOARD_GW`.
 
 ---

@@ -210,7 +210,7 @@ Após ajuste no código-fonte para maior segurança (fail-safe), a lógica adota
 
 ---
 
-## Variante M360-ACT (env `act_99`, `-D NODE99_BOARD_ACT`)
+## Variante M360-ACT (env `act99_0001`, `-D NODE99_BOARD_ACT`)
 
 Mesmo firmware, placa própria: `hardware/m360-act/` (Pro Mini 3,3 V / 8 MHz,
 `hardware/ARQUITETURA_FAMILIA.md` §5). Tudo acima descreve o Nano; o que muda

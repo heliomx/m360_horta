@@ -230,7 +230,7 @@ O sensor abaixo possui conexão direta ao Arduino, permitindo leituras periódic
 > D2 e D3 são os **únicos** pinos de interrupção externa do Nano. D2 está ocupado
 > pelo DHT11, logo o sensor de vazão obrigatoriamente usa D3/INT1.
 
-> **Variante M360-ACT** (env `act_99`, `-D NODE99_BOARD_ACT`): não há DHT11 — os
+> **Variante M360-ACT** (env `act99_0001`, `-D NODE99_BOARD_ACT`): não há DHT11 — os
 > children 11 e 12 não existem —, o D2 é o DIO0 do rádio e o D3 fica em `INPUT`
 > puro, porque a placa condiciona o sinal. O `/OE` do 74HCT244 (A5) é liberado por
 > último em `initSensors()`. O reed (A4) faz o **repareamento**: com o ímã junto do SW1
@@ -303,6 +303,8 @@ A lógica adotada no código é **LOW = LIGADO** (Active-LOW). Para garantir a m
 
 O Nó 99 utiliza a biblioteca unificada **M360-DRY** rodando sob o perfil de energia **`ALWAYS_ON`** (alimentado por fonte fixa).
 
+Os itens do nó (`NODE_ITEMS[]`, rótulos e tempos do failsafe) não estão no `.cpp`: vêm da cópia de cada propriedade em `src/DRY/horta/cars/<UF>-<CAR>/no99/nodeConfig.h`, escolhida pelo `-I` do env. Hoje são duas, ambas com o perfil hidroponia: `cars/DF-0001/no99/` (estufa: `act99_0001*`, `nano99_0001*`) e `cars/DF-0002/no99/` (`act99_0002_lora`). Para propriedade sem hidroponia, o ponto de partida é o modelo `cars/_modelos/solo-gotejamento/no99/` (3 solenoides, bomba de irrigação e vazão; `inventario.md` §7.4).
+
 ### 5.1 Codificação Virtual de Pinos (MUX)
 Como o multiplexador possui apenas um pino físico de entrada/saída ligado ao Arduino (**D8**, o `SIG`), os canais de controle do MUX são mapeados como pinos virtuais dentro do array `NODE_ITEMS[]` no firmware:
 * `pino_virtual = MUX_CHANNEL_OFFSET (100) + canal_mux`
@@ -317,7 +319,7 @@ O driver de software (`sensorDrivers.cpp`) impõe via código que **apenas um ca
 
 ### 5.2.1 Failsafe de Atuação
 Nenhuma camada acima do nó garante o comando de desligamento: o OFF da irrigação é agendado por `setTimeout()` dentro de um function node do Node-RED (morre em qualquer redeploy) e o gateway publica o ACK assim que o rádio confirma o salto, de modo que o Sincronizador nunca reenvia.
-* Cada atuador tem um **tempo máximo ligado** (`maxOnSecondsFor()`): solenóides **600 s**, peristálticas **120 s**, bombas NFT **sem limite**.
+* Cada atuador tem um **tempo máximo ligado** (`maxOnSecondsFor()`, no `nodeConfig.h` de cada propriedade): solenóides **600 s**, peristálticas **120 s**, bombas NFT **sem limite**.
 * O prazo conta do **primeiro ON**: um ON repetido para um child já ligado não rearma o prazo, então retries ou regas encadeadas não estendem o tempo ligado. OFF seguido de ON começa um prazo novo.
 * As bombas NFT (childs 38/39) ficam de fora por projeto — são circulação e oxigenação em regime contínuo, e um timeout nelas interromperia a hidroponia.
 * Ao estourar o prazo, `checkActuatorFailsafe()` desliga a carga e envia `V_STATUS=0`, permitindo ao Node-RED reconciliar o estado. É a única proteção que sobrevive à queda do WiFi, do MQTT, do Node-RED e do próprio gateway.

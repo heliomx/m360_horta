@@ -4,10 +4,10 @@
  * Central de Atuação da Estufa — Concentrador de Potência
  *
  * Duas placas, um único fonte. As diferenças ficam atrás de -D NODE99_BOARD_ACT,
- * definido só no env act_99 do platformio.ini (um env por placa — decisão 8 do
+ * definido só nos envs act99_* (cars/<UF>-<CAR>/platformio.ini) (um env por placa — decisão 8 do
  * hardware/ARQUITETURA_FAMILIA.md). Sem a flag, compila para o Nano atual.
  *
- * --- Arduino Nano 5 V (envs nano_99reles*) ---
+ * --- Arduino Nano 5 V (envs nano99_*) ---
  *   Hardware: Nano + CD74HC4067 (MUX 16ch) + 9 relés + DHT11 + YF-S201
  *   MUX SIG  : D8  (sinal comum do CD74HC4067)
  *   MUX S0   : D4  |
@@ -21,7 +21,7 @@
  *   D2       : Sensor DHT11 DATA                (operação concorrente)
  *   D3       : Vazão YF-S201 (INT1), INPUT_PULLUP
  *
- * --- Placa M360-ACT, Pro Mini 3,3 V / 8 MHz (envs act_99*) ---
+ * --- Placa M360-ACT, Pro Mini 3,3 V / 8 MHz (envs act99_*) ---
  *   Pinagem da netlist de 2026-10-14 (hardware/ARQUITETURA_FAMILIA.md §5.4):
  *   D4–D7    : S0–S3 do MUX, via 74HCT244 (fronteira 3,3 → 5 V)
  *   D8       : SIG do MUX, via 74HCT244

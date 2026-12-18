@@ -20,7 +20,7 @@ O motor legado (`node_engine`) foi removido em 2026-10-17; o código está no hi
 src/DRY/
 ├── horta/                    ← Sub-projeto Horta (platformio.ini próprio)
 │   ├── nos/
-│   │   ├── lp/               ← Placa M360-LP: firmware comum + config/<nó>/nodeConfig.h
+│   │   ├── lp/               ← Placa M360-LP: firmware comum; config por nó em horta/cars/<UF>-<CAR>/no<NN>/
 │   │   └── nomeDoNo/         ← hardware próprio: sensorDrivers.h/cpp + nomeDoNo.cpp
 │   ├── gateway/              ← ESP8266 (infraestrutura vive em lib/M360-DRY)
 │   └── nodered/flows.json

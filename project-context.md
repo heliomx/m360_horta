@@ -27,7 +27,7 @@ _Regras que um agente erraria sem aviso. O detalhe vive nos documentos apontados
 
 ## Stack e versões
 
-- PlatformIO, monorepo com `extra_configs` (`src/DRY/horta`, `src/DRY/kit-helio`) e `src_dir = .`. Builds ficam em `%TEMP%\pio_builds`.
+- PlatformIO, monorepo com `extra_configs` (`src/DRY/horta`, `src/DRY/kit-helio`) e `src_dir = .`. Builds ficam em `%TEMP%\pio_builds`; as bibliotecas, em `.pio/libdeps` do projeto (`libdeps_dir`), fora do alcance da limpeza de temporários do Windows.
 - Nós: ATmega328P com Arduino e MySensors 2.3.2. A lib M360-DRY 2.2.0 está em `lib/M360-DRY/`.
 - Gateway: ESP8266 (espressif8266 2.6.3), ArduinoJson 6, PubSubClient 2.8, MQTT em modo nativo (`M360_NATIVE_MQTT=1`).
 - Rádio:
@@ -54,12 +54,12 @@ _Regras que um agente erraria sem aviso. O detalhe vive nos documentos apontados
 ### Firmware
 
 - Nó novo usa `M360::M360Node`, com `NODE_ITEMS[]` declarativo, rótulos em `PROGMEM` por `M360_LABEL()` e drivers por `onRead`/`onWrite`. Não existe `messages[]`: a lib usa um `MyMessage` interno.
-- Na M360-LP há um fonte único em `nos/lp/`. Cada nó é um `config/<nó>/nodeConfig.h` mais um env, com exatamente um de `LP_POWER_FIXED_5V`/`LP_POWER_BATTERY`.
+- Na M360-LP há um fonte único em `nos/lp/`. Cada nó é um `cars/<UF>-<CAR>/no<NN>/nodeConfig.h` mais um env na pasta da propriedade, com exatamente um de `LP_POWER_FIXED_5V`/`LP_POWER_BATTERY`.
 - ACT e GW reaproveitam o fonte do protótipo, selecionado pelas flags `NODE99_BOARD_ACT` e `M360_BOARD_GW`.
 - Macros `MY_*` ficam só no `platformio.ini`.
 - O motor legado `nos/shared/` e os sketches de `src/noDRY/` foram removidos em 2026-10-17 (recuperáveis no commit `13671e7`). Não recriar.
 - O nó envia por mudança ou a cada 10 ciclos. `reportIntervalMin` e `readSamples` não são lidos pela lib.
-- Mudança na lib exige `pio check -e check_m360_dry` limpo, build de todos os `default_envs` e pelo menos 512 B de RAM livre em `act_99` e `nano_99reles`.
+- Mudança na lib exige `pio check -e check_m360_dry` limpo, build de todos os `default_envs` e pelo menos 512 B de RAM livre em `act99_0001` e `nano99_0001`.
 
 ### Gateway
 

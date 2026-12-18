@@ -117,7 +117,7 @@ segmentos numéricos, `cmd ∈ {1,2,3}`, `node ∈ 1..255`, payload ≤ 25 bytes
 | Failsafe no nó: 600 s solenóides (31–33), 120 s peristálticas (34–37), sem limite bombas (38–39) | Nenhuma ação pode durar ≥ limite; `V_STATUS=0` não solicitado é verdade |
 | Nós `LOW_POWER` só recebem na janela de despertar (`smartSleep`) | Caixa postal por nó; comando a LP é "pendente até despertar", nunca interativo |
 | `M360Node` só reenvia sensor sem variação a cada 10 ciclos | Timeout de inatividade de nó `[ON]/[REP]` é 10× o intervalo declarado |
-| M360-ACT (`act_99`) **não tem DHT**: children 11/12 só existem no Nano | Fonte de clima do motor do Canteiro B é **configurável** (§7.3); em produção, desde 2026-10-17, é o **Nó 4** (children 11/12, `LOW_POWER`, 30 min) |
+| M360-ACT (`act99_0001`) **não tem DHT**: children 11/12 só existem no Nano | Fonte de clima do motor do Canteiro B é **configurável** (§7.3); em produção, desde 2026-10-17, é o **Nó 4** (children 11/12, `LOW_POWER`, 30 min) |
 | `forceUpdate()` (comando `FORCE_UPDATE`, reed da LP, repareamento da ACT) reenvia só **sensores** e bateria; atuadores nunca | Nenhuma leitura forçada produz eco de relé; RF-CMD-11 não é disparado por ela |
 | Reed da M360-LP (ímã pela parede) força leitura e envio de todos os children; em `LOW_POWER` acorda o nó fora do ciclo | Mensagem fora de hora é normal: libera a caixa postal (RF-CMD-09) e não pode distorcer a cadência (RF-REG-08) |
 | Reed da M360-ACT mantido 3 s: repareamento sem reboot (`REJOIN` → busca de pai → reapresentação dos children → `REJOIN:OK`) | Reapresentação **sem** a apresentação do nó (child 255): não zera a tabela (RF-REG-02); relés não são reenviados |

@@ -2,7 +2,8 @@
  * lpNode.cpp — Firmware comum da placa M360-LP (Pro Mini 3,3 V / 8 MHz)
  *
  * Um binário por nó, um fonte para todos: o que muda entre nós entra por
- * config/<nó>/nodeConfig.h, escolhido pelo -I do env em platformio.ini.
+ * src/DRY/horta/cars/<UF>-<CAR>/no<NN>/nodeConfig.h, escolhido pelo -I do env no
+ * platformio.ini da propriedade (cars/<UF>-<CAR>/platformio.ini).
  * Nada de hardware aqui — a camada física está em lpDrivers.cpp e drivers/.
  *
  * nodeConfig.h define:

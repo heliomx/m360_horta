@@ -101,7 +101,7 @@ Só depende da biblioteca padrão do Python 3.
 
 - **Irrigação** (`tab_irrigacao_m360`): abre solenoides de verdade. Só subir
   com o Nó 99 e o gateway já gravados com o failsafe de atuação
-  (Nó 99: `nano_99reles` ou `act_99`/`act_99_rep`; gateway: `d1_mini_gateway` ou `d1_mini_gw`).
+  (Nó 99: `nano99_0001` ou `act99_0001`/`act99_0001_rep`; gateway: `d1gw_0001` ou `gw_0001`).
   Todos esses envs compilam com o failsafe.
 - Um redeploy mata os `setTimeout` de desligamento dentro dos function nodes
   dos canteiros. Quem cobre isso é o failsafe do firmware e o reconciliador
@@ -120,8 +120,5 @@ dia o `flows.json` foi alinhado ao servidor (commit `7ad0a04`) e houve
 deploy das abas revisadas (`7ad0a04`, `9c8b768`). O estado atual só se
 conhece rodando `diff`: faça-o sempre antes de editar.
 
-**Pendente desde 2026-12-14:** a aba **Irrigação** está à frente do servidor
-(correções do code review: fuso de Brasília, dados com mais de 2 h ignorados,
-Motor B espera a rega do Canteiro A, backstop do Reconciliador). Ela só sobe
-depois de gravar o failsafe no Nó 99 e no gateway (seção 5). ACK Handling,
-Solenóides e Bombas já estão no servidor. Ao subir a Irrigação, remover este aviso.
+Em 2026-12-18 todas as abas ficaram idênticas ao repo, depois do deploy de
+Irrigação e ACK Handling (perfil do Nó 99 e backstop da bomba de irrigação).

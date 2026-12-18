@@ -1,8 +1,8 @@
 /*
- * nodeConfig.h — Nó 1 na M360-LP: Canteiro A, 6 sondas de solo, bateria 3,7 V + painel solar
+ * nodeConfig.h — Propriedade DF/0001 (estufa, nRF24), Nó 1 na M360-LP: Canteiro A, 6 sondas de solo, bateria 3,7 V + painel solar
  *
- * Incluído por lpNode.cpp e pelos drivers via -Isrc/DRY/horta/nos/lp/config/node01
- * (env lp_01). Contrato com o Node-RED: inventario.md §4 — child IDs e rótulos
+ * Incluído por lpNode.cpp e pelos drivers via -Isrc/DRY/horta/cars/DF-0001/no01
+ * (env lp01_0001). Contrato com o Node-RED: inventario.md §4 — child IDs e rótulos
  * são os mesmos do 01nodeSolo3dNano.cpp (Nano), só o hardware mudou.
  *
  * Porta J1 SOLO (ARQUITETURA_FAMILIA.md §7): ch0/ch1 estaca de 1 m (10/30 cm),
