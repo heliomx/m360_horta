@@ -303,6 +303,8 @@ A lógica adotada no código é **LOW = LIGADO** (Active-LOW). Para garantir a m
 
 O Nó 99 utiliza a biblioteca unificada **M360-DRY** rodando sob o perfil de energia **`ALWAYS_ON`** (alimentado por fonte fixa).
 
+Os itens do nó (`NODE_ITEMS[]`, rótulos e tempos do failsafe) não estão no `.cpp`: vêm de um **perfil** em `config/<perfil>/nodeConfig.h`, escolhido pelo `-I` do env. Hoje existe um só, `config/hidroponia/` (a estufa), usado por todos os envs do Nó 99.
+
 ### 5.1 Codificação Virtual de Pinos (MUX)
 Como o multiplexador possui apenas um pino físico de entrada/saída ligado ao Arduino (**D8**, o `SIG`), os canais de controle do MUX são mapeados como pinos virtuais dentro do array `NODE_ITEMS[]` no firmware:
 * `pino_virtual = MUX_CHANNEL_OFFSET (100) + canal_mux`
@@ -317,7 +319,7 @@ O driver de software (`sensorDrivers.cpp`) impõe via código que **apenas um ca
 
 ### 5.2.1 Failsafe de Atuação
 Nenhuma camada acima do nó garante o comando de desligamento: o OFF da irrigação é agendado por `setTimeout()` dentro de um function node do Node-RED (morre em qualquer redeploy) e o gateway publica o ACK assim que o rádio confirma o salto, de modo que o Sincronizador nunca reenvia.
-* Cada atuador tem um **tempo máximo ligado** (`maxOnSecondsFor()`): solenóides **600 s**, peristálticas **120 s**, bombas NFT **sem limite**.
+* Cada atuador tem um **tempo máximo ligado** (`maxOnSecondsFor()`, no perfil `config/hidroponia/nodeConfig.h`): solenóides **600 s**, peristálticas **120 s**, bombas NFT **sem limite**.
 * O prazo conta do **primeiro ON**: um ON repetido para um child já ligado não rearma o prazo, então retries ou regas encadeadas não estendem o tempo ligado. OFF seguido de ON começa um prazo novo.
 * As bombas NFT (childs 38/39) ficam de fora por projeto — são circulação e oxigenação em regime contínuo, e um timeout nelas interromperia a hidroponia.
 * Ao estourar o prazo, `checkActuatorFailsafe()` desliga a carga e envia `V_STATUS=0`, permitindo ao Node-RED reconciliar o estado. É a única proteção que sobrevive à queda do WiFi, do MQTT, do Node-RED e do próprio gateway.

@@ -206,6 +206,7 @@ por porta. O `reportIntervalMin = 1` declarado não tem efeito (campo não lido 
 ## 7. Nó 99 — `99nodeReles` (atuação central da estufa)
 
 **Env:** `act_99` · `act_99_rep` (placa **M360-ACT**, Pro Mini 3,3 V / 8 MHz, `-D NODE99_BOARD_ACT`) · `act_99_lora` (mesma placa na rede LoRa `0002`, mezanino RFM95W, `${lora_net.flags}`) · `nano_99reles` · `nano_99reles_rep` (Nano 5 V, legado). Os `_rep` são o mesmo hardware com `MY_REPEATER_FEATURE`. É um fonte só: a flag muda a pinagem e remove o DHT.
+**Itens:** `NODE_ITEMS[]`, rótulos e tempos do failsafe ficam no perfil `nos/99nodeReles/config/hidroponia/nodeConfig.h` (todos os envs acima, via `-I`), desde 2026-12-18 — o `.cpp` é o mesmo para qualquer perfil. As tabelas abaixo descrevem esse perfil.
 **Perfil:** `M360_ALWAYS_ON` — fonte fixa, timer por `millis()`, nunca dorme; `M360_REPEATER` nos envs `_rep`
 **Repareamento (só M360-ACT):** ímã no reed (A4) por 3 s → nova busca do gateway, reapresentação dos children e reenvio da vazão (21) e da bateria, sem reboot; o estado dos relés 31–39 **não** é reenviado; publica `REJOIN` / `REJOIN:OK` no child 253 (debug). Nenhum child novo.
 **Hardware:** MUX CD74HC4067 + 9 relés + sensor de vazão YF-S201; **DHT11 só no Nano** — a M360-ACT não tem o sensor (decisão de 2026-10-14)
@@ -277,8 +278,9 @@ leitura normal (`command=1`, `type=2`, `ack=0`) e reconcilia o estado.
 | 34, 35, 36, 37 | Peristálticas (suplemento, pH) | **120 s** | Dosagem é sempre curta |
 | 38, 39 | Bombas NFT (circulação, oxigenação) | **sem limite** | Regime contínuo por projeto — um timeout interromperia a hidroponia |
 
-Implementado em `99nodeReles.cpp` (`maxOnSecondsFor()`, `armFailsafe()`,
-`checkActuatorFailsafe()`), avaliado a cada volta do `loop()`.
+Mecanismo em `99nodeReles.cpp` (`armFailsafe()`, `checkActuatorFailsafe()`),
+avaliado a cada volta do `loop()`; a tabela de prazos (`maxOnSecondsFor()`) é do
+perfil, em `config/hidroponia/nodeConfig.h`.
 
 **Por que existe:** nenhuma camada acima do nó garante o comando OFF. O
 desligamento da irrigação é agendado por `setTimeout()` dentro de um function
