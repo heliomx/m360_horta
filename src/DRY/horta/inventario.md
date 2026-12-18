@@ -503,6 +503,13 @@ Falhas` alerta os dois no Telegram, com o gateway de origem.
   - $< 350\text{ ADC}$: Solo saturado / Capacidade de campo (Standby).
   - $350\text{ a }850\text{ ADC}$: Escala contínua de déficit hídrico mapeada em lâmina de reposição líquida ($0\text{ a }3.5\text{ mm}$ com cap de $4.5\text{ mm}$).
   - $\ge 700\text{ ADC}$: Limiar de estresse hídrico crítico (sobrepõe adiamento por chuva).
+  - **Só para exibição**, os `Gráficos por Grandeza` (aba *ACK Handling*) mostram o solo em
+    **índice relativo %** = `100 × (1023 − ADC) / 1023` (alto = úmido), sem calibração por sonda.
+    Não é umidade volumétrica. O Motor de Regras continua em ADC. `V_PERCENTAGE` (3) entra sem conversão.
+- **Gráficos por Grandeza:** uma série por child, nome `Nó <id> · <rótulo da apresentação>`, de qualquer nó
+  do gateway selecionado, agrupada pelo `V_*`: solo (`V_LEVEL`/`V_PERCENTAGE`), temperatura (`V_TEMP`),
+  umidade do ar (`V_HUM`) e bateria (`V_VOLTAGE`). Histórico `hist_g_<grandeza>_<gwCar>` com no máximo
+  1 ponto a cada 10 min por série, 7 dias. Mudar o `V_*` de um child muda o gráfico em que ele aparece.
 - **Motor Agroclimático do Canteiro B (Open-Meteo + IoT):** clima local do **Nó 4** (V_TEMP °C e V_HUM %, children 11/12), integrado a $ET_0$ FAO-56 Penman-Monteith, VPD, radiação solar, vento e previsão de chuva com corte mínimo de duração $> 3\text{ minutos}$ ($180\text{ s}$) — ver documentação detalhada em [`docs/motor_agroclimatico_manejo360.md`](../../../docs/motor_agroclimatico_manejo360.md).
 - **Temperatura** (`V_TEMP`): °C, 1 casa decimal.
 - **Umidade do ar** (`V_HUM`): % relativa, 1 casa decimal.

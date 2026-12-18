@@ -2263,7 +2263,8 @@
                 "25b580a4bc867704",
                 "a21fa4cd9ae34356",
                 "77839fb0db9945a4",
-                "78dc1903f4fa5b12"
+                "78dc1903f4fa5b12",
+                "fn_graficos_grandeza"
             ]
         ]
     },
@@ -2535,6 +2536,176 @@
         "y": 1000,
         "wires": [
             []
+        ]
+    },
+    {
+        "id": "graf_g_solo",
+        "type": "ui-chart",
+        "z": "50fbcdf0053fa19f",
+        "group": "a07f08860aaed900",
+        "name": "Umidade do Solo (%)",
+        "label": "Umidade do Solo (%)",
+        "order": 8,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisProperty": "ts",
+        "xAxisPropertyType": "msg",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "removeOlder": 7,
+        "removeOlderUnit": "86400",
+        "width": "6",
+        "height": "5",
+        "ymin": "0",
+        "ymax": "100",
+        "x": 1680,
+        "y": 1500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "graf_g_temp",
+        "type": "ui-chart",
+        "z": "50fbcdf0053fa19f",
+        "group": "a07f08860aaed900",
+        "name": "Temperatura (°C)",
+        "label": "Temperatura (°C)",
+        "order": 9,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisProperty": "ts",
+        "xAxisPropertyType": "msg",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "removeOlder": 7,
+        "removeOlderUnit": "86400",
+        "width": "6",
+        "height": "5",
+        "ymin": "",
+        "ymax": "",
+        "x": 1680,
+        "y": 1560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "graf_g_umid_ar",
+        "type": "ui-chart",
+        "z": "50fbcdf0053fa19f",
+        "group": "a07f08860aaed900",
+        "name": "Umidade do Ar (%)",
+        "label": "Umidade do Ar (%)",
+        "order": 10,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisProperty": "ts",
+        "xAxisPropertyType": "msg",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "removeOlder": 7,
+        "removeOlderUnit": "86400",
+        "width": "6",
+        "height": "5",
+        "ymin": "0",
+        "ymax": "100",
+        "x": 1680,
+        "y": 1620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "graf_g_bateria",
+        "type": "ui-chart",
+        "z": "50fbcdf0053fa19f",
+        "group": "a07f08860aaed900",
+        "name": "Bateria (V)",
+        "label": "Bateria (V)",
+        "order": 11,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisProperty": "ts",
+        "xAxisPropertyType": "msg",
+        "xAxisType": "time",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "removeOlder": 7,
+        "removeOlderUnit": "86400",
+        "width": "6",
+        "height": "5",
+        "ymin": "",
+        "ymax": "",
+        "x": 1680,
+        "y": 1680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn_graficos_grandeza",
+        "type": "function",
+        "z": "50fbcdf0053fa19f",
+        "name": "Gráficos por Grandeza (pela apresentação)",
+        "func": "// Graficos por Grandeza -- series montadas pela apresentacao, de qualquer no.\n// Cada leitura vai para o grafico do seu TIPO DE DADO (V_*), com a serie\n// \"No <id> · <rotulo apresentado>\". Sonda nova no nodeConfig.h vira serie nova na\n// primeira leitura, sem editar o flow. Os graficos fixos (Canteiro A/B, SolarMini)\n// continuam ao lado ate a conferencia.\n//\n// Solo em %: V_LEVEL chega em ADC bruto 0-1023, alto = seco (inventario.md §9).\n// Aqui vira indice relativo 100 * (1023 - adc) / 1023 -- so para exibir; o Motor\n// de Regras continua em ADC. V_PERCENTAGE (3) ja chega em %.\n//\n// Entradas: leitura decodificada (saida 'sensor' do switch Separar ACK / Leituras);\n// deploy ('Replay no Deploy') e troca de gateway (msg.topic 'init' / msg.init).\n// Saidas (uma por grafico): solo %, temperatura, umidade do ar, bateria.\n\nvar GRANDEZAS = [\n    { key: 'solo',    tipos: [37, 3], titulo: 'Umidade do Solo (%) - GW {gw}' },\n    { key: 'temp',    tipos: [0],     titulo: 'Temperatura (°C) - GW {gw}' },\n    { key: 'umid_ar', tipos: [1],     titulo: 'Umidade do Ar (%) - GW {gw}' },\n    { key: 'bateria', tipos: [38],    titulo: 'Bateria (V) - GW {gw}' }\n];\nvar CUTOFF = 7 * 86400000;       // 7 dias\nvar INTERVALO_MIN = 10 * 60000;  // no maximo 1 ponto a cada 10 min por serie\nvar MAX_HIST = 6000;             // pontos por grandeza e gateway\nvar REPLAY_MAX = flow.get('replay_max_pontos') || 500;\n\nvar principal = String(global.get('m360_gw_principal') || '0001');\nvar gwSel = String(global.get('m360_ui_gw') || principal);\nvar agora = Date.now();\n\nfunction chave(g, gw) { return 'hist_g_' + g.key + '_' + gw; }\nfunction vazio() { return GRANDEZAS.map(function () { return null; }); }\n\n// Mesma reducao do 'Replay Historico Graficos': series curtas inteiras, longas espacadas.\nfunction reduzir(pts, max) {\n    if (pts.length <= max) return pts;\n    var series = {}, ordem = [];\n    pts.forEach(function (p) { var k = p.topic; if (!series[k]) { series[k] = []; ordem.push(k); } series[k].push(p); });\n    ordem.sort(function (a, b) { return series[a].length - series[b].length; });\n    var saida = [], resta = max;\n    ordem.forEach(function (k, idx) {\n        var s = series[k];\n        var cota = Math.max(2, Math.floor(resta / (ordem.length - idx)));\n        if (s.length <= cota) { saida = saida.concat(s); resta -= s.length; return; }\n        var passo = (s.length - 1) / (cota - 1);\n        for (var i = 0; i < cota; i++) saida.push(s[Math.round(i * passo)]);\n        resta -= cota;\n    });\n    return saida.sort(function (a, b) { return a.ts - b.ts; });\n}\n\n// 1. Replay: deploy ou troca de gateway\nif (msg.init === true || msg.topic === 'init' || msg.replay === true) {\n    var outs = GRANDEZAS.map(function (g) {\n        var h = (flow.get(chave(g, gwSel), 'file') || []).filter(function (p) { return (agora - p.ts) < CUTOFF; });\n        flow.set('graf_g_oculto_' + g.key, h.length === 0);\n        var cab = { payload: [], visible: h.length > 0,\n                    ui_update: { chartOptions: { title: { text: g.titulo.replace('{gw}', gwSel) } } } };\n        return [cab].concat(reduzir(h, REPLAY_MAX).map(function (p) { return { topic: p.topic, payload: p.payload, ts: p.ts }; }));\n    });\n    node.status({ fill: 'blue', shape: 'dot', text: 'GW ' + gwSel + ' | replay' });\n    return outs;\n}\n\n// 2. Leitura de sensor\nvar m = msg.payload;\nif (!m || typeof m !== 'object' || m.nodeId === undefined) return null;\n// So leitura real: apresentacao (command 0) traz o rotulo no payload e ack 1 e o\n// ACK de transporte, que carrega o valor que o gateway mandou.\nif (Number(m.command) !== 1 || Number(m.ack) === 1) return null;\nvar tipo = Number(m.type);\nvar gi = -1;\nGRANDEZAS.forEach(function (g, i) { if (g.tipos.indexOf(tipo) !== -1) gi = i; });\nif (gi < 0) return null;\nvar g = GRANDEZAS[gi];\n\nvar v = parseFloat(m.payload);\nif (!isFinite(v)) return null;\nif (tipo === 37) v = Math.round(1000 * Math.min(1023, Math.max(0, 1023 - v)) / 1023) / 10;\n\nvar gw = String(m.gwCar || principal);\nvar nodes; try { nodes = global.get('mys_nodes', 'file') || {}; } catch (e) { nodes = global.get('mys_nodes') || {}; }\nvar n = nodes[gw + ':' + m.nodeId];\nvar c = n && n.childs ? (n.childs[m.sensorId] || n.childs[String(m.sensorId)]) : null;\nvar rotulo = (c && c.de) ? c.de : (Number(m.sensorId) === 255 ? 'Bateria' : ('child ' + m.sensorId));\nvar serie = 'Nó ' + m.nodeId + ' · ' + rotulo;\n\nvar k = chave(g, gw);\nvar hist = flow.get(k, 'file') || [];\nfor (var i = hist.length - 1; i >= 0; i--) {\n    if (hist[i].topic === serie) {\n        if (agora - hist[i].ts < INTERVALO_MIN) return null;\n        break;\n    }\n}\nvar ponto = { topic: serie, payload: v, ts: agora };\nhist.push(ponto);\nhist = hist.filter(function (p) { return (agora - p.ts) < CUTOFF; });\nif (hist.length > MAX_HIST) hist = hist.slice(-MAX_HIST);\nflow.set(k, hist, 'file');\n\n// Ponto de outro gateway: so vai para o historico.\nif (gw !== gwSel) return null;\nvar out = vazio();\nvar msgOut = { topic: serie, payload: v, ts: agora };\nif (flow.get('graf_g_oculto_' + g.key)) { flow.set('graf_g_oculto_' + g.key, false); msgOut.visible = true; }\nout[gi] = msgOut;\nreturn out;\n",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1380,
+        "y": 1590,
+        "wires": [
+            [
+                "graf_g_solo"
+            ],
+            [
+                "graf_g_temp"
+            ],
+            [
+                "graf_g_umid_ar"
+            ],
+            [
+                "graf_g_bateria"
+            ]
+        ]
+    },
+    {
+        "id": "inj_replay_grandeza",
+        "type": "inject",
+        "z": "50fbcdf0053fa19f",
+        "name": "Replay Grandezas no Deploy",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 3,
+        "topic": "init",
+        "payload": "",
+        "payloadType": "date",
+        "x": 1130,
+        "y": 1640,
+        "wires": [
+            [
+                "fn_graficos_grandeza"
+            ]
         ]
     },
     {
@@ -3712,7 +3883,8 @@
         "wires": [
             [
                 "6b98d5b3b7e2c72b",
-                "18be8659b461a055"
+                "18be8659b461a055",
+                "fn_graficos_grandeza"
             ]
         ]
     }
