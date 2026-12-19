@@ -155,6 +155,43 @@ static void armFailsafe(uint8_t index, bool state) {
   actuatorDeadlineMs[index] = prazo;
 }
 
+#ifdef NODE99_PUMP_NEEDS_VALVE
+// ===== INTERTRAVAMENTO BOMBA x VÁLVULA (opt-in do nodeConfig.h) =====
+// Para propriedade em que o nó só liga a bomba para regar o seu setor único:
+// bomba ligada pelo nó implica válvula aberta. Mora no nó, e não no Node-RED, porque precisa
+// valer também no failsafe e com a rede fora do ar.
+//   - ligar a bomba abre a válvula antes;
+//   - fechar a válvula (comando ou failsafe) desliga a bomba antes.
+// Ligar a bomba com a válvula fechada não é recusado: M360Node::handleMessage() ecoa
+// sempre o estado comandado, e a recusa sairia confirmada como ligada.
+// Exige CHILD_ID_PUMP_INTERLOCK e CHILD_ID_VALVE_INTERLOCK no NODE_ITEMS[].
+static void setInterlockedItem(uint8_t childId, bool state) {
+  for (uint8_t i = 0; i < NODE_ITEMS_COUNT; i++) {
+    if (NODE_ITEMS[i].childId != childId) {
+      continue;
+    }
+    if ((readNodeItem(NODE_ITEMS[i].pin) > 0.5f) != state) {
+      writeNodeItem(NODE_ITEMS[i].pin, state);
+      armFailsafe(i, state);
+      node.sendItemState(i, state); // o Node-RED não comandou este child
+      Serial.print(F("INTERTRAV child "));
+      Serial.println(childId);
+    }
+    return;
+  }
+}
+
+// Chamar ANTES de escrever o estado do próprio item.
+static void applyPumpInterlock(uint8_t index, bool state) {
+  const uint8_t childId = NODE_ITEMS[index].childId;
+  if (state && childId == CHILD_ID_PUMP_INTERLOCK) {
+    setInterlockedItem(CHILD_ID_VALVE_INTERLOCK, true);
+  } else if (!state && childId == CHILD_ID_VALVE_INTERLOCK) {
+    setInterlockedItem(CHILD_ID_PUMP_INTERLOCK, false);
+  }
+}
+#endif
+
 static void checkActuatorFailsafe() {
   const uint32_t agora = millis();
 
@@ -169,6 +206,9 @@ static void checkActuatorFailsafe() {
     }
 
     actuatorDeadlineMs[i] = 0;
+#ifdef NODE99_PUMP_NEEDS_VALVE
+    applyPumpInterlock(i, false);
+#endif
     writeNodeItem(NODE_ITEMS[i].pin, false);
     node.sendItemState(i, false); // reconcilia o estado no gateway/Node-RED
 
@@ -237,6 +277,9 @@ static void reportPreemptedMuxChannel(int8_t channel) {
 }
 
 static void writeItem(uint8_t index, bool state) {
+#ifdef NODE99_PUMP_NEEDS_VALVE
+  applyPumpInterlock(index, state);
+#endif
   const int8_t preempted = writeNodeItem(NODE_ITEMS[index].pin, state);
   armFailsafe(index, state);
 
