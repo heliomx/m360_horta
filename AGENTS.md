@@ -92,6 +92,8 @@ detalhes e armadilhas MySensors ↔ MQTT ↔ Node-RED: `CLAUDE.md`.
 
 **Antes de criar qualquer novo nó**, seguir o workflow `.agent/workflows/m360-node-factory.md` (Passo 0 decide entre a placa M360-LP e hardware próprio).
 
+**Lista de materiais de campo de uma propriedade** (válvulas, vazão, tubos, conexões, fonte, placas): workflow `.agent/workflows/m360-bom-car.md`, que parte do `nodeConfig.h` do CAR e entrega uma planilha Google Sheets.
+
 ### Regras críticas do Gateway (`src/DRY/horta/gateway/`)
 
 | Padrão proibido | Regra |
