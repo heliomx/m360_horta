@@ -5,6 +5,7 @@ Planilha: no Drive do projeto (link fora do repositório, que é público)  ·  
 Horta com gotejamento já instalado e bomba ligada por chave
 manual. O M360 automatiza o sistema existente: uma solenoide, vazão, bomba e umidade do solo.
 Workflow: `.agent/workflows/m360-bom-car.md`.
+Ligações elétricas do Nó 99: [`no99/esquema_eletrico.md`](../no99/esquema_eletrico.md).
 
 ## Do firmware
 

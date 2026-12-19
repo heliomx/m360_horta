@@ -1,0 +1,140 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 960" width="1600" height="960" font-family="Arial, Helvetica, sans-serif"><rect width="1600" height="960" fill="#fff"/>
+<text x="40" y="48" font-size="26" fill="#222" text-anchor="start" font-weight="700">DF-0002 · Nó 99 · Folha 2: 12 V, 5 V e sinais</text>
+<text x="40" y="76" font-size="15" fill="#555" text-anchor="start" font-weight="400">Ponto cheio = emenda; linhas que se cruzam sem ponto não se ligam. Etiquetas (X1-n) indicam o borne de destino.</text>
+<rect x="40" y="120" width="210" height="240" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="52" y="150" font-size="16" fill="#222" text-anchor="start" font-weight="700">U1 · conversor</text>
+<text x="52" y="170" font-size="14" fill="#222" text-anchor="start" font-weight="400">LM2596</text>
+<text x="52" y="192" font-size="13" fill="#c62828" text-anchor="start" font-weight="700">ajustar em 5,0 V</text>
+<text x="52" y="209" font-size="13" fill="#c62828" text-anchor="start" font-weight="400">(máx. 5,1 V) antes</text>
+<text x="52" y="226" font-size="13" fill="#c62828" text-anchor="start" font-weight="400">de ligar a placa</text>
+<text x="242" y="145" font-size="13" fill="#222" text-anchor="end" font-weight="700">OUT+</text>
+<text x="242" y="245" font-size="13" fill="#222" text-anchor="end" font-weight="700">OUT−</text>
+<text x="242" y="295" font-size="13" fill="#222" text-anchor="end" font-weight="700">IN−</text>
+<text x="242" y="345" font-size="13" fill="#222" text-anchor="end" font-weight="700">IN+</text>
+<rect x="40" y="470" width="210" height="130" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="52" y="525" font-size="16" fill="#222" text-anchor="start" font-weight="700">G1 · fonte 12 V</text>
+<text x="52" y="546" font-size="13" fill="#222" text-anchor="start" font-weight="400">(folha 1)</text>
+<text x="242" y="505" font-size="13" fill="#222" text-anchor="end" font-weight="700">0 V</text>
+<text x="242" y="575" font-size="13" fill="#222" text-anchor="end" font-weight="700">+12 V</text>
+<text x="440" y="108" font-size="16" fill="#222" text-anchor="middle" font-weight="700">X1 · bornes</text>
+<rect x="380" y="118" width="120" height="44" rx="5" fill="#fafafa" stroke="#e07b00" stroke-width="2"/>
+<text x="440" y="145" font-size="14" fill="#e07b00" text-anchor="middle" font-weight="700">1 · +5 V</text>
+<rect x="380" y="168" width="120" height="44" rx="5" fill="#fafafa" stroke="#e07b00" stroke-width="2"/>
+<text x="440" y="195" font-size="14" fill="#e07b00" text-anchor="middle" font-weight="700">2 · +5 V</text>
+<rect x="380" y="218" width="120" height="44" rx="5" fill="#fafafa" stroke="#222" stroke-width="2"/>
+<text x="440" y="245" font-size="14" fill="#222" text-anchor="middle" font-weight="700">3 · 0 V</text>
+<rect x="380" y="268" width="120" height="44" rx="5" fill="#fafafa" stroke="#222" stroke-width="2"/>
+<text x="440" y="295" font-size="14" fill="#222" text-anchor="middle" font-weight="700">4 · 0 V</text>
+<rect x="380" y="318" width="120" height="44" rx="5" fill="#fafafa" stroke="#222" stroke-width="2"/>
+<text x="440" y="345" font-size="14" fill="#222" text-anchor="middle" font-weight="700">5 · 0 V</text>
+<rect x="380" y="368" width="120" height="44" rx="5" fill="#fafafa" stroke="#222" stroke-width="2"/>
+<text x="440" y="395" font-size="14" fill="#222" text-anchor="middle" font-weight="700">6 · 0 V</text>
+<rect x="380" y="418" width="120" height="44" rx="5" fill="#fafafa" stroke="#c62828" stroke-width="2"/>
+<text x="440" y="445" font-size="14" fill="#c62828" text-anchor="middle" font-weight="700">7 · +12 V</text>
+<rect x="380" y="468" width="120" height="44" rx="5" fill="#fafafa" stroke="#c62828" stroke-width="2"/>
+<text x="440" y="495" font-size="14" fill="#c62828" text-anchor="middle" font-weight="700">8 · +12 V</text>
+<rect x="380" y="518" width="120" height="44" rx="5" fill="#fafafa" stroke="#8e24aa" stroke-width="2"/>
+<text x="440" y="545" font-size="14" fill="#8e24aa" text-anchor="middle" font-weight="700">9 · SOL +</text>
+<rect x="380" y="568" width="120" height="44" rx="5" fill="#fafafa" stroke="#8a8a8a" stroke-width="2"/>
+<text x="440" y="595" font-size="14" fill="#8a8a8a" text-anchor="middle" font-weight="700">10 · reserva</text>
+<polyline points="392,154 392,176" fill="none" stroke="#e07b00" stroke-width="6"/>
+<polyline points="392,254 392,276" fill="none" stroke="#222" stroke-width="6"/>
+<polyline points="392,304 392,326" fill="none" stroke="#222" stroke-width="6"/>
+<polyline points="392,354 392,376" fill="none" stroke="#222" stroke-width="6"/>
+<polyline points="392,454 392,476" fill="none" stroke="#c62828" stroke-width="6"/>
+<polyline points="250,140 380,140" fill="none" stroke="#e07b00" stroke-width="2.4"/>
+<polyline points="250,240 380,240" fill="none" stroke="#222" stroke-width="2.4"/>
+<polyline points="250,290 380,290" fill="none" stroke="#222" stroke-width="2.4"/>
+<polyline points="250,340 290,340 290,440 380,440" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<polyline points="250,500 330,500 330,340 380,340" fill="none" stroke="#222" stroke-width="2.4"/>
+<polyline points="250,570 355,570 355,490 380,490" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<rect x="760" y="110" width="260" height="330" rx="5" fill="#f5f9ff" stroke="#1557b0" stroke-width="2"/>
+<text x="890" y="200" font-size="16" fill="#1557b0" text-anchor="middle" font-weight="700">A1 · placa M360-ACT</text>
+<text x="890" y="220" font-size="14" fill="#1557b0" text-anchor="middle" font-weight="400">Nó 99</text>
+<polyline points="500,140 760,140" fill="none" stroke="#e07b00" stroke-width="2.4"/>
+<polyline points="500,240 760,240" fill="none" stroke="#222" stroke-width="2.4"/>
+<text x="768" y="145" font-size="13" fill="#222" text-anchor="start" font-weight="700">J1-1 (5V)</text>
+<text x="768" y="245" font-size="13" fill="#222" text-anchor="start" font-weight="700">J1-2 (GND)</text>
+<rect x="780" y="300" width="120" height="56" rx="5" fill="#fff" stroke="#1557b0" stroke-width="2"/>
+<text x="840" y="324" font-size="13" fill="#222" text-anchor="middle" font-weight="400">Mezanino</text>
+<text x="840" y="342" font-size="13" fill="#222" text-anchor="middle" font-weight="400">RFM95W</text>
+<polyline points="840,356 840,480" fill="none" stroke="#2e7d32" stroke-width="2.4"/>
+<text x="852" y="474" font-size="13" fill="#2e7d32" text-anchor="start" font-weight="400">extensão SMA: antena 915 MHz</text>
+<text x="852" y="491" font-size="13" fill="#2e7d32" text-anchor="start" font-weight="400">do lado de fora do quadro</text>
+<text x="1012" y="145" font-size="13" fill="#e07b00" text-anchor="end" font-weight="700">J3-7</text>
+<text x="1012" y="185" font-size="13" fill="#1557b0" text-anchor="end" font-weight="700">J3-1</text>
+<text x="1012" y="245" font-size="13" fill="#1557b0" text-anchor="end" font-weight="700">J4-2</text>
+<text x="1012" y="335" font-size="13" fill="#e07b00" text-anchor="end" font-weight="700">J5-7</text>
+<text x="1012" y="375" font-size="13" fill="#2e7d32" text-anchor="end" font-weight="700">J5-1</text>
+<text x="1012" y="415" font-size="13" fill="#222" text-anchor="end" font-weight="700">J5-8</text>
+<rect x="1290" y="110" width="270" height="330" rx="5" fill="#fffaf0" stroke="#222" stroke-width="2"/>
+<text x="1432" y="180" font-size="16" fill="#222" text-anchor="middle" font-weight="700">K1/K2 · módulo relé</text>
+<text x="1432" y="200" font-size="14" fill="#222" text-anchor="middle" font-weight="400">2 canais, 5 V</text>
+<text x="1432" y="232" font-size="14" fill="#c62828" text-anchor="middle" font-weight="700">RETIRAR o jumper</text>
+<text x="1432" y="250" font-size="14" fill="#c62828" text-anchor="middle" font-weight="700">JD-VCC–VCC</text>
+<text x="1298" y="145" font-size="13" fill="#222" text-anchor="start" font-weight="700">VCC</text>
+<text x="1298" y="185" font-size="13" fill="#222" text-anchor="start" font-weight="700">IN1</text>
+<text x="1298" y="245" font-size="13" fill="#222" text-anchor="start" font-weight="700">IN2</text>
+<text x="1298" y="305" font-size="13" fill="#222" text-anchor="start" font-weight="700">JD-VCC</text>
+<text x="1298" y="345" font-size="13" fill="#222" text-anchor="start" font-weight="700">GND</text>
+<polyline points="1020,140 1290,140" fill="none" stroke="#e07b00" stroke-width="2.4"/>
+<text x="1155" y="133" font-size="12" fill="#e07b00" text-anchor="middle" font-weight="400">branco-marrom</text>
+<polyline points="1020,180 1290,180" fill="none" stroke="#1557b0" stroke-width="2.4"/>
+<text x="1155" y="173" font-size="12" fill="#1557b0" text-anchor="middle" font-weight="400">branco-laranja · válvula</text>
+<polyline points="1020,240 1290,240" fill="none" stroke="#1557b0" stroke-width="2.4"/>
+<text x="1155" y="233" font-size="12" fill="#1557b0" text-anchor="middle" font-weight="400">laranja · bomba</text>
+<polyline points="1262,300 1290,300" fill="none" stroke="#e07b00" stroke-width="2.4"/>
+<rect x="1222.6" y="288" width="39.4" height="24" rx="5" fill="#fff" stroke="#e07b00" stroke-width="2"/>
+<text x="1242.3" y="305" font-size="13" fill="#e07b00" text-anchor="middle" font-weight="700">X1-2</text>
+<polyline points="1262,340 1290,340" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="1222.6" y="328" width="39.4" height="24" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1242.3" y="345" font-size="13" fill="#222" text-anchor="middle" font-weight="700">X1-4</text>
+<text x="1330" y="430" font-size="13" fill="#222" text-anchor="middle" font-weight="700">COM1</text>
+<text x="1400" y="430" font-size="13" fill="#222" text-anchor="middle" font-weight="700">NA1</text>
+<text x="1470" y="430" font-size="13" fill="#222" text-anchor="middle" font-weight="700">COM2</text>
+<text x="1535" y="430" font-size="13" fill="#222" text-anchor="middle" font-weight="700">NA2</text>
+<polyline points="1330,440 1330,470" fill="none" stroke="#c62828" stroke-width="2.4"/>
+<rect x="1310.5" y="470" width="39.4" height="24" rx="5" fill="#fff" stroke="#c62828" stroke-width="2"/>
+<text x="1330.2" y="487" font-size="13" fill="#c62828" text-anchor="middle" font-weight="700">X1-7</text>
+<polyline points="1400,440 1400,470" fill="none" stroke="#8e24aa" stroke-width="2.4"/>
+<rect x="1380.5" y="470" width="39.4" height="24" rx="5" fill="#fff" stroke="#8e24aa" stroke-width="2"/>
+<text x="1400.2" y="487" font-size="13" fill="#8e24aa" text-anchor="middle" font-weight="700">X1-9</text>
+<polyline points="1470,440 1470,470" fill="none" stroke="#222" stroke-width="2.4"/>
+<polyline points="1535,440 1535,470" fill="none" stroke="#222" stroke-width="2.4"/>
+<rect x="1445" y="470" width="115" height="42" rx="5" fill="#fff" stroke="#222" stroke-width="2"/>
+<text x="1502" y="488" font-size="13" fill="#c62828" text-anchor="middle" font-weight="700">220 V</text>
+<text x="1502" y="505" font-size="13" fill="#222" text-anchor="middle" font-weight="400">folha 1</text>
+<rect x="820" y="610" width="260" height="170" rx="5" fill="#fdf7ff" stroke="#8e24aa" stroke-width="2"/>
+<text x="955" y="690" font-size="15" fill="#222" text-anchor="middle" font-weight="700">Y1 · válvula solenoide</text>
+<text x="955" y="710" font-size="13" fill="#222" text-anchor="middle" font-weight="400">12 V DC, NF, no ramal</text>
+<polyline points="500,390 640,390 640,640 820,640" fill="none" stroke="#222" stroke-width="2.4"/>
+<polyline points="500,540 600,540 600,750 820,750" fill="none" stroke="#8e24aa" stroke-width="2.4"/>
+<text x="828" y="645" font-size="13" fill="#222" text-anchor="start" font-weight="400">fio −</text>
+<text x="828" y="755" font-size="13" fill="#222" text-anchor="start" font-weight="400">fio +</text>
+<circle cx="700" cy="640" r="5" fill="#222"/>
+<circle cx="700" cy="750" r="5" fill="#8e24aa"/>
+<polyline points="700,640 700,750" fill="none" stroke="#222" stroke-width="2.4"/>
+<polygon points="684,680 716,680 700,708" fill="#222" />
+<polyline points="684,709 716,709" fill="none" stroke="#222" stroke-width="4"/>
+<text x="724" y="690" font-size="13" fill="#222" text-anchor="start" font-weight="700">V1 · 1N5408</text>
+<text x="724" y="707" font-size="13" fill="#222" text-anchor="start" font-weight="400">faixa no +</text>
+<text x="530" y="800" font-size="13" fill="#222" text-anchor="start" font-weight="400">Cabo PP 2 × 2,5 mm², ≈ 22 m, emendas com gel junto à válvula.</text>
+<text x="530" y="818" font-size="13" fill="#222" text-anchor="start" font-weight="400">O diodo fica no quadro, entre X1-9 (faixa) e X1-6.</text>
+<rect x="1290" y="610" width="270" height="170" rx="5" fill="#f6fbf6" stroke="#2e7d32" stroke-width="2"/>
+<text x="1440" y="690" font-size="15" fill="#222" text-anchor="middle" font-weight="700">B1 · sensor de vazão</text>
+<text x="1440" y="710" font-size="13" fill="#222" text-anchor="middle" font-weight="400">YF-DN40, no ramal</text>
+<polyline points="1020,330 1190,330 1190,640 1290,640" fill="none" stroke="#e07b00" stroke-width="2.4"/>
+<text x="1298" y="645" font-size="12" fill="#e07b00" text-anchor="start" font-weight="700">vermelho</text>
+<text x="1282" y="633" font-size="12" fill="#e07b00" text-anchor="end" font-weight="400">branco-marrom</text>
+<polyline points="1020,370 1150,370 1150,700 1290,700" fill="none" stroke="#2e7d32" stroke-width="2.4"/>
+<text x="1298" y="705" font-size="12" fill="#2e7d32" text-anchor="start" font-weight="700">amarelo</text>
+<text x="1282" y="693" font-size="12" fill="#2e7d32" text-anchor="end" font-weight="400">branco-laranja</text>
+<polyline points="1020,410 1110,410 1110,760 1290,760" fill="none" stroke="#222" stroke-width="2.4"/>
+<text x="1298" y="765" font-size="12" fill="#222" text-anchor="start" font-weight="700">preto</text>
+<text x="1282" y="753" font-size="12" fill="#222" text-anchor="end" font-weight="400">marrom</text>
+<text x="1100" y="800" font-size="13" fill="#222" text-anchor="start" font-weight="400">Cabo CAT5e, ≈ 22 m: plugue RJ45 no J5, emendas com gel junto ao sensor.</text>
+<rect x="40" y="850" width="1520" height="86" rx="5" fill="#fafafa" stroke="#bbb" stroke-width="2"/>
+<text x="56" y="876" font-size="14" fill="#222" text-anchor="start" font-weight="400">Cabos J3, J4 e J5: T568B. Os fios do CAT5e que não aparecem aqui ficam isolados, inclusive o marrom (pino 8) do J3 e do J4.</text>
+<text x="56" y="898" font-size="14" fill="#222" text-anchor="start" font-weight="400">Nunca ligar o 0 V ao neutro nem ao terra. O 220 V do canal 2 não divide canaleta nem eletroduto com os 12 V, 5 V e sinais.</text>
+<text x="56" y="920" font-size="14" fill="#c62828" text-anchor="start" font-weight="700">Antes de ligar o módulo, o sensor ou a placa: medir 5,0 V em X1-1/X1-3 e conferir os pinos 7 e 8 no plugue.</text>
+</svg>
