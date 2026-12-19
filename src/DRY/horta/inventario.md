@@ -44,7 +44,7 @@ O sub-projeto **Horta** opera com **três gateways independentes** (`UF/CAR`), c
 | Gateway (`UF/CAR`) | Prefixo MQTT | Rádio | Env do Gateway (Nó 0) | Nós na rede | Finalidade |
 |---|---|---|---|---|---|
 | **`DF/0001`** | `m360/DF/0001` | **nRF24L01+** (2,4 GHz, ch 76, 250 kbps) | `d1gw_0001` (protótipo) · `gw_0001` (M360-GW) | **1, 2, 4, 99** | Rede da estufa em campo |
-| **`DF/0002`** | `m360/DF/0002` | **RFM95W / LoRa** (916,8 MHz, BW125/CR45/SF7) | `d1gw_0002_lora` (protótipo) · `gw_0002_lora` (M360-GW) | **1, 99** | Segunda rede (LoRa — Nós **01** e **99**; o 99 com uma solenoide e vazão, §7.6) |
+| **`DF/0002`** | `m360/DF/0002` | **RFM95W / LoRa** (916,8 MHz, BW125/CR45/SF7) | `d1gw_0002_lora` (protótipo) · `gw_0002_lora` (M360-GW) | **1, 99** | Segunda rede (LoRa — Nós **01** e **99**; o 99 com uma solenoide, bomba de irrigação e vazão, §7.6) |
 | **`DF/0003`** | `m360/DF/0003` | **RFM95W / LoRa** (**918,4 MHz**, canal k = 16 da grade D-09, BW125/CR45/SF7) | `gw_0003_lora` (M360-GW) | **1, 99** | "Horta Daí": 4 setores de gotejamento (desde 2026-12-18; placas ainda não gravadas) |
 
 > **O CAR não vem do env:** fica na `M360DeviceConfig` (EEPROM) e é gravado pelo
@@ -65,14 +65,14 @@ O sub-projeto **Horta** opera com **três gateways independentes** (`UF/CAR`), c
 | **`0001`** | **99** | `act99_0001` (M360-ACT) · `act99_0001_rep` · `nano99_0001` · `nano99_0001_rep` (legado) | Pro Mini 3,3 V/8 MHz · Nano 5V | `ALWAYS_ON` (`REPEATER` nos `_rep`) | ACT: 21, 31–39 · Nano: 11, 12, 21, 31–39 | Sim — comandos e vazão; clima (11, 12) só com o Nano e só para o gráfico "Clima (Nó 99)" — a fonte de clima é o Nó 4 |
 | **`0002`** | **0** | `d1gw_0002_lora` (protótipo) · `gw_0002_lora` (M360-GW) | ESP8266 D1 Mini · D1 Mini no carrier M360-GW | — | — | Gateway MQTT `m360/DF/0002` (não tem children) |
 | **`0002`** | **1** | `lp01_0002_lora` (M360-LP) | Pro Mini 16 MHz com clock ÷ 2 (`LP_CLOCK_DIV2`), roda a 8 MHz | `LOW_POWER` (bateria + painel solar, intervalo 30 min) | 1–6 | Sim — Filtro Umidade Solo Canteiro A |
-| **`0002`** | **99** | `act99_0002_lora` (M360-ACT com mezanino RFM95W, COM15) | Pro Mini 16 MHz (`pro16MHzatmega328`), 5 V na entrada | `ALWAYS_ON` | 21, 31 | Painel manual (31) e vazão (21); perfil `solo-gotejamento` (§7.6) |
+| **`0002`** | **99** | `act99_0002_lora` (M360-ACT com mezanino RFM95W, COM15) | Pro Mini 16 MHz (`pro16MHzatmega328`), 5 V na entrada | `ALWAYS_ON` | 21, 31, 38 | Painel manual (31 e 38), vazão (21) e backstop do Reconciliador (31, 38); perfil `solo-gotejamento` (§7.6) |
 | **`0003`** | **0** | `gw_0003_lora` (M360-GW) | D1 Mini no carrier M360-GW + RFM95W | — | — | Gateway MQTT `m360/DF/0003` (não tem children) |
 | **`0003`** | **1** | `lp01_0003_lora` (M360-LP) | Pro Mini 3,3 V/8 MHz | `LOW_POWER` (bateria + painel solar, intervalo 30 min) | 1–7, 9, 11, 12 | Telemetria e mapa; nenhuma automação ainda (§4.1) |
 | **`0003`** | **99** | `act99_0003_lora` (M360-ACT com mezanino RFM95W) | Pro Mini 3,3 V/8 MHz | `ALWAYS_ON` | 21, 31–34 | Painel manual (só 31–33 têm botão), backstop do Reconciliador (31–34); perfil `solo-gotejamento` (§7.5) |
 
 **Total por gateway:**
 - **Gateway `0001`:** 27 children declarados (6 + 6 + 3 + 12) com o Nó 99 no Nano, ou 25 na M360-ACT (sem os children 11 e 12); mais os 3 reservados (253, 254, 255) por nó.
-- **Gateway `0002`:** 8 children declarados (6 no Nó 1 + 2 no Nó 99: child 21 e 31); mais os 3 reservados (253, 254, 255) por nó.
+- **Gateway `0002`:** 9 children declarados (6 no Nó 1 + 3 no Nó 99: child 21, 31 e 38); mais os 3 reservados (253, 254, 255) por nó.
 - **Gateway `0003`:** 15 children declarados (10 no Nó 1 + 5 no Nó 99: child 21 e 31–34); mais os 3 reservados (253, 254, 255) por nó.
 
 *Nota de Hardware:* Os children, rótulos (`label`), tipos `S_*`/`V_*` e payloads do Nó **1** (§4) são idênticos nos gateways `0001` e `0002`; o Nó **99** da `0002` tem os seus (§7.6), e a `0003` também (§4.1 e §7.5). Todos os módulos nRF24L01+ possuem capacitor de desacoplamento instalado (premissa de hardware confirmada). O rádio é escolhido por rede: a rede **`0001`** (estufa) usa **nRF24L01+** (`[common] radio_flags` e `[proto_rf24]`), o Kit Hélio usa `[kit_helio]` (Apêndice A), a rede **`0002`** usa **RFM95W / LoRa 916,8 MHz** (`${lora_net.flags}`: `d1gw_0002_lora`, `gw_0002_lora`, `lp01_0002_lora` e `act99_0002_lora`), e a rede **`0003`** usa **RFM95W / LoRa 918,4 MHz** (`${lora_0003.flags}`, em `cars/DF-0003/platformio.ini`: `gw_0003_lora`, `lp01_0003_lora` e `act99_0003_lora`). Frequências diferentes porque os IDs de nó (1 e 99) se repetem: na mesma frequência, um gateway leria os nós do outro. O canal por propriedade em tempo de execução (grade D-09 pelo portal) ainda não existe; por ora a frequência sai do env.
@@ -250,7 +250,7 @@ por porta. O `reportIntervalMin = 1` declarado não tem efeito (campo não lido 
 ## 7. Nó 99 — `99nodeReles` (atuação central da estufa)
 
 **Env:** `act99_0001` · `act99_0001_rep` (placa **M360-ACT**, Pro Mini 3,3 V / 8 MHz, `-D NODE99_BOARD_ACT`) · `act99_0002_lora` (mesma placa na rede LoRa `0002`, mezanino RFM95W, `${lora_net.flags}`) · `nano99_0001` · `nano99_0001_rep` (Nano 5 V, legado). Os `_rep` são o mesmo hardware com `MY_REPEATER_FEATURE`. É um fonte só: a flag muda a pinagem e remove o DHT.
-**Itens:** `NODE_ITEMS[]`, rótulos e tempos do failsafe ficam na cópia de cada propriedade (via `-I`), desde 2026-12-18: `cars/DF-0001/no99/nodeConfig.h` (`act99_0001*`, `nano99_0001*`) e `cars/DF-0002/no99/nodeConfig.h` (`act99_0002_lora`). O `.cpp` é o mesmo para todas. A cópia do `DF-0001` tem o perfil **hidroponia**, descrito nas tabelas abaixo; a do `DF-0002` era igual até 2026-12-18 e hoje tem uma solenoide e a vazão (§7.6).
+**Itens:** `NODE_ITEMS[]`, rótulos e tempos do failsafe ficam na cópia de cada propriedade (via `-I`), desde 2026-12-18: `cars/DF-0001/no99/nodeConfig.h` (`act99_0001*`, `nano99_0001*`) e `cars/DF-0002/no99/nodeConfig.h` (`act99_0002_lora`). O `.cpp` é o mesmo para todas. A cópia do `DF-0001` tem o perfil **hidroponia**, descrito nas tabelas abaixo; a do `DF-0002` era igual até 2026-12-18 e hoje tem uma solenoide, a bomba de irrigação e a vazão (§7.6).
 **Perfil:** `M360_ALWAYS_ON` — fonte fixa, timer por `millis()`, nunca dorme; `M360_REPEATER` nos envs `_rep`
 **Repareamento (só M360-ACT):** ímã no reed (A4) por 3 s → nova busca do gateway, reapresentação dos children e reenvio da vazão (21) e da bateria, sem reboot; o estado dos relés 31–39 **não** é reenviado; publica `REJOIN` / `REJOIN:OK` no child 253 (debug). Nenhum child novo.
 **Hardware:** MUX CD74HC4067 + 9 relés + sensor de vazão YF-S201; **DHT11 só no Nano** — a M360-ACT não tem o sensor (decisão de 2026-10-14)
@@ -405,21 +405,37 @@ desliga o anterior.
 > **Node-RED ainda não opera esta propriedade por inteiro:** os 4 setores têm botão no `Painel de Válvulas`
 > (montado pela apresentação, §8), mas não há automação de rega. Ver §4.1.
 
-### 7.6 Nó 99 da `DF/0002` — uma solenoide e vazão (desde 2026-12-18)
+### 7.6 Nó 99 da `DF/0002` — uma solenoide, bomba de irrigação e vazão (bomba desde 2026-12-19)
 
 **Env:** `act99_0002_lora` (M360-ACT com Pro Mini 16 MHz e mezanino RFM95W, `cars/DF-0002/no99/nodeConfig.h`)
-**Perfil:** `M360_ALWAYS_ON`. O hardware da propriedade é **uma válvula solenoide e um sensor de vazão**.
+**Perfil:** `M360_ALWAYS_ON`. O hardware da propriedade é **uma válvula solenoide, a bomba do poço e um sensor de vazão**.
 Até 2026-12-18 o nó levava a cópia do perfil hidroponia (21, 31–39), que apresentava 8 relés sem carga.
-Partiu do modelo de §7.4 com um setor só, no canal 0 do MUX, e **sem bomba** (o A0, child 38, fica fora).
-O nó apresenta 2 children; os relés fora do `NODE_ITEMS[]` ficam desligados pelo `initSensors()`.
+Partiu do modelo de §7.4 com um setor só, no canal 0 do MUX, e a bomba **intertravada** com a válvula (abaixo).
+O nó apresenta 3 children; os relés fora do `NODE_ITEMS[]` ficam desligados pelo `initSensors()`.
 
 | Child | Constante | Label | `kind` | `S_*` | `V_*` | Payload | Campo `pin` | Pino/canal | Failsafe | Carga |
 |---:|---|---|---|---|---|---|---|---|---:|---|
 | **21** | `CHILD_ID_FLOW` | `Vazao.Irrig` | `M360_SENSOR` | `S_WATER` | `V_FLOW` (34) | float, 1 casa | -1 | D3 (INT1) | — | YF-S201 |
 | **31** | `CHILD_ID_SOL_A` | `Sol.Setor1` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | bool (`0`/`1`) | 100 | MUX C0 | 600 s | Solenoide |
+| **38** | `CHILD_ID_BOMBA_IRRIG` (= `CHILD_ID_NFT_PUMP`) | `BombaIrrig` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | bool (`0`/`1`) | `PIN_NFT_PUMP` = A0 | Nativo A0 (porta J4) | 600 s | Bobina do contator da bomba, no quadro existente |
 
-`reportIntervalMin` 0, `wakeOnRadio` false e `flags` 0 nos dois. Sem o 39, o Node-RED detecta o perfil
-`solo-gotejamento` (§8.0) e o `Painel de Válvulas` mostra só o botão do 31 para este gateway.
+`reportIntervalMin` 0, `wakeOnRadio` false e `flags` 0 em todos. Sem o 39, o Node-RED detecta o perfil
+`solo-gotejamento` (§8.0), o `Painel de Válvulas` mostra só o botão do 31 para este gateway e o painel
+de bombas mostra "Bomba Irrig." no 38.
+
+**Intertravamento bomba × válvula** (`NODE99_PUMP_NEEDS_VALVE` no `nodeConfig.h`, `applyPumpInterlock()` em
+`99nodeReles.cpp`; só esta propriedade define a flag). A água só tem saída pela válvula, então bomba ligada
+implica válvula aberta, também no failsafe e com a rede fora do ar. Um comando pode gerar **dois ecos**, e o
+do child que o Node-RED não comandou sai primeiro:
+
+| Evento | O que o nó faz | Ecos, na ordem |
+|---|---|---|
+| ON no 38 com a válvula fechada | Abre a válvula e liga a bomba | `31→1`, `38→1` |
+| OFF no 31, ou failsafe do 31, com a bomba ligada | Desliga a bomba e fecha a válvula | `38→0`, `31→0` |
+| OFF no 38 | Só a bomba; a válvula fica até o OFF ou o failsafe dela | `38→0` |
+
+A rega contínua fica limitada a 600 s, contados da abertura da válvula. A chave manual do quadro aciona o
+contator sem passar pelo nó: o intertravamento **não** cobre esse caminho.
 
 ---
 

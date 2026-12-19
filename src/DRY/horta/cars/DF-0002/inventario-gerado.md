@@ -23,9 +23,10 @@ Envs: `lp01_0002_lora` — 6 children
 
 ## Nó 99
 
-Envs: `act99_0002_lora` — 2 children
+Envs: `act99_0002_lora` — 3 children
 
 | Child | Label | `kind` | `S_*` | `V_*` | Pino | `reportIntervalMin` | Amostras | `wakeOnRadio` | `flags` |
 |---:|---|---|---|---|---|:---:|:---:|:---:|:---:|
 | **21** | `Vazao.Irrig` | `M360_SENSOR` | `S_WATER` | `V_FLOW` (34) | — | 0 | 1 | false | 0 |
 | **31** | `Sol.Setor1` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | MUX C0 | 0 | 1 | false | 0 |
+| **38** | `BombaIrrig` | `M360_ACTUATOR` | `S_BINARY` | `V_STATUS` (2) | A0 | 0 | 1 | false | 0 |
