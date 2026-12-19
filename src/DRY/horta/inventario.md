@@ -402,8 +402,8 @@ desliga o anterior.
 > setor 4 (600 s), no mesmo canal 3 do MUX. Por isso o 34 não decide o perfil no Node-RED (§8.0): quem
 > decide é o 39. O `Reconciliador de Irrigacao` vigia o 34 só no perfil `solo-gotejamento`.
 >
-> **Node-RED ainda não opera esta propriedade por inteiro:** o painel manual de solenoides só tem botões
-> para 31–33 (o setor 4 não tem botão) e não há automação de rega. Ver §4.1.
+> **Node-RED ainda não opera esta propriedade por inteiro:** os 4 setores têm botão no `Painel de Válvulas`
+> (montado pela apresentação, §8), mas não há automação de rega. Ver §4.1.
 
 ---
 
@@ -417,10 +417,11 @@ Sincronizador ACK, não erro de log.
 
 | Nó / Child | Onde aparece no flow | Uso |
 |---|---|---|
-| 99 / 31 | `Controlador Canteiro A`, `Despachante & Feedback Imediato Solenóides`, `mqtt out` | Liga/desliga Solenóide A |
-| 99 / 32 | `Motor de Regras Canteiro B`, `Despachante & Feedback Imediato Solenóides`, `mqtt out` | Liga/desliga Solenóide B |
-| 99 / 33 | `Despachante & Feedback Imediato Solenóides` (aba *Fluxo 2 - Solenóides*) | Liga/desliga Solenóide C |
-| 99 / 34 (só solo-gotejamento de 4 setores) | `Reconciliador de Irrigacao` (backstop de 11 min) | Solenoide do setor 4 (`DF/0003`, §7.5). Sem botão no painel manual ainda. Na hidroponia o 34 é peristáltica e o Node-RED não o endereça |
+| 99 / 31 | `Controlador Canteiro A`, `Despachante & Feedback Imediato Solenóides`, `Painel de Válvulas (pela apresentação)`, `mqtt out` | Liga/desliga Solenóide A |
+| 99 / 32 | `Motor de Regras Canteiro B`, `Despachante & Feedback Imediato Solenóides`, `Painel de Válvulas (pela apresentação)`, `mqtt out` | Liga/desliga Solenóide B |
+| 99 / 33 | `Despachante & Feedback Imediato Solenóides`, `Painel de Válvulas (pela apresentação)` (aba *Fluxo 2 - Solenóides*) | Liga/desliga Solenóide C |
+| 99 / 34 (só solo-gotejamento de 4 setores) | `Reconciliador de Irrigacao` (backstop de 11 min), `Painel de Válvulas (pela apresentação)` | Solenoide do setor 4 (`DF/0003`, §7.5). Na hidroponia o 34 é peristáltica: o painel de válvulas não o mostra e o Node-RED não o endereça |
+| 99 / 31–37 (válvulas) | `Painel de Válvulas (pela apresentação)` (aba *Fluxo 2 - Solenóides*) | Um par Ligar/Desligar por child `S_BINARY` que o Nó 99 do gateway selecionado **apresentou**, com o rótulo da apresentação. Com o 39 apresentado (hidroponia), só 31–33; sem ele (solo-gotejamento), 31–37. Setor novo no `nodeConfig.h` ganha botão na próxima apresentação, sem editar o flow. Os botões fixos de 31–33 continuam ao lado até a conferência no campo |
 | 99 / 38 | `Despachante & Feedback Imediato Bombas` (aba *Fluxo 2 - Bombas*), `Reconciliador de Irrigacao` (só no solo-gotejamento) | Liga/desliga Bomba NFT; no perfil solo-gotejamento é a bomba de irrigação, e o `Processador Feedback Visual Bombas` troca o rótulo do botão para "Bomba Irrig." |
 | 99 / 39 | `Despachante & Feedback Imediato Bombas` | Liga/desliga Bomba Oxi. No perfil solo-gotejamento o child não existe: os botões ficam cinza ("Sem Oxi (solo)") e o Despachante recusa o comando sem ir ao rádio |
 | 99 / 11, 12 | `Filtro Temp/Hum Ar` → gráfico "Clima (Nó 99)" | Só exibição, e só com o Nó 99 no Nano (`nano99_0001`); a M360-ACT não publica esses children. **Não alimentam mais nenhuma lógica** (2026-10-17) |
@@ -502,6 +503,13 @@ Falhas` alerta os dois no Telegram, com o gateway de origem.
   - $< 350\text{ ADC}$: Solo saturado / Capacidade de campo (Standby).
   - $350\text{ a }850\text{ ADC}$: Escala contínua de déficit hídrico mapeada em lâmina de reposição líquida ($0\text{ a }3.5\text{ mm}$ com cap de $4.5\text{ mm}$).
   - $\ge 700\text{ ADC}$: Limiar de estresse hídrico crítico (sobrepõe adiamento por chuva).
+  - **Só para exibição**, os `Gráficos por Grandeza` (aba *ACK Handling*) mostram o solo em
+    **índice relativo %** = `100 × (1023 − ADC) / 1023` (alto = úmido), sem calibração por sonda.
+    Não é umidade volumétrica. O Motor de Regras continua em ADC. `V_PERCENTAGE` (3) entra sem conversão.
+- **Gráficos por Grandeza:** uma série por child, nome `Nó <id> · <rótulo da apresentação>`, de qualquer nó
+  do gateway selecionado, agrupada pelo `V_*`: solo (`V_LEVEL`/`V_PERCENTAGE`), temperatura (`V_TEMP`),
+  umidade do ar (`V_HUM`) e bateria (`V_VOLTAGE`). Histórico `hist_g_<grandeza>_<gwCar>` com no máximo
+  1 ponto a cada 10 min por série, 7 dias. Mudar o `V_*` de um child muda o gráfico em que ele aparece.
 - **Motor Agroclimático do Canteiro B (Open-Meteo + IoT):** clima local do **Nó 4** (V_TEMP °C e V_HUM %, children 11/12), integrado a $ET_0$ FAO-56 Penman-Monteith, VPD, radiação solar, vento e previsão de chuva com corte mínimo de duração $> 3\text{ minutos}$ ($180\text{ s}$) — ver documentação detalhada em [`docs/motor_agroclimatico_manejo360.md`](../../../docs/motor_agroclimatico_manejo360.md).
 - **Temperatura** (`V_TEMP`): °C, 1 casa decimal.
 - **Umidade do ar** (`V_HUM`): % relativa, 1 casa decimal.
