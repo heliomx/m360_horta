@@ -26,6 +26,8 @@ desktop.ini
 # Os demais arquivos de .vscode/ (extensions, settings, tasks) continuam versionados.
 .vscode/c_cpp_properties.json
 .vscode/launch.json
+compile_commands.json
+.clangd
 
 .bmad-loop/runs/
 .bmad-loop/cache/
