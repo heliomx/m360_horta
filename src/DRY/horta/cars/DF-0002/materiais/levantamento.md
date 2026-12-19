@@ -35,7 +35,8 @@ Workflow: `.agent/workflows/m360-bom-car.md`.
 - **Rega:** na primeira semana o sistema só mede quanto dura a rega atual; depois o firmware assume.
 - **Quadro:** a ACT vai dentro do quadro existente, sem caixa IP65 própria.
 - **Gateway:** na sede, junto ao Wi-Fi, com fonte de 5 V própria.
-- **Nó 1:** junto ao primeiro canteiro, com bateria e painel solar.
+- **Nó 1:** com bateria e painel solar. Informado primeiro junto ao primeiro canteiro; a foto
+  atualizada o põe no meio da área (ver abaixo).
 - **Estoque:** nada (placas, rádios, solenoide, sondas, fontes, bateria e painel a comprar).
 
 ## Fotos usadas
@@ -47,9 +48,46 @@ Workflow: `.agent/workflows/m360-bom-car.md`.
 | `fda29d70….jpg`, `aff01648….jpg`, `7819eb73….jpg` | Quadro: C32, DR 40 A 30 mA, C10, 2× C16, JPF-1, 2 contatores, bornes |
 | `e269633e….jpg` | Contatores CJX2-18 e relés térmicos; as faixas parecem 2,5–4 A e 7–10 A |
 | `72636ad2….jpg`, `754b6067….jpg` | Bornes, barramentos de neutro e terra, ligação do JPF-1 |
+| Vista aérea (`.jpeg`) | Vista aérea anotada pelo usuário: ver abaixo |
 
-Fora do repositório, na pasta de campo do DF-0002. Não há foto dos
-canteiros, do ponto de água nem do caminho da tubulação.
+Fora do repositório, na pasta de campo do DF-0002.
+
+### Vista aérea (recebida em 2026-12-19)
+
+- **Água:** o "poço" é um reservatório aberto, revestido de manta, com água esverdeada (provável alga).
+  A bomba está na borda e o quadro a poucos metros dela, ao ar livre.
+- **Área:** os 4 canteiros ficam no meio de um bloco de cerca de 15, com outros acima e abaixo.
+- **Tubulação:** linhas saem da bomba em direção à sede. Um tubo corre pela cabeceira dos canteiros e parece
+  contínuo no bloco todo. Um ramal curto liga uma linha da bomba a ele junto ao canto inferior direito
+  da área irrigada.
+- **Válvula e sensor: no ramal**, e não no ponto marcado na foto (tubo da cabeceira, abaixo do ramal).
+  O usuário confirmou em 2026-12-19 que a água dos 4 canteiros entra pelo ramal e que o tubo da
+  cabeceira é fechado nos dois limites da área, com registros independentes. Esses registros ficam
+  fechados para a válvula e a vazão valerem só para os 4 canteiros.
+- **A confirmar:** há dois tubos paralelos no ponto do ramal. Saber qual alimenta os canteiros, se o outro
+  está fechado, o diâmetro e se algum outro setor recebe água por ali.
+- **Escala:** pilhas de tubo junto ao reservatório, supostas de barras de 6 m, dão 16 a 17,5 px/m. É
+  aproximada (foto inclinada).
+- **Nó 1 (foto atualizada às 13:00):** dentro da área, no meio de uma linha com **4 pontos de medição**
+  ao longo dos canteiros, dois de cada lado. O usuário confirmou **6 sondas** no total
+  (2026-12-19), como no firmware. **Adotados 3 pontos** com 10 e 30 cm: sai o
+  que fica a ≈ 6 m do nó, do lado oposto ao tubo da cabeceira. Ficam os de ≈ 12, 6 e 16 m.
+- **Cabo das sondas:** o maior cai de 30 m para ≈ 17 m. Com 3 cabos, a soma é de até 39 m com as
+  descidas; os 80 m de CAT5e da lista bastam.
+
+| Distância | Informada | Pela foto |
+|---|---|---|
+| Quadro → ponto marcado na foto | 20 m | ≈ 19 a 21 m |
+| Quadro → ramal (posição adotada) | — | ≈ 21 a 23 m; a lista usa 22 m |
+| Comprimento do canteiro | 30 m | ≈ 40 a 44 m |
+| Quadro → sede | 100 m | ≈ 50 m em linha reta |
+| Quadro → Nó 1 | 25 m | ≈ 36 a 39 m |
+| Nó 1 → sede | — | ≈ 20 a 22 m |
+| Nó 1 → pontos de medição | — | ≈ 12, 6, 6 e 16 m |
+| Entre pontos vizinhos | 15 m | ≈ 6, 12 e 11 m |
+
+Com 40 a 44 m de canteiro, a vazão estimada sobe de 32 para 43 a 47 L/min: a válvula e o YF-DN40
+continuam servindo, e a bomba passa a trabalhar no mínimo da etiqueta ou acima dele (43 L/min).
 
 ## Conferências (Passo 3)
 
@@ -60,7 +98,7 @@ canteiros, do ponto de água nem do caminho da tubulação.
 | Vazão × sensor | YF-S201 (até 30 L/min, ½") não serve. YF-DN40 (1½", 5 a 150 L/min) |
 | Vazão × solenoide | Válvula de irrigação de 1½" pede mais vazão (Hunter PGV-151: 75 a 450 L/min). Especificada ação direta, 0 bar |
 | Tubo × rosca | Azul DN 50 tem DE 50,5 mm (catálogo Tigre Irrigação 2020); rosca de 1½", não 2" |
-| Queda de tensão, 20 m | 0,91 V com 2,5 mm² e bobina de 38 W (pior caso); limite de 1,2 V |
+| Queda de tensão, 22 m | 1,00 V com 2,5 mm² e bobina de 38 W (pior caso); limite de 1,2 V |
 | Fonte de 12 V | Mínimo calculado de 5,3 A; especificada 6,3 A |
 | Vazão × bomba | 32 L/min fica abaixo da vazão mínima da etiqueta (43 L/min): medir no local |
 | Antena | O quadro parece metálico: antena da ACT do lado de fora |
@@ -78,8 +116,8 @@ Os itens 2 e 3 exigem atualizar `inventario.md` §7.6 na mesma entrega.
 
 ## Pendências abertas
 
-As 13 da aba `Pendências` da planilha. As que mudam a compra: vazão real do setor, roscas da válvula
-e do sensor, potência da bobina e posição dos pontos de medição.
+As da aba `Pendências` da planilha (a nº 5, posição das sondas, está resolvida). As que mudam a compra: vazão real do setor, roscas da válvula e
+do sensor e potência da bobina.
 
 **Cuidado na instalação:** a válvula é normalmente fechada. Na semana de medição, ligar a bomba pela
 chave com a válvula instalada e fechada deixa os 4 canteiros sem rega, e a bomba sem saída de água se
