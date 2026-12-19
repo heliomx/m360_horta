@@ -28,6 +28,10 @@ Workflow: `.agent/workflows/m360-bom-car.md`.
   tomada → quadro 0,25 m; Nó 1 → Nó 99 25 m; Nó 99 → gateway 100 m.
 - **Sondas:** primeiro foram descritos 2 pares a 15 m; depois o usuário mandou considerar 6.
 - **Bomba:** o M360 deve ligá-la, por um relé que usa a estrutura do quadro existente.
+- **Uso manual da bomba:** o agricultor deve poder ligá-la para irrigar outros setores, fora do
+  escopo da válvula e do sensor de vazão. Chave de 3 posições no quadro (manual, desligado,
+  automático): em manual, o contator não depende do M360. A válvula e o sensor ficam **depois** da
+  derivação dos outros setores, só no ramal dos 4 canteiros.
 - **Rega:** na primeira semana o sistema só mede quanto dura a rega atual; depois o firmware assume.
 - **Quadro:** a ACT vai dentro do quadro existente, sem caixa IP65 própria.
 - **Gateway:** na sede, junto ao Wi-Fi, com fonte de 5 V própria.
@@ -78,4 +82,5 @@ As 13 da aba `Pendências` da planilha. As que mudam a compra: vazão real do se
 e do sensor, potência da bobina e posição dos pontos de medição.
 
 **Cuidado na instalação:** a válvula é normalmente fechada. Na semana de medição, ligar a bomba pela
-chave com a válvula instalada e fechada deixa a bomba sem saída de água.
+chave com a válvula instalada e fechada deixa os 4 canteiros sem rega, e a bomba sem saída de água se
+os registros dos outros setores também estiverem fechados.

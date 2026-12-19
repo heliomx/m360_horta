@@ -157,8 +157,8 @@ static void armFailsafe(uint8_t index, bool state) {
 
 #ifdef NODE99_PUMP_NEEDS_VALVE
 // ===== INTERTRAVAMENTO BOMBA x VÁLVULA (opt-in do nodeConfig.h) =====
-// Para propriedade em que a bomba só tem saída pela válvula de um setor único:
-// bomba ligada implica válvula aberta. Mora no nó, e não no Node-RED, porque precisa
+// Para propriedade em que o nó só liga a bomba para regar o seu setor único:
+// bomba ligada pelo nó implica válvula aberta. Mora no nó, e não no Node-RED, porque precisa
 // valer também no failsafe e com a rede fora do ar.
 //   - ligar a bomba abre a válvula antes;
 //   - fechar a válvula (comando ou failsafe) desliga a bomba antes.

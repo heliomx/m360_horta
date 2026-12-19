@@ -6,10 +6,11 @@
  * (env act99_0002_lora). Até 2026-12-18 era a cópia do perfil hidroponia do
  * DF/0001. Partiu do modelo cars/_modelos/solo-gotejamento/no99/, com duas diferenças:
  *   - um setor só, no canal 0 do MUX (child 31);
- *   - bomba (child 38, desde 2026-12-19) intertravada com a válvula: a água do poço só
- *     tem saída por ela, e a bomba não pode trabalhar com a válvula fechada.
+ *   - bomba (child 38, desde 2026-12-19) intertravada com a válvula: o nó só liga a
+ *     bomba para regar este setor, e sem a válvula aberta a água pode não ter saída.
  * O relé da bomba (A0, porta J4) comanda a bobina do contator do quadro existente, não
- * o motor. A chave manual do quadro não passa pelo nó: o intertravamento não a cobre.
+ * o motor. A mesma bomba atende outros setores, fora do M360: para eles o agricultor usa
+ * a chave manual do quadro, que não passa pelo nó (sem intertravamento, sem failsafe).
  * Os relés fora do NODE_ITEMS[] (canais 1–6, A1) ficam desligados pelo
  * initSensors() e nenhum comando os alcança.
  *

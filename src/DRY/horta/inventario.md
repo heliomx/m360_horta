@@ -424,8 +424,8 @@ O nó apresenta 3 children; os relés fora do `NODE_ITEMS[]` ficam desligados pe
 de bombas mostra "Bomba Irrig." no 38.
 
 **Intertravamento bomba × válvula** (`NODE99_PUMP_NEEDS_VALVE` no `nodeConfig.h`, `applyPumpInterlock()` em
-`99nodeReles.cpp`; só esta propriedade define a flag). A água só tem saída pela válvula, então bomba ligada
-implica válvula aberta, também no failsafe e com a rede fora do ar. Um comando pode gerar **dois ecos**, e o
+`99nodeReles.cpp`; só esta propriedade define a flag). O nó só liga a bomba para regar o setor da válvula, então
+bomba ligada **pelo nó** implica válvula aberta, também no failsafe e com a rede fora do ar. Um comando pode gerar **dois ecos**, e o
 do child que o Node-RED não comandou sai primeiro:
 
 | Evento | O que o nó faz | Ecos, na ordem |
@@ -434,8 +434,13 @@ do child que o Node-RED não comandou sai primeiro:
 | OFF no 31, ou failsafe do 31, com a bomba ligada | Desliga a bomba e fecha a válvula | `38→0`, `31→0` |
 | OFF no 38 | Só a bomba; a válvula fica até o OFF ou o failsafe dela | `38→0` |
 
-A rega contínua fica limitada a 600 s, contados da abertura da válvula. A chave manual do quadro aciona o
-contator sem passar pelo nó: o intertravamento **não** cobre esse caminho.
+A rega contínua fica limitada a 600 s, contados da abertura da válvula.
+
+**Uso manual para outros setores** (requisito do usuário, 2026-12-19): a mesma bomba irriga setores fora do
+M360, sem válvula nem vazão medidas. O agricultor a liga pela chave manual do quadro, que aciona o contator
+sem passar pelo nó. Nesse modo não há intertravamento, failsafe nem telemetria: o child 38 informa o estado
+do **relé do nó**, não o do motor. Não usar o botão "Bomba Irrig." do painel para os outros setores: ele abre
+a válvula deste setor e para em 600 s.
 
 ---
 
